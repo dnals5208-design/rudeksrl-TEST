@@ -29,6 +29,14 @@ from scripts.diff_and_report import (
     save_and_diff_all,
     update_longevity_state,
 )
+from scripts.insights import (
+    classify_st_unitas_brand,
+    compute_deadline_dday,
+    decode_banner_title,
+    is_gyung_event,
+    is_noise_banner,
+)
+from scripts.sync_gsheet import build_summary_rows
 from scripts.models import (
     AbtSummary,
     BannerItem,
@@ -332,6 +340,80 @@ class MonitorUnitTests(unittest.TestCase):
             self.assertEqual(state["banner::gyung_main::김건호T 티징배너"].last_seen_date, "2026-12-09")
             self.assertEqual(state["banner::gyung_main::김건호T 티징배너"].survival_days, 1)
             self.assertEqual(state["gads::CR1"].survival_days, 10)
+
+    def test_insights_filters_and_tracker_free_dashboard(self) -> None:
+        self.assertTrue(is_noise_banner("닫기", "https://un-static.conects.com/closed.png"))
+        self.assertTrue(is_noise_banner("선생님 이미지", "https://un-static.conects.com/teacher_slide1.png"))
+        self.assertFalse(is_noise_banner("김건호T 티징배너", "https://static.conects.com/admin/2026-12-03/a.png"))
+
+        self.assertTrue(is_gyung_event("https://gyung.conects.com/promotion/2026/10/khj"))
+        self.assertTrue(is_gyung_event("https://event.conects.com/gyung/promotion/2026/12/kgh"))
+        self.assertFalse(is_gyung_event("https://acagong.conects.com/gong/academy/promotion/2023/self_taught"))
+
+        self.assertEqual(decode_banner_title("#", "https://example.com/%EA%B0%95%ED%95%B4%EC%A4%80.png"), "강해준.png")
+        dday_str, days_left = compute_deadline_dday("~12/13", "2026-12-09")
+        self.assertEqual(dday_str, "D-4 (12/13)")
+        self.assertEqual(days_left, 4)
+
+        cleaned_preview = extract_korean_preview_text(r"\x3e공단기 \x3e9급 환급 프리패스")
+        self.assertNotIn("x3e", cleaned_preview)
+        self.assertIn("공단기", cleaned_preview)
+
+        creative_winner = GoogleCreative(
+            creative_id="CR_W",
+            advertiser_id="AR1",
+            advertiser_name="(주)에스티유니타스",
+            domain="conects.com",
+            ad_format="VIDEO",
+            first_shown_date="2026-11-01",
+            last_shown_date="2026-12-09",
+            longevity_days=39,
+            preview_text="경단기 김중근 형사법 프리패스",
+            is_gyung_related=True,
+            matched_keywords=("경단기", "김중근"),
+            detail_url="https://adstransparency.google.com/advertiser/AR1/creative/CR_W",
+        )
+        brand_label, eff_label = classify_st_unitas_brand(creative_winner)
+        self.assertEqual(brand_label, "경단기 / 경찰")
+        self.assertIn("30일+ 위너", eff_label)
+
+        snap_with_trackers = LandingSnapshot(
+            target_id="gyung_main",
+            target_name="경단기 메인",
+            kind="main",
+            url="https://gyung.conects.com/",
+            final_url="https://gyung.conects.com/",
+            status_ok=True,
+            error="",
+            title="경단기",
+            prices=("810,000원",),
+            headlines=("경단기 환급",),
+            banners=(
+                BannerItem(
+                    alt="김건호T 티징배너",
+                    src="https://static.conects.com/admin/2026-12-03/banner.png",
+                    upload_date="2026-12-03",
+                ),
+            ),
+            ctas=(),
+            events=(),
+            utm_links=(),
+            trackers=("BuzzvilPixel", "GA4:G-4NYE000N25"),
+            abt=AbtSummary(6, 6, 1, False, (), (), ()),
+        )
+        rows, _spec = build_summary_rows(
+            "해커스 경찰",
+            "경단기",
+            [snap_with_trackers],
+            [creative_winner],
+            3,
+            "2026-12-09 16:00 KST",
+            today_kst="2026-12-09",
+        )
+        flattened = "\n".join("\t".join(r) for r in rows)
+        self.assertNotIn("GA4:", flattened)
+        self.assertNotIn("BuzzvilPixel", flattened)
+        self.assertIn("이 시트로 무엇을 보고 어떻게 판단하나요", flattened)
 
 
 if __name__ == "__main__":

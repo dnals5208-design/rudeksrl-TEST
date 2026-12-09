@@ -59,9 +59,15 @@ def extract_korean_preview_text(js_body: str, max_len: int = 240) -> str:
     decoded = (
         js_body.replace("\\x27", "'")
         .replace("\\x22", '"')
+        .replace("\\x3e", " ")
+        .replace("\\x3c", " ")
         .replace("\\u0027", "'")
         .replace("\\u0022", '"')
+        .replace("\\u003e", " ")
+        .replace("\\u003c", " ")
     )
+    decoded = re.sub(r"\bx(?:3e|3c|27|22)\b", " ", decoded, flags=re.IGNORECASE)
+    decoded = re.sub(r"\bx(?:3e|3c|27|22)(?=[가-힣A-Za-z0-9])", " ", decoded, flags=re.IGNORECASE)
     candidates = re.findall(r"[가-힣0-9A-Za-z·\-\+\s%~!,\.\(\)\[\]]{4,80}", decoded)
     cleaned: list[str] = []
     seen: set[str] = set()

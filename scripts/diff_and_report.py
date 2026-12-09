@@ -5,6 +5,13 @@ import json
 from pathlib import Path
 from typing import Mapping, Sequence
 
+from scripts.insights import (
+    classify_st_unitas_brand,
+    compute_deadline_dday,
+    decode_banner_title,
+    is_gyung_event,
+    is_noise_banner,
+)
 from scripts.models import (
     DiffEvent,
     GoogleAdsConfig,
@@ -423,20 +430,57 @@ def build_latest_report(
     today_kst: str,
 ) -> str:
     last_change_ts = recent_events[0].timestamp_kst if recent_events else today_kst
+    cutoff_14d = (
+        datetime.strptime(today_kst, "%Y-%m-%d").date() - timedelta(days=14)
+    ).strftime("%Y-%m-%d")
+
+    recent_banners: list[tuple[str, str, str, str]] = []
+    urgent_events: list[tuple[str, str, str, str]] = []
+    seen_banners: set[str] = set()
+    seen_events: set[str] = set()
+
+    for snap in landings:
+        for b in snap.banners:
+            if is_noise_banner(b.alt, b.src):
+                continue
+            title = decode_banner_title(b.alt, b.src)
+            if b.upload_date >= cutoff_14d and b.src not in seen_banners:
+                seen_banners.add(b.src)
+                recent_banners.append((b.upload_date, snap.target_name, title, b.src))
+        for ev in snap.events:
+            if not is_gyung_event(ev.url) or ev.url in seen_events:
+                continue
+            seen_events.add(ev.url)
+            dday_label, days_left = compute_deadline_dday(ev.deadline, today_kst)
+            if days_left is not None and days_left <= 14:
+                urgent_events.append((dday_label, snap.target_name, ev.title, ev.url))
+
     lines: list[str] = [
-        f"# {config.competitor} 경쟁사 모니터링 리포트 ({config.brand} 관점)",
+        f"# {config.competitor} 경쟁사 모니터링 리포트 ({config.brand} 의사결정용)",
         "",
-        f"- **기준일 (KST):** {today_kst}",
-        f"- **최근 변경 감지 시각:** {last_change_ts}",
-        f"- **랜딩 감시 대상:** {len(landings)}개 페이지 (정상 {sum(1 for s in landings if s.status_ok)}개)",
-        f"- **구글 광고 투명성 센터 ({config.google_ads_transparency.advertiser_name}):** 총 {len(creatives)}건 수집",
+        f"- **기준일 (KST):** {today_kst} (최근 변동 감지: {last_change_ts})",
+        f"- **감시 현황:** 경단기 {sum(1 for s in landings if s.status_ok)}/{len(landings)}개 페이지 정상 · 구글 광고 {len(creatives)}건",
         "",
-        "## 1. 최근 변경 이력 (Git Diff 요약)",
+        "## 0. 해커스 경찰 마케터 핵심 체크포인트",
+        "",
+        f"- **최근 14일 신규 배너 ({len(recent_banners)}건):** 경단기가 현재 광고·메인 노출을 집중하는 신규 강사/프로모션입니다.",
+        f"- **마감 임박 이벤트 ({len(urgent_events)}건):** D-14 이내 종료 예정 이벤트로, 마감 직후 대체 프로모션 여부를 체크하세요.",
+        "- **가격·ABT 변동:** 아래 가격표 및 ABT 분기 감지 여부를 보고 해커스 경찰 동급 프리패스 가격/혜택 갭을 점검하세요.",
         "",
     ]
 
+    if urgent_events or recent_banners:
+        lines.append("| 구분 | 시점/마감 | 페이지 | 내용 |")
+        lines.append("| --- | --- | --- | --- |")
+        for dday_label, tname, title, url in urgent_events[:10]:
+            lines.append(f"| ⏰ 마감임박 | {dday_label} | {tname} | [{title}]({url}) |")
+        for up_date, tname, title, src in sorted(recent_banners, reverse=True)[:10]:
+            lines.append(f"| 🔥 신규배너 | {up_date} | {tname} | [{title}]({src}) |")
+        lines.append("")
+
+    lines.extend(["## 1. 최근 변경 이력 (Git Diff 요약)", ""])
     if recent_events:
-        lines.append("| 시각(KST) | 구분 | 유형 | 요약 |")
+        lines.append("| 시각(KST) | 대상 | 유형 | 요약 |")
         lines.append("| --- | --- | --- | --- |")
         for ev in recent_events[:15]:
             lines.append(
@@ -445,79 +489,68 @@ def build_latest_report(
     else:
         lines.append("- 기록된 변경 이력이 아직 없습니다.")
 
-    lines.extend(["", "## 2. 경단기 프리패스 & 주요 페이지 가격 / CTA 현황", ""])
-    lines.append("| 페이지 | 주요 가격 | CTA 수 | 상태 |")
-    lines.append("| --- | --- | --- | --- |")
+    lines.extend(["", "## 2. 경단기 상품별 가격대 & A/B 테스트 현황", ""])
+    lines.append("| 페이지 | 최저가~최고가 | 노출 가격 | A/B 테스트 | 상태 |")
+    lines.append("| --- | --- | --- | --- | --- |")
     for snap in landings:
-        prices_str = ", ".join(snap.prices[:8]) if snap.prices else "-"
+        price_range = f"{snap.prices[0]} ~ {snap.prices[-1]}" if snap.prices else "-"
+        prices_str = ", ".join(snap.prices[:6]) if snap.prices else "-"
+        abt_str = (
+            f"진행중 ({snap.abt.variant_count}안: {', '.join(snap.abt.diff_fields)})"
+            if snap.abt.abt_detected
+            else "단일안"
+        )
         status_str = "정상" if snap.status_ok else f"오류: {snap.error[:60]}"
         lines.append(
-            f"| [{snap.target_name}]({snap.url}) | {prices_str} | {len(snap.ctas)}개 | {status_str} |"
+            f"| [{snap.target_name}]({snap.url}) | {price_range} | {prices_str} | {abt_str} | {status_str} |"
         )
 
-    lines.extend(["", "## 3. 경단기 배너 & 진행 중 이벤트 (업로드일 · 생존일수)", ""])
-    lines.append("| 구분 | 페이지 | 제목 / ALT | 업로드·마감 | 최초관측 | 최근관측 | 생존일수 |")
-    lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+    lines.extend(["", "## 3. 경단기 주요 배너 & 이벤트 (노이즈 제외 · 생존일수)", ""])
+    lines.append("| 구분 | 페이지 | 캠페인 · 이벤트명 | 업로드·마감 | 최초관측 | 생존일수 |")
+    lines.append("| --- | --- | --- | --- | --- | --- |")
     for snap in landings:
         for b in snap.banners:
+            if is_noise_banner(b.alt, b.src):
+                continue
             key = f"banner::{snap.target_id}::{b.alt or b.src}"
             rec = longevity.get(key)
             first_d = rec.first_seen_date if rec else today_kst
-            last_d = rec.last_seen_date if rec else today_kst
             days = rec.survival_days if rec else 1
-            title = b.alt or b.src.rsplit("/", 1)[-1]
+            title = decode_banner_title(b.alt, b.src)
             lines.append(
-                f"| 배너 | {snap.target_name} | [{title}]({b.src}) | {b.upload_date or '-'} | {first_d} | {last_d} | {days}일 |"
+                f"| 배너 | {snap.target_name} | [{title}]({b.src}) | {b.upload_date or '-'} | {first_d} | {days}일 |"
             )
         for ev in snap.events:
+            if not is_gyung_event(ev.url):
+                continue
             key = f"event::{ev.url}"
             rec = longevity.get(key)
             first_d = rec.first_seen_date if rec else today_kst
-            last_d = rec.last_seen_date if rec else today_kst
             days = rec.survival_days if rec else 1
+            dday_label, _ = compute_deadline_dday(ev.deadline, today_kst)
             lines.append(
-                f"| 이벤트 | {snap.target_name} | [{ev.title}]({ev.url}) | {ev.deadline or '-'} | {first_d} | {last_d} | {days}일 |"
+                f"| 이벤트 | {snap.target_name} | [{ev.title}]({ev.url}) | {dday_label or '-'} | {first_d} | {days}일 |"
             )
 
-    lines.extend(["", "## 4. 클라이언트 사이드 ABT 탐지 & 마케팅 트래커", ""])
-    lines.append("| 페이지 | ABT 세션 | 변형 수 | ABT 감지 | 실험 쿠키 | 탐지된 트래커(일부) |")
-    lines.append("| --- | --- | --- | --- | --- | --- |")
-    for snap in landings:
-        abt = snap.abt
-        abt_flag = f"**감지 ({', '.join(abt.diff_fields)})**" if abt.abt_detected else "단일안"
-        cookies_str = ", ".join(abt.experiment_cookies) if abt.experiment_cookies else "-"
-        trackers_str = ", ".join(snap.trackers[:8]) if snap.trackers else "-"
-        lines.append(
-            f"| {snap.target_name} | {abt.sessions_succeeded}/{abt.sessions_requested} | "
-            f"{abt.variant_count} | {abt_flag} | {cookies_str} | {trackers_str} |"
-        )
-
-    lines.extend(["", "## 5. 구글 광고 투명성 센터 현황", ""])
-    fmt_counts: dict[str, int] = {}
-    for c in creatives:
-        fmt_counts[c.ad_format] = fmt_counts.get(c.ad_format, 0) + 1
-    gyung_creatives = [c for c in creatives if c.is_gyung_related]
-    lines.append(
-        f"- **포맷 분포:** "
-        + (", ".join(f"{k} {v}건" for k, v in sorted(fmt_counts.items())) or "없음")
-    )
-    lines.append(f"- **경단기/경찰 키워드 매칭 소재:** {len(gyung_creatives)}건")
-    lines.append("")
-    lines.append("### 최장 생존 & 경단기 관련 주요 소재 (상위 15건)")
-    lines.append("")
-    lines.append("| 소재ID | 포맷 | 경단기추정 | 최초노출 | 최근노출 | 생존일수 | 문구(프리뷰 추출) |")
+    lines.extend(["", "## 4. 에스티유니타스 구글 광고 (효율 위너 판별)", ""])
+    lines.append("| 브랜드 분류 | 효율 판정 | 포맷 | 최초노출 | 최근노출 | 생존일수 | 문구(프리뷰 추출) |")
     lines.append("| --- | --- | --- | --- | --- | --- | --- |")
     sorted_creatives = sorted(
         creatives,
-        key=lambda c: (-int(c.is_gyung_related), -c.longevity_days, c.creative_id),
+        key=lambda c: (
+            -int(bool(c.preview_text.strip())),
+            -int(c.is_gyung_related),
+            -c.longevity_days,
+            c.creative_id,
+        ),
     )
-    for c in sorted_creatives[:15]:
-        gyung_tag = ", ".join(c.matched_keywords) if c.is_gyung_related else "-"
+    for c in sorted_creatives[:20]:
+        brand_label, eff_label = classify_st_unitas_brand(c)
         snippet = (c.preview_text[:70] + "...") if len(c.preview_text) > 70 else (c.preview_text or "-")
         snippet = snippet.replace("|", "/")
         lines.append(
-            f"| [{c.creative_id}]({c.detail_url}) | {c.ad_format} | {gyung_tag} | "
-            f"{c.first_shown_date or '-'} | {c.last_shown_date or '-'} | {c.longevity_days}일 | {snippet} |"
+            f"| {brand_label} | {eff_label} | {c.ad_format} | "
+            f"{c.first_shown_date or '-'} | {c.last_shown_date or '-'} | {c.longevity_days}일 | [{snippet}]({c.detail_url}) |"
         )
 
     return "\n".join(lines) + "\n"
