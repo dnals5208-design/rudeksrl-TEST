@@ -115,20 +115,6 @@
       "preview_text": "1차 전과목 조문을 한 권에 - 조문집 50권 추가배포 | 법무사단기가 직접 만든 1차 전과목 조문집! 방대한 법조문을 한 권에, 5개년 기출 분석까지. 놓쳤다면 이번에! 법무사 1차 조문... | 법무사단기 7일 무료 수강 | 1차 1순환 개강 | 합격 시 100% 환급! | x3e1차 전과목 조문을 한 권에 - 조문집 50권 추가배포"
     },
     {
-      "ad_format": "TEXT",
-      "advertiser_id": "AR10240318330023968769",
-      "advertiser_name": "(주)에스티유니타스",
-      "creative_id": "CR04459826153913319425",
-      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04459826153913319425?region=KR",
-      "domain": "",
-      "first_shown_date": "2026-02-01",
-      "is_gyung_related": false,
-      "last_shown_date": "2026-12-09",
-      "longevity_days": 312,
-      "matched_keywords": [],
-      "preview_text": ""
-    },
-    {
       "ad_format": "IMAGE",
       "advertiser_id": "AR10240318330023968769",
       "advertiser_name": "(주)에스티유니타스",
@@ -197,6 +183,20 @@
       "longevity_days": 5,
       "matched_keywords": [],
       "preview_text": "2027년, 2028년 합격 시 환급 - 1년간 교재 배송비 0원 | 2027년과 2028년 합격 시 환급! 2028년 불합격 시 2029년까지 수강 연장. 배송비 0원 쿠폰까지 | x3e2027년, 2028년 합격 시 환급 - 1년간 교재 배송비 0원 | 의 이미지"
+    },
+    {
+      "ad_format": "VIDEO",
+      "advertiser_id": "AR10240318330023968769",
+      "advertiser_name": "(주)에스티유니타스",
+      "creative_id": "CR05632049482066558977",
+      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR05632049482066558977?region=KR",
+      "domain": "",
+      "first_shown_date": "2026-12-04",
+      "is_gyung_related": false,
+      "last_shown_date": "2026-12-09",
+      "longevity_days": 6,
+      "matched_keywords": [],
+      "preview_text": "2027 PSAT도 공단기로 | 7급 공무원 시험이 처음이라면, 공단기 입문 가이드로 준비 방향부터 잡아보세요 | 자세히 알아보기 | 7급 공무원 처음이라면, 합격생이 선택한 공단기 입문 강의로 시작하세요 | 공무원 첫 시작은 공단기, 공단기로 끝! | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | 이 광고를 검토하여 향후 사용 환경을 개선해 드리겠습니다."
     },
     {
       "ad_format": "IMAGE",
@@ -294,7 +294,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 203,
       "matched_keywords": [],
-      "preview_text": ""
+      "preview_text": "법무사단기 최종합격 스토리 | 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세요 | 자세히 알아보기 | 법무사 최연소 합격자가 말해주는 법무사단기 합격 비결 대공개! | 법무사 합격의 시작과 끝! 법무사단기 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | 이 광고를 검토하여 향후 사용 환경을 개선해 드리겠습니다."
     },
     {
       "ad_format": "VIDEO",
@@ -336,7 +336,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 9,
       "matched_keywords": [],
-      "preview_text": ""
+      "preview_text": "x3e공단기 | x3e9급 환급 | x3e프리패스 | x3e얼리버드 | x3e9급 환급 프리패스 얼리버드 | x3e국어 영어 행정법 등 전 | x3e과목 강사 무제한 수강 | x3e기간 내 마음껏 듣고"
     },
     {
       "ad_format": "VIDEO",
@@ -500,11 +500,13 @@
       "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16228012149539078145?region=KR",
       "domain": "",
       "first_shown_date": "2026-05-21",
-      "is_gyung_related": false,
+      "is_gyung_related": true,
       "last_shown_date": "2026-12-09",
       "longevity_days": 203,
-      "matched_keywords": [],
-      "preview_text": ""
+      "matched_keywords": [
+        "경찰"
+      ],
+      "preview_text": "법무사단기 최종합격 스토리 | 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세요 | 자세히 알아보기 | 전직 경찰에서 15개월만에 법무사 단기 합격까지 가능했던 이유 | 법무사단기에 있습니다 | 법무사 합격의 시작과 끝! 법무사단기 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다!"
     },
     {
       "ad_format": "TEXT",
@@ -517,6 +519,20 @@
       "is_gyung_related": false,
       "last_shown_date": "2026-12-09",
       "longevity_days": 5,
+      "matched_keywords": [],
+      "preview_text": ""
+    },
+    {
+      "ad_format": "VIDEO",
+      "advertiser_id": "AR10240318330023968769",
+      "advertiser_name": "(주)에스티유니타스",
+      "creative_id": "CR16651418237556228097",
+      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16651418237556228097?region=KR",
+      "domain": "",
+      "first_shown_date": "2026-12-07",
+      "is_gyung_related": false,
+      "last_shown_date": "2026-12-09",
+      "longevity_days": 3,
       "matched_keywords": [],
       "preview_text": ""
     },
@@ -538,20 +554,6 @@
       "ad_format": "IMAGE",
       "advertiser_id": "AR10240318330023968769",
       "advertiser_name": "(주)에스티유니타스",
-      "creative_id": "CR17419131478368845825",
-      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR17419131478368845825?region=KR",
-      "domain": "",
-      "first_shown_date": "2026-11-18",
-      "is_gyung_related": false,
-      "last_shown_date": "2026-12-09",
-      "longevity_days": 22,
-      "matched_keywords": [],
-      "preview_text": ""
-    },
-    {
-      "ad_format": "IMAGE",
-      "advertiser_id": "AR10240318330023968769",
-      "advertiser_name": "(주)에스티유니타스",
       "creative_id": "CR18428578122984062977",
       "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18428578122984062977?region=KR",
       "domain": "",
@@ -560,7 +562,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 13,
       "matched_keywords": [],
-      "preview_text": ""
+      "preview_text": "공부 행운 플래너 받기 | 행운 한 권 받아갈래 | 기술단기 스터디 플래너 신청하기 | 기술단기 | 자세히 알아보기"
     }
   ],
   "region": "KR"
