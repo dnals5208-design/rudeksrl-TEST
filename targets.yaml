@@ -1,0 +1,59 @@
+brand: "해커스 경찰"
+competitor: "경단기"
+google_sheet_url: "https://docs.google.com/spreadsheets/d/1Fx3drhp3yCmSiA3xaMZjZ5TsZkAQqBekN6GNswNzyB8/edit?usp=sharing"
+
+landing_targets:
+  - id: "gyung_main"
+    name: "경단기 메인"
+    url: "https://gyung.conects.com/"
+    kind: "main"
+    abt_sessions: 6
+
+  - id: "gyung_freepass_employment"
+    name: "경단기 경찰채용 프리패스"
+    url: "https://gyung.conects.com/freepass/police_employment"
+    kind: "freepass"
+    abt_sessions: 6
+
+  - id: "gyung_freepass_advancement"
+    name: "경단기 경찰승진 프리패스"
+    url: "https://gyung.conects.com/freepass/police_advancement"
+    kind: "freepass"
+    abt_sessions: 1
+
+  - id: "gyung_freepass_management"
+    name: "경단기 경찰간부 프리패스"
+    url: "https://gyung.conects.com/freepass/police_management"
+    kind: "freepass"
+    abt_sessions: 1
+
+  - id: "gyung_tpass"
+    name: "경단기 T-PASS"
+    url: "https://gyung.conects.com/teacher_freepass/tpass27"
+    kind: "freepass"
+    abt_sessions: 1
+
+  - id: "gyung_event_main"
+    name: "경단기 이벤트 목록"
+    url: "https://gyung.conects.com/event/main"
+    kind: "event"
+    abt_sessions: 1
+
+google_ads_transparency:
+  advertiser_id: "AR10240318330023968769"
+  advertiser_name: "(주)에스티유니타스"
+  region: "KR"
+  gyung_keywords:
+    - "경단기"
+    - "경찰"
+    - "김중근"
+    - "강해준"
+    - "김건호"
+    - "이은영"
+    - "형사법"
+    - "경찰학"
+    - "경파르타"
+    - "폴카칩"
+    - "해커스경찰"
+    - "순경"
+    - "경간부"

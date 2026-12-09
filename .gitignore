@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+*service_account*.json
+*credentials*.json
+github api.txt
+*.log
+.pytest_cache/

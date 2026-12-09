@@ -1,0 +1,60 @@
+name: Gyeongdangi Competitor Monitor
+
+on:
+  schedule:
+    # Run 3 times daily at 09:00, 15:00, 21:00 KST (00:00, 06:00, 12:00 UTC)
+    - cron: '0 0,6,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Run Gyeongdangi & Google Ads Transparency monitor
+        run: |
+          python scripts/run_monitor.py
+
+      - name: Sync results to Google Sheets
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python scripts/sync_gsheet.py
+
+      - name: Write GitHub Step Summary
+        if: always()
+        run: |
+          if [ -f reports/LATEST_REPORT.md ]; then
+            cat reports/LATEST_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit and push snapshot & report diffs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshots/ reports/
+          if git diff --cached --quiet; then
+            echo "No snapshot or report changes to commit."
+          else
+            git commit -m "chore(monitor): update Gyeongdangi snapshots & diff ($(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST'))"
+            git push
+          fi

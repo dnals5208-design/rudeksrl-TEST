@@ -1,0 +1,383 @@
+{
+  "abt": {
+    "abt_detected": false,
+    "diff_fields": [],
+    "experiment_cookies": [],
+    "sessions_requested": 6,
+    "sessions_succeeded": 6,
+    "variant_count": 1,
+    "variants": [
+      {
+        "count": 6,
+        "ctas_sample": [
+          "27 합격공략 PDF 받기",
+          "무료강좌",
+          "상품 구매 전 필수 사항 확인하기",
+          "수강신청",
+          "수강연장",
+          "신청하기",
+          "신청하기",
+          "오답회독 훈련 자료 받기",
+          "이벤트",
+          "이벤트 유의사항"
+        ],
+        "dom_hash": "7cf5d3d7dd72aeaa",
+        "prices_sample": [
+          "100,000원",
+          "180,000원",
+          "200,000원",
+          "450,000원",
+          "510,000원",
+          "630,000원",
+          "740,000원",
+          "810,000원",
+          "900,000원",
+          "960,000원"
+        ],
+        "title": "경단기 :: 경찰채용 프리패스"
+      }
+    ]
+  },
+  "banners": [
+    {
+      "alt": "1009 이벤트2",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-10-08/BGmVGroup%202131330541_cci_2711.png",
+      "upload_date": "2026-10-08"
+    },
+    {
+      "alt": "1009 이벤트2",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-10-08/cBFrame%202131331797_cci_2711.png",
+      "upload_date": "2026-10-08"
+    },
+    {
+      "alt": "1130 상단",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-11-30/5QHGroup%202131330552_cci_2709.png",
+      "upload_date": "2026-11-30"
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/meet_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/review_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/review_slide1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/review_slide2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/review_slide3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/review_slide4.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/review_slide5.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 함께해서 1년 내 단기 합격한 수험생 70%* 단기 합격의 비법과 프리패스가 만났다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/review_slide6.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경파르타 신경향 집중 훈련 프로그램 커리큘럼",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/cur_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "단기 합격의 비법. 신경향 집중 훈련 프로그램 경파르타 이해는 기본, 기출은 당연, 신경향 고난이도 훈련으로 합격!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/cur_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "무제한 수강 프리패스, 기출 X 신경향 집중 훈련 프로그램 경파르타",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/meet_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "변화하는 시험에 대해서 얼마나 대비하고 있나요?",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/ready_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/260930/teacher_btn.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/261207/teacher_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_slide1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_slide2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_slide3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_slide4.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_slide5.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_slide6.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_slide7.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이전과 똑같이 공부해서는 합격할 수 없습니다. 시험을 가장 잘 아는, 단기 합격의 전문가 경단기!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/finish_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이제 기출은 당연한 것, 신경향까지 대비해야 합격할 수 있습니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/ready_gif.gif",
+      "upload_date": ""
+    },
+    {
+      "alt": "이제 기출은 당연한 것, 신경향까지 대비해야 합격할 수 있습니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/ready_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이해는 기본, 기출은 당연 신경향 훈련으로 27년 단기 합격 완성!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/finish_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이해는 기본, 기출을 넘어 신경향 까지 모두 완벽한 경단기 강사진으로 시작하세요.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_employment/v1/pc/teacher_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "중근사마 카페",
+      "src": "https://un-static.conects.com/gyung/main/2026/260820/top_cafe_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "쿠폰이미지",
+      "src": "https://un-static.conects.com/gong/freepass/renewal/v4/coupon.gif",
+      "upload_date": ""
+    },
+    {
+      "alt": "티사 환승",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-11-05/DPPC_QUICK_cci_2822.png",
+      "upload_date": "2026-11-05"
+    }
+  ],
+  "ctas": [
+    {
+      "href": "https://cafe.naver.com/jungguenkim/132315",
+      "text": "27 합격공략 PDF 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/free_lecture",
+      "text": "무료강좌"
+    },
+    {
+      "href": "javascript:action",
+      "text": "상품 구매 전 필수 사항 확인하기"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/main",
+      "text": "수강신청"
+    },
+    {
+      "href": "https://gyung.conects.com/freepass/police_employment?time_check=2026-11-03",
+      "text": "수강연장"
+    },
+    {
+      "href": "",
+      "text": "신청하기"
+    },
+    {
+      "href": "javascript:action",
+      "text": "신청하기"
+    },
+    {
+      "href": "https://naver.me/5sup3eB1",
+      "text": "오답회독 훈련 자료 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/event/main",
+      "text": "이벤트"
+    },
+    {
+      "href": "javascript:action",
+      "text": "이벤트 유의사항"
+    },
+    {
+      "href": "",
+      "text": "인증하기"
+    },
+    {
+      "href": "javascript:action",
+      "text": "인증하기"
+    },
+    {
+      "href": "https://event.conects.com/gyung/gpsparta",
+      "text": "자세히 보기"
+    },
+    {
+      "href": "javascript:action",
+      "text": "재도전 인증하기"
+    },
+    {
+      "href": "javascript:action",
+      "text": "타사 환승 인증하기"
+    },
+    {
+      "href": "javascript:action",
+      "text": "평생 프리패스 50만원 할인 27/28대비 45만원"
+    },
+    {
+      "href": "https://gyung.conects.com/promotion/polcachip",
+      "text": "폴카칩 자세히 보기"
+    },
+    {
+      "href": "https://gyung.conects.com/freepass/police_employment",
+      "text": "프리패스"
+    },
+    {
+      "href": "javascript:action",
+      "text": "프리패스 구매하기"
+    }
+  ],
+  "error": "",
+  "events": [
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/academy/promotion/2023/self_taught"
+    },
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/promotion/offline/self_study"
+    },
+    {
+      "deadline": "",
+      "title": "폴카칩 자세히 보기",
+      "url": "https://gyung.conects.com/promotion/polcachip"
+    }
+  ],
+  "final_url": "https://gyung.conects.com/freepass/police_employment",
+  "headlines": [
+    "27년 1차대비_비환급형",
+    "27년 2차대비_비환급형",
+    "개인정보",
+    "개인정보 수집 및 이용 동의 (필수)",
+    "교재 구매 가능한 단기캐시 10만원",
+    "교재 구매 가능한 단기캐시 20만원",
+    "상품명 27년 1차대비 경찰 공채 프리패스_비환급형",
+    "상품명 평생 경찰 공채 프리패스_환급형",
+    "시험 응시 내역",
+    "응시연도",
+    "이벤트 유의사항",
+    "이벤트 유의사항 재도전 인증하기",
+    "이벤트 유의사항 타사 환승 인증하기",
+    "이벤트 유의사항 타사 환승 인증하기 이벤트 유의사항 재도전 인증하기",
+    "인증 파일",
+    "인증 파일 본인 이름 확인이 가능한 이미지로 첨부해 주시기 바랍니다.",
+    "재도전 신청하기",
+    "지금, 교재 지원금 2만원을 추가로 받을 수 있어요!",
+    "지금, 교재 지원금 2만원을 추가로 받을 수 있어요! 교재 및 모의고사 응시권 등에 사용 가능한 [캐시 결합 상품]이 있어요. 선택하신 프리패스에 단기 캐시 결합을 추가 구매하시고, 20,000 캐시 혜택도 받으시겠습니까? 아니요 예",
+    "지금, 교재 지원금 최대 2만원을 추가로 받을 수 있어요!",
+    "지금, 교재 지원금 최대 2만원을 추가로 받을 수 있어요! 교재 및 모의고사 응시권 등에 사용 가능한 [캐시 결합 상품]이 있어요. 선택하신 프리패스에 단기 캐시 결합을 추가 구매하시고, 최대 20,000 캐시 혜택도 받으시겠습니까? 아니요 예",
+    "추가 혜택 경파르타 합격 훈련 프로그램 *프리패스 수강 기간까지 이용 가능",
+    "타사 수강 내역",
+    "타사 인증 파일",
+    "타사 인증 파일 본인 이름 확인이 가능한 이미지로 첨부해 주시기 바랍니다.",
+    "타사 환승 인증하기",
+    "평생 프리패스 50만원 할인 27/28대비 45만원",
+    "필독! 이벤트 유의사항",
+    "혜택 n/a"
+  ],
+  "kind": "freepass",
+  "prices": [
+    "100,000원",
+    "180,000원",
+    "200,000원",
+    "450,000원",
+    "510,000원",
+    "630,000원",
+    "740,000원",
+    "810,000원",
+    "900,000원",
+    "960,000원",
+    "1,190,000원",
+    "1,310,000원"
+  ],
+  "status_ok": true,
+  "target_id": "gyung_freepass_employment",
+  "target_name": "경단기 경찰채용 프리패스",
+  "title": "경단기 :: 경찰채용 프리패스",
+  "trackers": [
+    "BuzzvilPixel",
+    "GA4:G-4NYE000N25",
+    "GA4:G-D2QHJ5RMQZ",
+    "GA4:G-H6LWESM5CP",
+    "GA4:G-J7SMLQ5ZWX",
+    "GTM:GTM-KR7B3HZ",
+    "GTM:GTM-TF2FLDP",
+    "GoogleAds:AW-16781110627",
+    "GoogleAds:AW-17085460391",
+    "GoogleAds:AW-497092892",
+    "GoogleAds:AW-584465339",
+    "GoogleAds:AW-635834490",
+    "GoogleAds:AW-846418203",
+    "GoogleAds:AW-968825710",
+    "GoogleAds:AW-978913792",
+    "KakaoPixel",
+    "MetaPixel:181048952281805",
+    "MetaPixel:cookie",
+    "NaverWCS",
+    "Retargeting:Criteo",
+    "Retargeting:Mobon",
+    "Retargeting:Momento",
+    "Retargeting:Widerplanet",
+    "UA:UA-109269335-1",
+    "UX:Beusable",
+    "dataLayer:gtm.dom",
+    "dataLayer:gtm.js",
+    "dataLayer:gtm.load",
+    "dataLayer:view_item_list"
+  ],
+  "url": "https://gyung.conects.com/freepass/police_employment",
+  "utm_links": []
+}

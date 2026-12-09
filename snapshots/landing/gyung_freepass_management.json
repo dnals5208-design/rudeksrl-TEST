@@ -1,0 +1,183 @@
+{
+  "abt": {
+    "abt_detected": false,
+    "diff_fields": [],
+    "experiment_cookies": [],
+    "sessions_requested": 1,
+    "sessions_succeeded": 1,
+    "variant_count": 1,
+    "variants": [
+      {
+        "count": 1,
+        "ctas_sample": [
+          "27 합격공략 PDF 받기",
+          "무료강좌",
+          "상품 구매 전 필수 사항 확인하기",
+          "수강신청",
+          "오답회독 훈련 자료 받기",
+          "이벤트",
+          "프리패스",
+          "프리패스 구매하기"
+        ],
+        "dom_hash": "ffb19b61d8bcb633",
+        "prices_sample": [
+          "100,000원",
+          "200,000원",
+          "300,000원",
+          "570,000원",
+          "770,000원",
+          "870,000원",
+          "1,070,000원"
+        ],
+        "title": "경단기 :: 경찰간부 프리패스"
+      }
+    ]
+  },
+  "banners": [
+    {
+      "alt": "1년에 한 번 있는 경간부 시험, 한 번에 합격하려면 경간부 전문 선생님과 함께하셔야 합니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/teacher_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기 간부 패스만의 프리미엄 컨텐츠가 단기 합격을 위한 완벽 플랜을 제시합니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/plan_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경찰 간부 환급 프리패스",
+      "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/261207/top_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/261207/teacher_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이론부터 파이널까지, 경단기만의 경간부 커리큘럼으로 더 확실하게 대비합니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/step_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "중근사마 카페",
+      "src": "https://un-static.conects.com/gyung/main/2026/260820/top_cafe_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "커리큘럼",
+      "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/step_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "혜택 이밎",
+      "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/plan_img.png",
+      "upload_date": ""
+    }
+  ],
+  "ctas": [
+    {
+      "href": "https://cafe.naver.com/jungguenkim/132315",
+      "text": "27 합격공략 PDF 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/free_lecture",
+      "text": "무료강좌"
+    },
+    {
+      "href": "javascript:action",
+      "text": "상품 구매 전 필수 사항 확인하기"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/main",
+      "text": "수강신청"
+    },
+    {
+      "href": "https://naver.me/5sup3eB1",
+      "text": "오답회독 훈련 자료 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/event/main",
+      "text": "이벤트"
+    },
+    {
+      "href": "https://gyung.conects.com/freepass/police_employment",
+      "text": "프리패스"
+    },
+    {
+      "href": "javascript:action",
+      "text": "프리패스 구매하기"
+    }
+  ],
+  "error": "",
+  "events": [
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/academy/promotion/2023/self_taught"
+    },
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/promotion/offline/self_study"
+    }
+  ],
+  "final_url": "https://gyung.conects.com/freepass/police_management",
+  "headlines": [
+    "교재 구매 가능한 단기캐시 10만원",
+    "교재 구매 가능한 단기캐시 20만원",
+    "상품명 27대비 경찰 간부 환급 프리패스",
+    "지금, 교재 지원금 2만원을 추가로 받을 수 있어요!",
+    "지금, 교재 지원금 2만원을 추가로 받을 수 있어요! 교재 및 모의고사 응시권 등에 사용 가능한 [캐시 결합 상품]이 있어요. 선택하신 프리패스에 단기 캐시 결합을 추가 구매하시고, 20,000 캐시 혜택도 받으시겠습니까? 아니요 예",
+    "지금, 교재 지원금 최대 2만원을 추가로 받을 수 있어요!",
+    "지금, 교재 지원금 최대 2만원을 추가로 받을 수 있어요! 교재 및 모의고사 응시권 등에 사용 가능한 [캐시 결합 상품]이 있어요. 선택하신 프리패스에 단기 캐시 결합을 추가 구매하시고, 최대 20,000 캐시 혜택도 받으시겠습니까? 아니요 예",
+    "혜택 n/a"
+  ],
+  "kind": "freepass",
+  "prices": [
+    "100,000원",
+    "200,000원",
+    "300,000원",
+    "570,000원",
+    "770,000원",
+    "870,000원",
+    "1,070,000원"
+  ],
+  "status_ok": true,
+  "target_id": "gyung_freepass_management",
+  "target_name": "경단기 경찰간부 프리패스",
+  "title": "경단기 :: 경찰간부 프리패스",
+  "trackers": [
+    "BuzzvilPixel",
+    "GA4:G-4NYE000N25",
+    "GA4:G-D2QHJ5RMQZ",
+    "GA4:G-H6LWESM5CP",
+    "GA4:G-J7SMLQ5ZWX",
+    "GTM:GTM-KR7B3HZ",
+    "GTM:GTM-TF2FLDP",
+    "GoogleAds:AW-16781110627",
+    "GoogleAds:AW-17085460391",
+    "GoogleAds:AW-497092892",
+    "GoogleAds:AW-584465339",
+    "GoogleAds:AW-635834490",
+    "GoogleAds:AW-846418203",
+    "GoogleAds:AW-968825710",
+    "GoogleAds:AW-978913792",
+    "KakaoPixel",
+    "MetaPixel:181048952281805",
+    "MetaPixel:cookie",
+    "NaverWCS",
+    "Retargeting:Criteo",
+    "Retargeting:Mobon",
+    "Retargeting:Momento",
+    "Retargeting:Widerplanet",
+    "UA:UA-109269335-1",
+    "UX:Beusable",
+    "dataLayer:gtm.dom",
+    "dataLayer:gtm.js",
+    "dataLayer:gtm.load",
+    "dataLayer:view_item_list"
+  ],
+  "url": "https://gyung.conects.com/freepass/police_management",
+  "utm_links": []
+}

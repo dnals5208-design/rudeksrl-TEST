@@ -1,0 +1,1 @@
+"""Gyeongdangi competitor monitoring package."""
