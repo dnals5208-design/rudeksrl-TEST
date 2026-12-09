@@ -84,7 +84,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 17,
       "matched_keywords": [],
-      "preview_text": ""
+      "preview_text": "노무사단기 프리미엄 첨삭서비스 언더라인 | 노무사첨삭의 세대교체! 이젠 정확한 기준과 근거로 구체적으로 첨삭 피드백 받으세요! | 자세히 알아보기 | 노무사단기 프리미엄 첨삭서비스 언더라인 런칭 기념 할인 확인 | 노무사 합격은, 노무사단기 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | 이 광고를 검토하여 향후 사용 환경을 개선해 드리겠습니다."
     },
     {
       "ad_format": "VIDEO",
@@ -224,7 +224,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 13,
       "matched_keywords": [],
-      "preview_text": "합격 노하우 확인하기 | 공시 전문 스터디 플래너 패키지 받고 합격 노하우를 확인하세요 | 기술단기 | 자세히 알아보기"
+      "preview_text": ""
     },
     {
       "ad_format": "TEXT",
@@ -294,7 +294,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 203,
       "matched_keywords": [],
-      "preview_text": ""
+      "preview_text": "법무사단기 최종합격 스토리 | 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세요 | 자세히 알아보기 | 법무사 최연소 합격자가 말해주는 법무사단기 합격 비결 대공개! | 법무사 합격의 시작과 끝! 법무사단기 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | 이 광고를 검토하여 향후 사용 환경을 개선해 드리겠습니다."
     },
     {
       "ad_format": "VIDEO",
@@ -336,7 +336,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 9,
       "matched_keywords": [],
-      "preview_text": ""
+      "preview_text": "x3e공단기 | x3e9급 환급 | x3e프리패스 | x3e얼리버드 | x3e9급 환급 프리패스 얼리버드 | x3e국어 영어 행정법 등 전 | x3e과목 강사 무제한 수강 | x3e기간 내 마음껏 듣고"
     },
     {
       "ad_format": "VIDEO",
@@ -350,7 +350,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 21,
       "matched_keywords": [],
-      "preview_text": ""
+      "preview_text": "합격 강의 7일간 무료 수강! | 법무사단기 인기강의, 무료로 직접 들어보세요 | 법무사 7일 무료 프리패스 체험 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | 이 광고를 검토하여 향후 사용 환경을 개선해 드리겠습니다. | 사용자 의견을 참조하여 이 사이트의 광고를 검토하겠습니다. | 광고 종료"
     },
     {
       "ad_format": "IMAGE",
@@ -378,7 +378,7 @@
       "last_shown_date": "2026-12-09",
       "longevity_days": 13,
       "matched_keywords": [],
-      "preview_text": "공무원 공부 계획 플래너 | 공무원 공부 처음이라면 계획부터, 기술단기 스터디 플래너 받아가세요 | 기술단기 | 자세히 알아보기"
+      "preview_text": ""
     },
     {
       "ad_format": "TEXT",
@@ -500,11 +500,13 @@
       "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16228012149539078145?region=KR",
       "domain": "",
       "first_shown_date": "2026-05-21",
-      "is_gyung_related": false,
+      "is_gyung_related": true,
       "last_shown_date": "2026-12-09",
       "longevity_days": 203,
-      "matched_keywords": [],
-      "preview_text": ""
+      "matched_keywords": [
+        "경찰"
+      ],
+      "preview_text": "법무사단기 최종합격 스토리 | 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세요 | 자세히 알아보기 | 전직 경찰에서 15개월만에 법무사 단기 합격까지 가능했던 이유 | 법무사단기에 있습니다 | 법무사 합격의 시작과 끝! 법무사단기 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다!"
     },
     {
       "ad_format": "TEXT",

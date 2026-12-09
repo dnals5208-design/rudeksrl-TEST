@@ -256,15 +256,15 @@
 ## 5. 구글 광고 투명성 센터 현황
 
 - **포맷 분포:** IMAGE 10건, TEXT 15건, VIDEO 15건
-- **경단기/경찰 키워드 매칭 소재:** 0건
+- **경단기/경찰 키워드 매칭 소재:** 1건
 
 ### 최장 생존 & 경단기 관련 주요 소재 (상위 15건)
 
 | 소재ID | 포맷 | 경단기추정 | 최초노출 | 최근노출 | 생존일수 | 문구(프리뷰 추출) |
 | --- | --- | --- | --- | --- | --- | --- |
+| [CR16228012149539078145](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16228012149539078145?region=KR) | VIDEO | 경찰 | 2026-05-21 | 2026-12-09 | 203일 | 법무사단기 최종합격 스토리 / 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세요 / 자세히 ... |
 | [CR15578922057151283201](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15578922057151283201?region=KR) | TEXT | - | 2026-05-15 | 2026-12-09 | 209일 | - |
-| [CR10915453439102156801](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR10915453439102156801?region=KR) | VIDEO | - | 2026-05-21 | 2026-12-09 | 203일 | - |
-| [CR16228012149539078145](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16228012149539078145?region=KR) | VIDEO | - | 2026-05-21 | 2026-12-09 | 203일 | - |
+| [CR10915453439102156801](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR10915453439102156801?region=KR) | VIDEO | - | 2026-05-21 | 2026-12-09 | 203일 | 법무사단기 최종합격 스토리 / 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세요 / 자세히 ... |
 | [CR14385298968546377729](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR14385298968546377729?region=KR) | TEXT | - | 2026-07-22 | 2026-12-09 | 141일 | - |
 | [CR16050796851103793153](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16050796851103793153?region=KR) | IMAGE | - | 2026-08-05 | 2026-12-09 | 127일 | - |
 | [CR13826238090831724545](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR13826238090831724545?region=KR) | TEXT | - | 2026-09-02 | 2026-12-09 | 99일 | - |
@@ -275,5 +275,5 @@
 | [CR02733310907932213249](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR02733310907932213249?region=KR) | IMAGE | - | 2026-11-17 | 2026-12-09 | 23일 | - |
 | [CR16141652898521022465](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16141652898521022465?region=KR) | IMAGE | - | 2026-11-17 | 2026-12-09 | 23일 | - |
 | [CR02228551920216178689](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR02228551920216178689?region=KR) | VIDEO | - | 2026-11-19 | 2026-12-09 | 21일 | 법무사단기 평생프리패스 / 법무사단기 평생 프리패스로 50% 특강 쿠폰 3매 + 실전 모의고사 1회 제공! / 평생 프리패스로... |
-| [CR12144915349732589569](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR12144915349732589569?region=KR) | VIDEO | - | 2026-11-19 | 2026-12-09 | 21일 | - |
+| [CR12144915349732589569](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR12144915349732589569?region=KR) | VIDEO | - | 2026-11-19 | 2026-12-09 | 21일 | 합격 강의 7일간 무료 수강! / 법무사단기 인기강의, 무료로 직접 들어보세요 / 법무사 7일 무료 프리패스 체험 / 이 광고... |
 | [CR04677542547273285633](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04677542547273285633?region=KR) | IMAGE | - | 2026-11-21 | 2026-12-09 | 19일 | 합격 목표별 커리큘럼 선택가능 / 지금 시작하면 2027 합격 충분합니다, 프리패스로 대비하세요 / 노무사단기 / 자세히 알아... |
