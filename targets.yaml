@@ -57,3 +57,30 @@ google_ads_transparency:
     - "해커스경찰"
     - "순경"
     - "경간부"
+
+naver_search_ads:
+  keywords:
+    - "경찰공무원"
+    - "경찰공무원시험"
+    - "경찰인강"
+    - "경찰프리패스"
+    - "경찰학원"
+    - "순경시험"
+    - "경찰승진"
+    - "경찰간부"
+    - "경단기"
+    - "해커스경찰"
+    - "김중근"
+    - "강해준"
+  devices:
+    - "PC"
+    - "MO"
+  hackers_identifiers:
+    - "epolice.hackers"
+    - "mpolice.hackers"
+    - "police.hackers"
+    - "해커스경찰"
+    - "해커스 경찰"
+  gyung_identifiers:
+    - "gyung.conects"
+    - "경단기"

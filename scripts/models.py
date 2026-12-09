@@ -43,12 +43,26 @@ class GoogleAdsConfig:
 
 
 @dataclass(frozen=True)
+class NaverAdsConfig:
+    keywords: tuple[str, ...] = ()
+    devices: tuple[str, ...] = ("PC", "MO")
+    hackers_identifiers: tuple[str, ...] = ()
+    gyung_identifiers: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        for dev in self.devices:
+            if dev not in ("PC", "MO"):
+                raise ValueError(f"NaverAdsConfig.devices invalid: {dev}")
+
+
+@dataclass(frozen=True)
 class MonitorConfig:
     brand: str
     competitor: str
     google_sheet_url: str
     landing_targets: tuple[LandingTarget, ...]
     google_ads_transparency: GoogleAdsConfig
+    naver_search_ads: NaverAdsConfig = field(default_factory=NaverAdsConfig)
 
 
 @dataclass(frozen=True)
@@ -56,9 +70,15 @@ class BannerItem:
     alt: str
     src: str
     upload_date: str
+    link_url: str = ""
 
     def to_dict(self) -> dict[str, str]:
-        return {"alt": self.alt, "src": self.src, "upload_date": self.upload_date}
+        return {
+            "alt": self.alt,
+            "src": self.src,
+            "upload_date": self.upload_date,
+            "link_url": self.link_url,
+        }
 
     @classmethod
     def from_dict(cls, data: Mapping[str, object]) -> BannerItem:
@@ -66,6 +86,7 @@ class BannerItem:
             alt=str(data.get("alt", "")),
             src=str(data.get("src", "")),
             upload_date=str(data.get("upload_date", "")),
+            link_url=str(data.get("link_url", "")),
         )
 
 
@@ -329,6 +350,85 @@ class GoogleCreative:
 
 
 @dataclass(frozen=True)
+class NaverAdEntry:
+    rank: int
+    title: str
+    desc: str
+    display_url: str
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "rank": self.rank,
+            "title": self.title,
+            "desc": self.desc,
+            "display_url": self.display_url,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, object]) -> NaverAdEntry:
+        return cls(
+            rank=int(str(data.get("rank", 0))),
+            title=str(data.get("title", "")),
+            desc=str(data.get("desc", "")),
+            display_url=str(data.get("display_url", "")),
+        )
+
+
+@dataclass(frozen=True)
+class NaverKeywordSnapshot:
+    keyword: str
+    device: str
+    status_ok: bool
+    error: str
+    total_ads: int
+    hackers_rank: int | None
+    hackers_title: str
+    hackers_desc: str
+    gyung_rank: int | None
+    gyung_title: str
+    gyung_desc: str
+    top3_summary: str
+    search_url: str
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "keyword": self.keyword,
+            "device": self.device,
+            "status_ok": self.status_ok,
+            "error": self.error,
+            "total_ads": self.total_ads,
+            "hackers_rank": self.hackers_rank,
+            "hackers_title": self.hackers_title,
+            "hackers_desc": self.hackers_desc,
+            "gyung_rank": self.gyung_rank,
+            "gyung_title": self.gyung_title,
+            "gyung_desc": self.gyung_desc,
+            "top3_summary": self.top3_summary,
+            "search_url": self.search_url,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, object]) -> NaverKeywordSnapshot:
+        raw_hr = data.get("hackers_rank")
+        raw_gr = data.get("gyung_rank")
+        return cls(
+            keyword=str(data.get("keyword", "")),
+            device=str(data.get("device", "")),
+            status_ok=bool(data.get("status_ok", False)),
+            error=str(data.get("error", "")),
+            total_ads=int(str(data.get("total_ads", 0))),
+            hackers_rank=int(str(raw_hr)) if raw_hr is not None else None,
+            hackers_title=str(data.get("hackers_title", "")),
+            hackers_desc=str(data.get("hackers_desc", "")),
+            gyung_rank=int(str(raw_gr)) if raw_gr is not None else None,
+            gyung_title=str(data.get("gyung_title", "")),
+            gyung_desc=str(data.get("gyung_desc", "")),
+            top3_summary=str(data.get("top3_summary", "")),
+            search_url=str(data.get("search_url", "")),
+        )
+
+
+@dataclass(frozen=True)
 class DiffEvent:
     timestamp_kst: str
     source: str
@@ -442,6 +542,20 @@ def load_monitor_config(path: Path) -> MonitorConfig:
         gyung_keywords=keywords,
     )
 
+    raw_naver = raw.get("naver_search_ads", {})
+    if not isinstance(raw_naver, Mapping):
+        raise ValueError("naver_search_ads must be a mapping")
+    naver_cfg = NaverAdsConfig(
+        keywords=tuple(str(k).strip() for k in raw_naver.get("keywords", []) if str(k).strip()),
+        devices=tuple(str(d).strip().upper() for d in raw_naver.get("devices", ["PC", "MO"]) if str(d).strip()),
+        hackers_identifiers=tuple(
+            str(x).strip() for x in raw_naver.get("hackers_identifiers", []) if str(x).strip()
+        ),
+        gyung_identifiers=tuple(
+            str(x).strip() for x in raw_naver.get("gyung_identifiers", []) if str(x).strip()
+        ),
+    )
+
     brand = str(raw.get("brand", "")).strip()
     competitor = str(raw.get("competitor", "")).strip()
     sheet_url = str(raw.get("google_sheet_url", "")).strip()
@@ -454,6 +568,7 @@ def load_monitor_config(path: Path) -> MonitorConfig:
         google_sheet_url=sheet_url,
         landing_targets=tuple(targets),
         google_ads_transparency=gads_cfg,
+        naver_search_ads=naver_cfg,
     )
 
 

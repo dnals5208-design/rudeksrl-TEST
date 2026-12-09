@@ -19,7 +19,7 @@
           "프리패스",
           "프리패스 구매하기"
         ],
-        "dom_hash": "e37152e15a5b9cf8",
+        "dom_hash": "2fda7f13ec54d021",
         "prices_sample": [
           "100,000원",
           "200,000원",
@@ -36,71 +36,85 @@
   "banners": [
     {
       "alt": "1년에 단 한번 뿐인 승진 시험, 최고의 선택은 바로 경단기 승진 프리패스 입니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/choice_txt.png",
       "upload_date": ""
     },
     {
       "alt": "1년에 단 한번뿐인 승진시험, 최고의 선택은 바로 경단기 입니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/best_tit.png",
       "upload_date": ""
     },
     {
       "alt": "“왜 지금 대비해야 하는가?”",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_tit.png",
       "upload_date": ""
     },
     {
       "alt": "경단기승진 프리패스",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/top_tit.png",
       "upload_date": ""
     },
     {
       "alt": "난이도, 결코 쉽게 볼 수 없습니다!",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_img2.png",
       "upload_date": ""
     },
     {
       "alt": "높아지는 경쟁 속 여러분의 경쟁자들은 전략적으로 경단기를 선택했습니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/choice_tit.png",
       "upload_date": ""
     },
     {
       "alt": "선생님 이미지",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/260824/top_img.png",
       "upload_date": ""
     },
     {
       "alt": "승진 고득점을 위한 커리큘럼을 제공합니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_img3.png",
       "upload_date": ""
     },
     {
       "alt": "승진 기회는 줄었지만, 경쟁은 치열해졌습니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_img1.png",
       "upload_date": ""
     },
     {
       "alt": "업계 최고의 경단기 교수진과 함께라면 승진은 현실이 됩니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_img1.png",
       "upload_date": ""
     },
     {
       "alt": "왜 경단기여야 하는가?",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_tit.png",
       "upload_date": ""
     },
     {
       "alt": "이미 많은 경쟁자들이 준비를 시작하고 있습니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_img3.png",
       "upload_date": ""
     },
     {
       "alt": "중근사마 카페",
+      "link_url": "https://cafe.naver.com/jungguenkim",
       "src": "https://un-static.conects.com/gyung/main/2026/260820/top_cafe_img.png",
       "upload_date": ""
     },
     {
       "alt": "합격생들이 인정한 강의, 결과로 입증됩니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_advancement",
       "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_img2.png",
       "upload_date": ""
     }

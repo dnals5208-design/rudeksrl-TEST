@@ -19,7 +19,7 @@
           "프리패스",
           "프리패스 구매하기"
         ],
-        "dom_hash": "ffb19b61d8bcb633",
+        "dom_hash": "23e291111a69eecb",
         "prices_sample": [
           "100,000원",
           "200,000원",
@@ -36,41 +36,49 @@
   "banners": [
     {
       "alt": "1년에 한 번 있는 경간부 시험, 한 번에 합격하려면 경간부 전문 선생님과 함께하셔야 합니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_management",
       "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/teacher_tit.png",
       "upload_date": ""
     },
     {
       "alt": "경단기 간부 패스만의 프리미엄 컨텐츠가 단기 합격을 위한 완벽 플랜을 제시합니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_management",
       "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/plan_tit.png",
       "upload_date": ""
     },
     {
       "alt": "경찰 간부 환급 프리패스",
+      "link_url": "https://gyung.conects.com/freepass/police_management",
       "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/261207/top_tit.png",
       "upload_date": ""
     },
     {
       "alt": "선생님 이미지",
+      "link_url": "https://gyung.conects.com/freepass/police_management",
       "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/261207/teacher_img.png",
       "upload_date": ""
     },
     {
       "alt": "이론부터 파이널까지, 경단기만의 경간부 커리큘럼으로 더 확실하게 대비합니다.",
+      "link_url": "https://gyung.conects.com/freepass/police_management",
       "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/step_tit.png",
       "upload_date": ""
     },
     {
       "alt": "중근사마 카페",
+      "link_url": "https://cafe.naver.com/jungguenkim",
       "src": "https://un-static.conects.com/gyung/main/2026/260820/top_cafe_img.png",
       "upload_date": ""
     },
     {
       "alt": "커리큘럼",
+      "link_url": "https://gyung.conects.com/freepass/police_management",
       "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/step_img.png",
       "upload_date": ""
     },
     {
       "alt": "혜택 이밎",
+      "link_url": "https://gyung.conects.com/freepass/police_management",
       "src": "https://un-static.conects.com/gyung/freepass/police_management/v1/pc/plan_img.png",
       "upload_date": ""
     }

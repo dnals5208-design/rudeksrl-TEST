@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from google.oauth2.service_account import Credentials
 import gspread
@@ -19,6 +19,7 @@ from scripts.diff_and_report import (
     load_google_creatives,
     load_landing_snapshot,
     load_longevity_state,
+    load_naver_snapshots,
     load_recent_change_log,
 )
 from scripts.insights import (
@@ -34,6 +35,7 @@ from scripts.models import (
     GoogleCreative,
     LandingSnapshot,
     LongevityRecord,
+    NaverKeywordSnapshot,
     load_monitor_config,
 )
 
@@ -43,14 +45,26 @@ SCOPES = (
     "https://www.googleapis.com/auth/drive",
 )
 
-TAB_DASHBOARD = "📊 종합_판단가이드"
-TAB_PROMO = "🔥 프로모션_배너"
-TAB_PRICING = "💰 가격_상품비교"
-TAB_CHANGES_ADS = "📢 변경이력_구글광고"
-LEGACY_TABS = ("시트1", "배너_이벤트", "가격_CTA", "구글광고", "변경이력")
+TAB_DASHBOARD = "📊 종합_대시보드"
+TAB_NAVER = "🟢 네이버_검색광고"
+TAB_GOOGLE = "🔵 구글_광고투명성"
+TAB_PROMO = "🔥 경단기_프로모션"
+TAB_PRICE_LOG = "💰 가격_변경이력"
+
+LEGACY_TABS = (
+    "시트1",
+    "배너_이벤트",
+    "가격_CTA",
+    "구글광고",
+    "변경이력",
+    "📊 종합_판단가이드",
+    "🔥 프로모션_배너",
+    "💰 가격_상품비교",
+    "📢 변경이력_구글광고",
+)
 
 CHANGE_TYPE_KO: dict[str, str] = {
-    "baseline_initialized": "초기 기준선 저장",
+    "baseline_initialized": "초기 기준선",
     "price_added": "신규 가격 추가",
     "price_removed": "기존 가격 제거",
     "banner_added": "신규 배너 등록",
@@ -61,9 +75,17 @@ CHANGE_TYPE_KO: dict[str, str] = {
     "cta_removed": "CTA 버튼 제거",
     "headline_changed": "핵심 문구 변경",
     "abt_detected": "A/B 테스트 감지",
-    "gads_creative_added": "신규 구글광고 집행",
-    "gads_creative_removed": "구글광고 노출 종료",
+    "gads_creative_added": "신규 구글광고",
+    "gads_creative_removed": "구글광고 종료",
+    "naver_rank_changed": "네이버 순위 변동",
+    "naver_copy_changed": "네이버 문구 변경",
     "collection_error": "수집 오류",
+}
+
+SOURCE_BADGE_KO: dict[str, str] = {
+    "naver_ads": "🟢 네이버",
+    "google_ads": "🔵 구글",
+    "landing": "🔥 경단기사이트",
 }
 
 
@@ -91,9 +113,18 @@ def _hex_rgb(hex_color: str) -> dict[str, float]:
 
 
 def _hyperlink(url: str, label: str = "열기 ↗") -> str:
-    if not url or not url.startswith(("http://", "https://")):
+    clean = url.strip()
+    if clean.startswith("#gid="):
+        safe_label = label.replace('"', "'")
+        return f'=HYPERLINK("{clean}", "{safe_label}")'
+    if not clean.startswith(("http://", "https://")):
         return "-"
-    safe_url = url.replace('"', "%22")
+    safe_url = (
+        clean.replace('"', "%22")
+        .replace(" ", "%20")
+        .replace("(", "%28")
+        .replace(")", "%29")
+    )
     safe_label = label.replace('"', "'")
     return f'=HYPERLINK("{safe_url}", "{safe_label}")'
 
@@ -117,22 +148,28 @@ def _load_credentials() -> Credentials | None:
 
 
 def _ensure_worksheet(
-    spreadsheet: gspread.Spreadsheet, title: str, rows: int, cols: int, rename_from: str = ""
+    spreadsheet: gspread.Spreadsheet, title: str, rows: int, cols: int, rename_from: tuple[str, ...] = ()
 ) -> gspread.Worksheet:
     try:
         ws = spreadsheet.worksheet(title)
     except gspread.WorksheetNotFound:
-        if rename_from:
+        renamed: gspread.Worksheet | None = None
+        for old_name in rename_from:
             try:
-                ws = spreadsheet.worksheet(rename_from)
-                ws.update_title(title)
+                ws_old = spreadsheet.worksheet(old_name)
+                ws_old.update_title(title)
+                renamed = ws_old
+                break
             except gspread.WorksheetNotFound:
-                ws = spreadsheet.add_worksheet(title=title, rows=max(rows, 80), cols=max(cols, 8))
-        else:
-            ws = spreadsheet.add_worksheet(title=title, rows=max(rows, 80), cols=max(cols, 8))
+                continue
+        ws = (
+            renamed
+            if renamed is not None
+            else spreadsheet.add_worksheet(title=title, rows=max(rows, 60), cols=max(cols, 9))
+        )
 
-    target_rows = max(rows + 5, 50)
-    target_cols = max(cols, 6)
+    target_rows = max(rows + 5, 45)
+    target_cols = max(cols, 7)
     if ws.row_count != target_rows or ws.col_count != target_cols:
         ws.resize(rows=target_rows, cols=target_cols)
     return ws
@@ -140,40 +177,40 @@ def _ensure_worksheet(
 
 def _extract_promo_items(
     landings: Sequence[LandingSnapshot],
-    longevity: dict[str, LongevityRecord],
+    longevity: Mapping[str, LongevityRecord],
     today_kst: str,
 ) -> list[tuple[int, str, str, str, str, str, str, str, str]]:
-    """Return sorted tuples: (priority, badge, kind, page, title, date_info, days_str, insight, url)."""
+    """Return sorted tuples: (priority, badge, kind, page, title, date_info, days_str, insight, dest_url)."""
     cutoff_14d = (
         datetime.strptime(today_kst, "%Y-%m-%d").date() - timedelta(days=14)
     ).strftime("%Y-%m-%d")
     items: list[tuple[int, str, str, str, str, str, str, str, str]] = []
-    seen_urls: set[str] = set()
+    seen_keys: set[str] = set()
 
     for snap in landings:
         for ev in snap.events:
-            if not is_gyung_event(ev.url) or ev.url in seen_urls:
+            if not is_gyung_event(ev.url) or ev.url in seen_keys:
                 continue
-            seen_urls.add(ev.url)
+            seen_keys.add(ev.url)
             rec = longevity.get(f"event::{ev.url}")
             days = rec.survival_days if rec else 1
             dday_label, days_left = compute_deadline_dday(ev.deadline, today_kst)
             if days_left is not None and 0 <= days_left <= 7:
                 badge = "⏰ 마감임박"
                 prio = 0
-                insight = f"{dday_label} 종료 예정 — 마감 직후 후속 이벤트·혜택 전환 여부 체크"
+                insight = f"{dday_label} 종료 예정 — 마감 직후 후속 프로모션 여부 체크"
             elif days_left is not None and days_left <= 14:
                 badge = "📅 곧마감"
                 prio = 1
-                insight = f"{dday_label} 종료 예정 — 주력 단기 프로모션 여부 추적"
+                insight = f"{dday_label} 종료 예정 — 단기 프로모션 교체 타이밍 주시"
             elif days >= 14:
                 badge = "🏆 장기유지"
                 prio = 3
-                insight = f"{days}일 이상 유지 중 — 검증된 상시/주력 프로모션 가능성"
+                insight = f"{days}일 이상 유지 중 — 상시 주력 프로모션"
             else:
                 badge = "🟢 진행중"
                 prio = 4
-                insight = "경단기 상시/강사 이벤트 모니터링 대상"
+                insight = "경단기 진행 중 이벤트"
             items.append(
                 (
                     prio,
@@ -189,26 +226,25 @@ def _extract_promo_items(
             )
 
         for b in snap.banners:
-            if is_noise_banner(b.alt, b.src) or b.src in seen_urls:
+            if is_noise_banner(b.alt, b.src) or b.src in seen_keys:
                 continue
-            seen_urls.add(b.src)
+            seen_keys.add(b.src)
             title = decode_banner_title(b.alt, b.src)
+            dest_url = b.link_url if b.link_url.startswith(("http://", "https://")) else snap.url
             rec = longevity.get(f"banner::{snap.target_id}::{b.alt or b.src}")
             days = rec.survival_days if rec else 1
             if b.upload_date >= cutoff_14d:
                 badge = "🔥 최근신규"
                 prio = 2
-                insight = f"{b.upload_date} 신규 제작 배너 — 최근 경단기가 힘주고 있는 주력 소구/강사"
+                insight = f"{b.upload_date} 신규 배너 — 경단기가 최근 밀고 있는 강사/상품"
             elif days >= 14:
                 badge = "🏆 장기유지"
                 prio = 5
-                insight = "장기 노출 배너 — 검증된 고정 소구점"
+                insight = "장기 노출 배너 — 고정 소구점"
             else:
                 badge = "🖼️ 노출중"
                 prio = 6
-                insight = (
-                    f"{b.upload_date} 제작 배너" if b.upload_date else "페이지 고정/상시 배너"
-                )
+                insight = f"{b.upload_date} 제작 배너" if b.upload_date else "페이지 고정 배너"
             items.append(
                 (
                     prio,
@@ -219,16 +255,16 @@ def _extract_promo_items(
                     b.upload_date or "-",
                     f"{days}일",
                     insight,
-                    b.src,
+                    dest_url,
                 )
             )
 
-    items.sort(key=lambda x: (x[0], -len(x[5]), x[5] if x[0] != 2 else "", x[3], x[4]))
-    # Keep recent banners newest-first inside prio 2
     prio2 = sorted([x for x in items if x[0] == 2], key=lambda x: x[5], reverse=True)
-    others = [x for x in items if x[0] != 2]
-    merged = [x for x in others if x[0] < 2] + prio2 + [x for x in others if x[0] > 2]
-    return merged
+    others = sorted(
+        [x for x in items if x[0] != 2],
+        key=lambda x: (x[0], -len(x[5]), x[3], x[4]),
+    )
+    return [x for x in others if x[0] < 2] + prio2 + [x for x in others if x[0] > 2]
 
 
 def build_summary_rows(
@@ -238,83 +274,92 @@ def build_summary_rows(
     creatives: Sequence[GoogleCreative],
     recent_events_count: int,
     updated_kst: str,
-    longevity: dict[str, LongevityRecord] | None = None,
+    longevity: Mapping[str, LongevityRecord] | None = None,
     today_kst: str = "",
+    naver_ads: Sequence[NaverKeywordSnapshot] = (),
+    tab_gids: Mapping[str, int] | None = None,
 ) -> tuple[list[list[str]], SheetLayoutSpec]:
     date_str = today_kst or datetime.now(tz=KST).strftime("%Y-%m-%d")
     long_map = longevity or {}
+    gids = tab_gids or {}
     promo_items = _extract_promo_items(landings, long_map, date_str)
-    gyung_event_count = sum(1 for x in promo_items if x[2] == "이벤트")
     urgent_count = sum(1 for x in promo_items if x[0] in (0, 1))
     recent_banner_count = sum(1 for x in promo_items if x[0] == 2)
-    ok_count = sum(1 for s in landings if s.status_ok)
+    naver_gyung_hits = sum(1 for n in naver_ads if n.gyung_rank is not None)
+    google_winners = sum(1 for c in creatives if c.longevity_days >= 30)
+
+    def tab_link(tab_title: str) -> str:
+        gid = gids.get(tab_title)
+        return _hyperlink(f"#gid={gid}", f"{tab_title} 이동 ↗") if gid is not None else tab_title
 
     rows: list[list[str]] = [
         [f"{competitor} 경쟁사 모니터링 대시보드  |  {brand} 의사결정용", "", "", "", "", "", ""],
-        [f"최종 업데이트: {updated_kst}  ·  대상: 경단기(gyung.conects.com) + 에스티유니타스 구글광고", "", "", "", "", "", ""],
+        [f"업데이트: {updated_kst}  ·  파란색 '열기 ↗' 셀을 클릭 후 뜨는 팝업 링크를 누르면 이동합니다 (모바일/PC 동일)", "", "", "", "", "", ""],
         [],
-        ["감시 페이지 정상", "진행 중 경단기 이벤트", "최근 14일 신규 배너", "누적 변동 감지", "", "", ""],
+        ["🟢 네이버 경단기 노출", "🔵 구글 광고 (30일+ 위너)", "🔥 경단기 신규·마감임박", "📌 누적 변동 감지", "", "", ""],
         [
-            f"{ok_count} / {len(landings)} 페이지",
-            f"{gyung_event_count}건 (마감임박 {urgent_count}건)",
-            f"{recent_banner_count}건",
+            f"{naver_gyung_hits} / {len(naver_ads)}건",
+            f"{google_winners} / {len(creatives)}건",
+            f"신규 {recent_banner_count} · 임박 {urgent_count}건",
             f"{recent_events_count}건",
             "",
             "",
             "",
         ],
         [],
-        ["🧭 이 시트로 무엇을 보고 어떻게 판단하나요? (해커스 경찰 마케터 가이드)", "", "", "", "", "", ""],
-        ["확인 영역", "주목할 신호", "해커스 경찰 판단 및 대응 액션", "확인할 탭", "", "", ""],
+        ["🧭 매체별 확인 포인트 (네이버 vs 구글 vs 경단기 사이트 구분)", "", "", "", "", "", ""],
+        ["매체 / 영역", "핵심 확인 신호", "해커스 경찰 판단 및 대응 액션", "", "", "", "바로가기"],
         [
-            "1. 신규 배너 · 강사 공세",
-            "🔥 최근신규 (14일 이내 제작)",
-            "경단기가 현재 예산을 집중하는 주력 강사·상품 파악 → 해커스 동일 과목 배너/검색광고 방어",
-            TAB_PROMO,
+            "🟢 네이버 검색광고 (PC/MO)",
+            "해커스 vs 경단기 파워링크 순위·문구",
+            "경단기가 1~3위 치고 올라온 키워드 방어 입찰 및 카피 차별화",
             "",
             "",
             "",
+            tab_link(TAB_NAVER),
         ],
         [
-            "2. 이벤트 마감 임박",
-            "⏰ 마감임박 (D-7 이내)",
-            "마감 직후 신규 프로모션·가격 개편 여부를 익일 확인하고 자사 프로모션 일정 조율",
-            TAB_PROMO,
+            "🔵 구글 광고 투명성 센터",
+            "🏆 30일+ 장기 생존 위너 소재",
+            "구글/유튜브에서 오래 살아남은 에스티유니타스 검증 카피 벤치마킹",
             "",
             "",
             "",
+            tab_link(TAB_GOOGLE),
         ],
         [
-            "3. 프리패스 가격 · 혜택 변동",
-            "최저가 · 할인가 · 캐시 변동",
-            "해커스 경찰 동급 패스(환급/비환급) 실결제가·타사 환승 혜택 갭 즉시 점검",
-            TAB_PRICING,
+            "🔥 경단기 자사 사이트 프로모션",
+            "🔥 최근신규 배너 / ⏰ 마감임박 이벤트",
+            "경단기가 최근 미는 주력 강사·특강 파악 및 마감 직후 신규 프로모션 체크",
             "",
             "",
             "",
+            tab_link(TAB_PROMO),
         ],
         [
-            "4. 장기 생존 소재 (위너)",
-            "🏆 14일~30일 이상 유지",
-            "전환 효율이 검증된 '위너 카피·오퍼'로 판단 → 해커스 광고/랜딩 소구점 벤치마킹",
-            TAB_CHANGES_ADS,
+            "💰 경단기 상품 가격 · 변경이력",
+            "최저가·혜택 변동 / Git Diff 타임라인",
+            "해커스 경찰 동급 프리패스 실결제가·타사 환승 혜택 갭 즉시 비교",
             "",
             "",
             "",
+            tab_link(TAB_PRICE_LOG),
         ],
         [],
         ["🚨 지금 당장 체크할 경단기 핵심 움직임 (마감임박 이벤트 + 최근 14일 신규 배너)", "", "", "", "", "", ""],
         ["신호 배지", "구분", "페이지", "캠페인 · 이벤트명", "시점 / 마감", "해커스 체크포인트", "바로가기"],
     ]
 
+    # Never merge any =HYPERLINK cell; col 6 (G) stays unmerged on every row
     merges: list[tuple[int, int, int, int]] = [
         (0, 1, 0, 7),
         (1, 2, 0, 7),
         (6, 7, 0, 7),
-        (8, 9, 3, 7),
-        (9, 10, 3, 7),
-        (10, 11, 3, 7),
-        (11, 12, 3, 7),
+        (7, 8, 2, 6),
+        (8, 9, 2, 6),
+        (9, 10, 2, 6),
+        (10, 11, 2, 6),
+        (11, 12, 2, 6),
         (13, 14, 0, 7),
     ]
 
@@ -329,7 +374,7 @@ def build_summary_rows(
 
     rows.append([])
     sec3_row = len(rows)
-    rows.append(["💰 경단기 주력 상품 · 페이지별 요약", "", "", "", "", "", ""])
+    rows.append(["💰 경단기 자사 사이트 페이지별 요약", "", "", "", "", "", ""])
     merges.append((sec3_row, sec3_row + 1, 0, 7))
     hdr3_row = len(rows)
     rows.append(["상품 / 페이지", "수집상태", "가격대 (최저 ~ 최고)", "경단기 이벤트", "배너 수", "A/B 테스트 여부", "바로가기"])
@@ -363,139 +408,110 @@ def build_summary_rows(
         kpi_label_row=3,
         kpi_value_row=4,
         merge_ranges=tuple(merges),
-        col_widths=(150, 180, 280, 260, 120, 250, 95),
+        col_widths=(175, 210, 310, 250, 120, 240, 100),
         frozen_rows=2,
         center_cols=(0, 1, 4, 6),
     )
     return rows, spec
 
 
-def build_promo_rows(
-    landings: Sequence[LandingSnapshot],
-    longevity: dict[str, LongevityRecord],
-    today_kst: str,
+def build_naver_ads_rows(
+    naver_ads: Sequence[NaverKeywordSnapshot],
 ) -> tuple[list[list[str]], SheetLayoutSpec]:
     rows: list[list[str]] = [
-        ["신호 배지", "구분", "페이지", "캠페인 · 이벤트명", "업로드 / 마감", "관측 생존일", "마케터 해석", "바로가기"]
+        [
+            "키워드",
+            "디바이스",
+            "해커스경찰 순위",
+            "경단기 순위",
+            "경쟁 판정",
+            "경단기 광고 제목 · 설명",
+            "해커스경찰 광고 제목 · 설명",
+            "상위 TOP 3 노출",
+            "네이버 확인",
+        ]
     ]
-    for item in _extract_promo_items(landings, longevity, today_kst):
-        rows.append(
-            [item[1], item[2], item[3], item[4], item[5], item[6], item[7], _hyperlink(item[8])]
-        )
-    spec = SheetLayoutSpec(
-        table_header_rows=(0,),
-        col_widths=(115, 95, 165, 310, 120, 90, 320, 90),
-        frozen_rows=1,
-        center_cols=(0, 1, 4, 5, 7),
-    )
-    return rows, spec
-
-
-def build_pricing_rows(
-    landings: Sequence[LandingSnapshot],
-) -> tuple[list[list[str]], SheetLayoutSpec]:
-    rows: list[list[str]] = [
-        ["경단기 주력 상품 가격 비교 & 프로모션 소구 문구", "", "", "", "", "", ""],
-        ["상품 / 페이지", "최저가", "최고가", "노출 가격 전체", "핵심 혜택 · 상품 구성 카피", "A/B 테스트", "바로가기"],
-    ]
-    merges: list[tuple[int, int, int, int]] = [(0, 1, 0, 7)]
-
-    for snap in landings:
-        if not snap.prices and snap.kind not in ("freepass",):
+    for ns in naver_ads:
+        if not ns.status_ok:
+            rows.append(
+                [
+                    ns.keyword,
+                    ns.device,
+                    "-",
+                    "-",
+                    "⚠️ 수집실패",
+                    ns.error[:80],
+                    "-",
+                    "-",
+                    _hyperlink(ns.search_url, "네이버 열기 ↗"),
+                ]
+            )
             continue
-        clean_hl = [h for h in snap.headlines if not is_noise_headline(h)]
-        key_copy = " / ".join(clean_hl[:4]) if clean_hl else "-"
-        abt_txt = (
-            f"🧪 분기 ({snap.abt.variant_count}안)"
-            if snap.abt.abt_detected
-            else "단일안"
+
+        hr_str = f"{ns.hackers_rank}위" if ns.hackers_rank else "미노출"
+        gr_str = f"{ns.gyung_rank}위" if ns.gyung_rank else "미노출"
+        if ns.gyung_rank is None and ns.hackers_rank is not None:
+            verdict = "✅ 해커스 단독/우위"
+        elif ns.gyung_rank is not None and ns.hackers_rank is None:
+            verdict = "🚨 경단기 단독노출"
+        elif ns.gyung_rank is not None and ns.hackers_rank is not None:
+            if ns.hackers_rank < ns.gyung_rank:
+                verdict = "✅ 해커스 우위"
+            elif ns.hackers_rank > ns.gyung_rank:
+                verdict = "🚨 경단기 우위"
+            else:
+                verdict = "⚔️ 동순위"
+        else:
+            verdict = "➖ 양사 미노출"
+
+        gyung_copy = (
+            f"{ns.gyung_title}\n{ns.gyung_desc}".strip() if ns.gyung_title else "-"
+        )
+        hackers_copy = (
+            f"{ns.hackers_title}\n{ns.hackers_desc}".strip() if ns.hackers_title else "-"
         )
         rows.append(
             [
-                snap.target_name,
-                snap.prices[0] if snap.prices else "-",
-                snap.prices[-1] if snap.prices else "-",
-                ", ".join(snap.prices) if snap.prices else "-",
-                key_copy[:260],
-                abt_txt,
-                _hyperlink(snap.url),
+                ns.keyword,
+                ns.device,
+                hr_str,
+                gr_str,
+                verdict,
+                gyung_copy,
+                hackers_copy,
+                ns.top3_summary or "-",
+                _hyperlink(ns.search_url, "네이버 열기 ↗"),
             ]
         )
 
-    rows.append([])
-    sec2 = len(rows)
-    rows.append(["📝 상품별 핵심 카피 & CTA 상세 (UI 노이즈 제외)", "", "", "", "", "", ""])
-    merges.append((sec2, sec2 + 1, 0, 7))
-    hdr2 = len(rows)
-    rows.append(["페이지", "구분", "마케팅 카피 / CTA 문구", "연결 URL", "", "", ""])
-    for snap in landings:
-        for hl in snap.headlines:
-            if is_noise_headline(hl):
-                continue
-            r_idx = len(rows)
-            rows.append([snap.target_name, "상품카피", hl, _hyperlink(snap.url), "", "", ""])
-            merges.append((r_idx, r_idx + 1, 3, 7))
-        for cta in snap.ctas:
-            if cta.text in ("무료강좌", "수강신청", "이벤트", "프리패스", "이벤트 유의사항"):
-                continue
-            r_idx = len(rows)
-            rows.append([snap.target_name, "CTA버튼", cta.text, _hyperlink(cta.href), "", "", ""])
-            merges.append((r_idx, r_idx + 1, 3, 7))
+    if len(rows) == 1:
+        rows.append(["-", "-", "-", "-", "미수집", "한국 IP에서 run_monitor.py --only naver_ads 실행 필요", "-", "-", "-"])
 
     spec = SheetLayoutSpec(
-        section_rows=(0, sec2),
-        table_header_rows=(1, hdr2),
-        merge_ranges=tuple(merges),
-        col_widths=(175, 100, 100, 260, 340, 110, 90),
-        frozen_rows=2,
-        center_cols=(1, 2, 5, 6),
+        table_header_rows=(0,),
+        col_widths=(125, 80, 105, 95, 130, 290, 290, 250, 115),
+        frozen_rows=1,
+        center_cols=(1, 2, 3, 4, 8),
     )
     return rows, spec
 
 
-def build_changes_and_gads_rows(
-    recent_events: Sequence[DiffEvent],
+def build_google_ads_rows(
     creatives: Sequence[GoogleCreative],
 ) -> tuple[list[list[str]], SheetLayoutSpec]:
     rows: list[list[str]] = [
-        ["📌 경단기 & 구글광고 변경 감지 타임라인 (Git Diff 기록)", "", "", "", "", "", "", ""],
-        ["시각 (KST)", "대상", "변동 유형", "변경 내용 요약", "변경 전", "변경 후", "", ""],
+        [
+            "브랜드 분류",
+            "효율 판정",
+            "포맷",
+            "최초노출일",
+            "최근노출일",
+            "생존일수",
+            "구글/유튜브 광고 카피 (프리뷰 추출)",
+            "구글 확인",
+        ]
     ]
-    merges: list[tuple[int, int, int, int]] = [(0, 1, 0, 8)]
-
-    prioritized_events = sorted(
-        recent_events,
-        key=lambda e: (1 if e.change_type == "baseline_initialized" else 0),
-    )
-    if prioritized_events:
-        for ev in prioritized_events[:40]:
-            r_idx = len(rows)
-            rows.append(
-                [
-                    ev.timestamp_kst,
-                    ev.target_id,
-                    CHANGE_TYPE_KO.get(ev.change_type, ev.change_type),
-                    ev.summary,
-                    ev.before[:120] or "-",
-                    ev.after[:120] or "-",
-                    "",
-                    "",
-                ]
-            )
-            merges.append((r_idx, r_idx + 1, 5, 8))
-    else:
-        r_idx = len(rows)
-        rows.append(["-", "-", "-", "감지된 변경 이력이 없습니다.", "-", "-", "", ""])
-        merges.append((r_idx, r_idx + 1, 5, 8))
-
-    rows.append([])
-    sec2 = len(rows)
-    rows.append(["🎯 에스티유니타스 구글 광고 투명성 센터 (30일+ 위너 소재 벤치마킹)", "", "", "", "", "", "", ""])
-    merges.append((sec2, sec2 + 1, 0, 8))
-    hdr2 = len(rows)
-    rows.append(["브랜드 분류", "효율 판정", "포맷", "최초노출일", "최근노출일", "생존일수", "광고 카피 (프리뷰 추출)", "광고 보기"])
-
-    ordered_ads = sorted(
+    ordered = sorted(
         creatives,
         key=lambda c: (
             -int(bool(c.preview_text.strip())),
@@ -504,7 +520,7 @@ def build_changes_and_gads_rows(
             c.creative_id,
         ),
     )
-    for c in ordered_ads:
+    for c in ordered:
         brand_label, eff_label = classify_st_unitas_brand(c)
         rows.append(
             [
@@ -514,18 +530,103 @@ def build_changes_and_gads_rows(
                 c.first_shown_date or "-",
                 c.last_shown_date or "-",
                 f"{c.longevity_days}일",
-                c.preview_text or "(이미지/영상 소재 - 클릭해 직접 확인)",
-                _hyperlink(c.detail_url),
+                c.preview_text or "(이미지/영상 소재 - 우측 링크 클릭해 구글에서 확인)",
+                _hyperlink(c.detail_url, "구글 열기 ↗"),
             ]
         )
+
+    spec = SheetLayoutSpec(
+        table_header_rows=(0,),
+        col_widths=(135, 120, 85, 105, 105, 85, 420, 110),
+        frozen_rows=1,
+        center_cols=(1, 2, 3, 4, 5, 7),
+    )
+    return rows, spec
+
+
+def build_promo_rows(
+    landings: Sequence[LandingSnapshot],
+    longevity: Mapping[str, LongevityRecord],
+    today_kst: str,
+) -> tuple[list[list[str]], SheetLayoutSpec]:
+    rows: list[list[str]] = [
+        ["신호 배지", "구분", "페이지", "캠페인 · 이벤트명", "업로드 / 마감", "관측 생존일", "마케터 해석", "페이지 열기"]
+    ]
+    for item in _extract_promo_items(landings, longevity, today_kst):
+        rows.append(
+            [item[1], item[2], item[3], item[4], item[5], item[6], item[7], _hyperlink(item[8], "페이지 열기 ↗")]
+        )
+    spec = SheetLayoutSpec(
+        table_header_rows=(0,),
+        col_widths=(115, 95, 165, 310, 120, 90, 310, 110),
+        frozen_rows=1,
+        center_cols=(0, 1, 4, 5, 7),
+    )
+    return rows, spec
+
+
+def build_pricing_and_log_rows(
+    landings: Sequence[LandingSnapshot],
+    recent_events: Sequence[DiffEvent],
+) -> tuple[list[list[str]], SheetLayoutSpec]:
+    rows: list[list[str]] = [
+        ["💰 경단기 주력 상품 가격 비교 & 핵심 혜택 문구", "", "", "", "", "", ""],
+        ["상품 / 페이지", "최저가", "최고가", "노출 가격 전체", "핵심 혜택 · 상품 구성 카피", "A/B 테스트", "페이지 열기"],
+    ]
+    merges: list[tuple[int, int, int, int]] = [(0, 1, 0, 7)]
+
+    for snap in landings:
+        if not snap.prices and snap.kind not in ("freepass",):
+            continue
+        clean_hl = [h for h in snap.headlines if not is_noise_headline(h)]
+        key_copy = " / ".join(clean_hl[:4]) if clean_hl else "-"
+        abt_txt = f"🧪 분기 ({snap.abt.variant_count}안)" if snap.abt.abt_detected else "단일안"
+        rows.append(
+            [
+                snap.target_name,
+                snap.prices[0] if snap.prices else "-",
+                snap.prices[-1] if snap.prices else "-",
+                ", ".join(snap.prices) if snap.prices else "-",
+                key_copy[:260],
+                abt_txt,
+                _hyperlink(snap.url, "페이지 열기 ↗"),
+            ]
+        )
+
+    rows.append([])
+    sec2 = len(rows)
+    rows.append(["📌 통합 변경 감지 타임라인 (매체 구분: 🟢 네이버 / 🔵 구글 / 🔥 경단기사이트)", "", "", "", "", "", ""])
+    merges.append((sec2, sec2 + 1, 0, 7))
+    hdr2 = len(rows)
+    rows.append(["시각 (KST)", "매체", "대상", "변동 유형", "변경 내용 요약", "변경 전", "변경 후"])
+
+    prioritized = sorted(
+        recent_events,
+        key=lambda e: (1 if e.change_type == "baseline_initialized" else 0),
+    )
+    if prioritized:
+        for ev in prioritized[:60]:
+            rows.append(
+                [
+                    ev.timestamp_kst,
+                    SOURCE_BADGE_KO.get(ev.source, ev.source),
+                    ev.target_id,
+                    CHANGE_TYPE_KO.get(ev.change_type, ev.change_type),
+                    ev.summary,
+                    ev.before[:100] or "-",
+                    ev.after[:100] or "-",
+                ]
+            )
+    else:
+        rows.append(["-", "-", "-", "-", "감지된 변경 이력이 없습니다.", "-", "-"])
 
     spec = SheetLayoutSpec(
         section_rows=(0, sec2),
         table_header_rows=(1, hdr2),
         merge_ranges=tuple(merges),
-        col_widths=(135, 120, 125, 110, 110, 85, 390, 90),
+        col_widths=(175, 110, 140, 180, 340, 130, 130),
         frozen_rows=0,
-        center_cols=(1, 2, 3, 4, 5, 7),
+        center_cols=(1, 2, 5, 6),
     )
     return rows, spec
 
@@ -586,12 +687,11 @@ def _build_format_requests(
                         },
                     }
                 },
-                "fields": "userEnteredFormat(backgroundColor,textFormat,verticalAlignment,wrapStrategy,borders)",
+                "fields": "userEnteredFormat(backgroundColor,verticalAlignment,wrapStrategy,borders),userEnteredFormat.textFormat(fontFamily,fontSize,foregroundColor,bold)",
             }
         },
     ]
 
-    # Column widths & center alignments
     for idx, width in enumerate(spec.col_widths[:col_count]):
         reqs.append(
             {
@@ -607,6 +707,7 @@ def _build_format_requests(
                 }
             }
         )
+
     for col_idx in spec.center_cols:
         if col_idx < col_count:
             reqs.append(
@@ -625,7 +726,6 @@ def _build_format_requests(
                 }
             )
 
-    # Zebra striping for ordinary data rows
     special_rows = (
         set(spec.title_rows)
         | set(spec.subtitle_rows)
@@ -659,20 +759,40 @@ def _build_format_requests(
                 }
             )
 
-        # Badge cell color accents
         for c_idx, val in enumerate(rows[r_idx]):
             text = str(val)
+            if text.startswith("=HYPERLINK("):
+                reqs.append(
+                    {
+                        "repeatCell": {
+                            "range": {
+                                "sheetId": sheet_id,
+                                "startRowIndex": r_idx,
+                                "endRowIndex": r_idx + 1,
+                                "startColumnIndex": c_idx,
+                                "endColumnIndex": c_idx + 1,
+                            },
+                            "cell": {
+                                "userEnteredFormat": {
+                                    "textFormat": {
+                                        "bold": True,
+                                        "foregroundColor": _hex_rgb("#1155CC"),
+                                    }
+                                }
+                            },
+                            "fields": "userEnteredFormat.textFormat(bold,foregroundColor)",
+                        }
+                    }
+                )
+                continue
+
             bg_fg: tuple[str, str] | None = None
-            if text.startswith(("⏰", "🔥")):
+            if text.startswith(("⏰", "🔥", "🚨")):
                 bg_fg = ("#FCE8E6", "#C5221F")
-            elif text.startswith("📅"):
+            elif text.startswith(("📅", "🧪", "⚔️")):
                 bg_fg = ("#FEF7E0", "#B06000")
-            elif text.startswith("🏆"):
+            elif text.startswith(("🏆", "✅")):
                 bg_fg = ("#E6F4EA", "#137333")
-            elif text.startswith("✅"):
-                bg_fg = ("#E8F0FE", "#1967D2")
-            elif text.startswith("🧪"):
-                bg_fg = ("#FEF7E0", "#B06000")
             if bg_fg is not None:
                 reqs.append(
                     {
@@ -846,16 +966,17 @@ def _build_format_requests(
     return reqs
 
 
-def _write_and_collect_formats(
-    spreadsheet: gspread.Spreadsheet,
-    title: str,
+def _write_sheet_with_ws(
+    ws: gspread.Worksheet,
     rows: Sequence[Sequence[str]],
     spec: SheetLayoutSpec,
-    rename_from: str = "",
 ) -> tuple[int, list[dict[str, object]]]:
     max_cols = max((len(r) for r in rows), default=1)
     padded = [list(r) + [""] * (max_cols - len(r)) for r in rows]
-    ws = _ensure_worksheet(spreadsheet, title, len(padded), max_cols, rename_from=rename_from)
+    target_rows = max(len(padded) + 5, 45)
+    target_cols = max(max_cols, 7)
+    if ws.row_count != target_rows or ws.col_count != target_cols:
+        ws.resize(rows=target_rows, cols=target_cols)
     ws.clear()
     if padded:
         ws.update(values=padded, range_name="A1", value_input_option="USER_ENTERED")
@@ -883,6 +1004,7 @@ def sync_to_google_sheet(repo_root: Path) -> int:
         if snap is not None:
             landings.append(snap)
 
+    naver_ads = load_naver_snapshots(repo_root / "snapshots" / "naver_ads" / "powerlink.json")
     creatives = load_google_creatives(
         repo_root / "snapshots" / "google_ads" / "st_unitas_creatives.json"
     )
@@ -896,6 +1018,21 @@ def sync_to_google_sheet(repo_root: Path) -> int:
     client = gspread.authorize(creds)
     spreadsheet = client.open_by_url(config.google_sheet_url)
 
+    # Ensure all 5 tabs exist first so dashboard can link directly to each tab's gid
+    ws_dash = _ensure_worksheet(spreadsheet, TAB_DASHBOARD, 60, 7, rename_from=("시트1", "📊 종합_판단가이드"))
+    ws_naver = _ensure_worksheet(spreadsheet, TAB_NAVER, 60, 9)
+    ws_google = _ensure_worksheet(spreadsheet, TAB_GOOGLE, 60, 8, rename_from=("📢 변경이력_구글광고",))
+    ws_promo = _ensure_worksheet(spreadsheet, TAB_PROMO, 150, 8, rename_from=("🔥 프로모션_배너",))
+    ws_price = _ensure_worksheet(spreadsheet, TAB_PRICE_LOG, 100, 7, rename_from=("💰 가격_상품비교",))
+
+    tab_gids = {
+        TAB_DASHBOARD: ws_dash.id,
+        TAB_NAVER: ws_naver.id,
+        TAB_GOOGLE: ws_google.id,
+        TAB_PROMO: ws_promo.id,
+        TAB_PRICE_LOG: ws_price.id,
+    }
+
     dash_rows, dash_spec = build_summary_rows(
         config.brand,
         config.competitor,
@@ -905,35 +1042,34 @@ def sync_to_google_sheet(repo_root: Path) -> int:
         updated_kst,
         longevity=longevity,
         today_kst=today_kst,
+        naver_ads=naver_ads,
+        tab_gids=tab_gids,
     )
+    naver_rows, naver_spec = build_naver_ads_rows(naver_ads)
+    google_rows, google_spec = build_google_ads_rows(creatives)
     promo_rows, promo_spec = build_promo_rows(landings, longevity, today_kst)
-    price_rows, price_spec = build_pricing_rows(landings)
-    chg_rows, chg_spec = build_changes_and_gads_rows(recent_events, creatives)
+    price_rows, price_spec = build_pricing_and_log_rows(landings, recent_events)
 
     all_format_reqs: list[dict[str, object]] = []
     counts: dict[str, int] = {}
 
-    for title, rows, spec, rename_from in (
-        (TAB_DASHBOARD, dash_rows, dash_spec, "시트1"),
-        (TAB_PROMO, promo_rows, promo_spec, ""),
-        (TAB_PRICING, price_rows, price_spec, ""),
-        (TAB_CHANGES_ADS, chg_rows, chg_spec, ""),
+    for ws, rows, spec in (
+        (ws_dash, dash_rows, dash_spec),
+        (ws_naver, naver_rows, naver_spec),
+        (ws_google, google_rows, google_spec),
+        (ws_promo, promo_rows, promo_spec),
+        (ws_price, price_rows, price_spec),
     ):
-        cnt, reqs = _write_and_collect_formats(
-            spreadsheet, title, rows, spec, rename_from=rename_from
-        )
-        counts[title] = cnt
+        cnt, reqs = _write_sheet_with_ws(ws, rows, spec)
+        counts[ws.title] = cnt
         all_format_reqs.extend(reqs)
 
-    # Remove legacy raw tabs if present
-    keep_titles = {TAB_DASHBOARD, TAB_PROMO, TAB_PRICING, TAB_CHANGES_ADS}
+    keep_titles = {TAB_DASHBOARD, TAB_NAVER, TAB_GOOGLE, TAB_PROMO, TAB_PRICE_LOG}
     for ws in list(spreadsheet.worksheets()):
         if ws.title in LEGACY_TABS and ws.title not in keep_titles:
             spreadsheet.del_worksheet(ws)
 
-    # Reorder tabs cleanly and apply all visual formatting in one batch
-    for idx, tab_title in enumerate((TAB_DASHBOARD, TAB_PROMO, TAB_PRICING, TAB_CHANGES_ADS)):
-        ws = spreadsheet.worksheet(tab_title)
+    for idx, ws in enumerate((ws_dash, ws_naver, ws_google, ws_promo, ws_price)):
         all_format_reqs.append(
             {
                 "updateSheetProperties": {

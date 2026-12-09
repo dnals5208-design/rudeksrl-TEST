@@ -302,7 +302,20 @@ def summarize_abt_sessions(
     )
 
 
-def _normalize_banners(raw_imgs: Sequence[Mapping[str, str]]) -> tuple[BannerItem, ...]:
+def _extract_banner_link(raw_href: str, page_url: str) -> str:
+    href = raw_href.strip()
+    if href.startswith("javascript:site_banner_link"):
+        m = re.search(r"'(https?://[^']+)'", href)
+        if m:
+            return normalize_url(m.group(1))
+    if href.startswith(("http://", "https://")):
+        return normalize_url(href)
+    return normalize_url(page_url)
+
+
+def _normalize_banners(
+    raw_imgs: Sequence[Mapping[str, str]], page_url: str = ""
+) -> tuple[BannerItem, ...]:
     dedup: dict[tuple[str, str], BannerItem] = {}
     for img in raw_imgs:
         src = normalize_url(str(img.get("src", "")))
@@ -318,7 +331,10 @@ def _normalize_banners(raw_imgs: Sequence[Mapping[str, str]]) -> tuple[BannerIte
         if "header_logo" in lower_src or "icon" in lower_src:
             continue
         upload_date = extract_upload_date(src)
-        dedup[(alt, src)] = BannerItem(alt=alt, src=src, upload_date=upload_date)
+        link_url = _extract_banner_link(str(img.get("href", "")), page_url)
+        dedup[(alt, src)] = BannerItem(
+            alt=alt, src=src, upload_date=upload_date, link_url=link_url
+        )
     return tuple(dedup[k] for k in sorted(dedup))
 
 
@@ -423,10 +439,14 @@ async def _collect_single_session(
                 const headings = Array.from(
                     document.querySelectorAll('h1, h2, h3, .tit, .title, [class*="tit"], [class*="pass"], [class*="event"]')
                 ).map(el => (el.innerText || "").trim());
-                const imgs = Array.from(document.querySelectorAll("img")).map(img => ({
-                    alt: (img.alt || "").trim(),
-                    src: img.currentSrc || img.src || ""
-                }));
+                const imgs = Array.from(document.querySelectorAll("img")).map(img => {
+                    const anchor = img.closest("a");
+                    return {
+                        alt: (img.alt || "").trim(),
+                        src: img.currentSrc || img.src || "",
+                        href: anchor ? (anchor.getAttribute("href") || anchor.href || "") : ""
+                    };
+                });
                 const ctas = Array.from(document.querySelectorAll("a, button")).map(el => ({
                     text: (el.innerText || "").trim(),
                     href: el.href || el.getAttribute("href") || ""
@@ -465,7 +485,7 @@ async def _collect_single_session(
     headlines = _normalize_headlines(
         [str(x) for x in dom_data.get("headings", [])]
     )
-    banners = _normalize_banners(dom_data.get("imgs", []))
+    banners = _normalize_banners(dom_data.get("imgs", []), target.url)
     ctas = _normalize_ctas(dom_data.get("ctas", []))
     events = _normalize_events(target.kind, dom_data.get("links", []))
     utm_links = extract_utm_links(dom_data.get("links", []))

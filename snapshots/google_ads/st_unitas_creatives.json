@@ -17,6 +17,20 @@
       "preview_text": ""
     },
     {
+      "ad_format": "TEXT",
+      "advertiser_id": "AR10240318330023968769",
+      "advertiser_name": "(주)에스티유니타스",
+      "creative_id": "CR01514573908597014529",
+      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR01514573908597014529?region=KR",
+      "domain": "",
+      "first_shown_date": "2026-09-01",
+      "is_gyung_related": false,
+      "last_shown_date": "2026-12-09",
+      "longevity_days": 100,
+      "matched_keywords": [],
+      "preview_text": ""
+    },
+    {
       "ad_format": "VIDEO",
       "advertiser_id": "AR10240318330023968769",
       "advertiser_name": "(주)에스티유니타스",
@@ -213,20 +227,6 @@
       "preview_text": ""
     },
     {
-      "ad_format": "IMAGE",
-      "advertiser_id": "AR10240318330023968769",
-      "advertiser_name": "(주)에스티유니타스",
-      "creative_id": "CR07082884761730940929",
-      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07082884761730940929?region=KR",
-      "domain": "",
-      "first_shown_date": "2026-11-27",
-      "is_gyung_related": false,
-      "last_shown_date": "2026-12-09",
-      "longevity_days": 13,
-      "matched_keywords": [],
-      "preview_text": "합격 노하우 확인하기 | 공시 전문 스터디 플래너 패키지 받고 합격 노하우를 확인하세요 | 기술단기 | 자세히 알아보기"
-    },
-    {
       "ad_format": "TEXT",
       "advertiser_id": "AR10240318330023968769",
       "advertiser_name": "(주)에스티유니타스",
@@ -365,20 +365,6 @@
       "longevity_days": 9,
       "matched_keywords": [],
       "preview_text": ""
-    },
-    {
-      "ad_format": "IMAGE",
-      "advertiser_id": "AR10240318330023968769",
-      "advertiser_name": "(주)에스티유니타스",
-      "creative_id": "CR13045650668369477633",
-      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR13045650668369477633?region=KR",
-      "domain": "",
-      "first_shown_date": "2026-11-27",
-      "is_gyung_related": false,
-      "last_shown_date": "2026-12-09",
-      "longevity_days": 13,
-      "matched_keywords": [],
-      "preview_text": "공무원 공부 계획 플래너 | 공무원 공부 처음이라면 계획부터, 기술단기 스터디 플래너 받아가세요 | 기술단기 | 자세히 알아보기"
     },
     {
       "ad_format": "TEXT",
@@ -549,6 +535,20 @@
       "longevity_days": 9,
       "matched_keywords": [],
       "preview_text": ""
+    },
+    {
+      "ad_format": "TEXT",
+      "advertiser_id": "AR10240318330023968769",
+      "advertiser_name": "(주)에스티유니타스",
+      "creative_id": "CR18348424824830820353",
+      "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18348424824830820353?region=KR",
+      "domain": "",
+      "first_shown_date": "2026-11-24",
+      "is_gyung_related": false,
+      "last_shown_date": "2026-12-09",
+      "longevity_days": 16,
+      "matched_keywords": [],
+      "preview_text": "차수별 선착순 100명 무료 - 자동 채점과 해설까지 제공 | 모의고사 1회 무료! 리부트 앱에서 자동 채점과 토익 예측 점수, 해설까지."
     },
     {
       "ad_format": "IMAGE",

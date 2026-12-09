@@ -11,12 +11,19 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.collect_google_ads import collect_google_ads_transparency
 from scripts.collect_landing import collect_all_landings
+from scripts.collect_naver_ads import collect_naver_search_ads
 from scripts.diff_and_report import (
     load_google_creatives,
     load_landing_snapshot,
+    load_naver_snapshots,
     save_and_diff_all,
 )
-from scripts.models import GoogleCreative, LandingSnapshot, load_monitor_config
+from scripts.models import (
+    GoogleCreative,
+    LandingSnapshot,
+    NaverKeywordSnapshot,
+    load_monitor_config,
+)
 
 
 def _load_preserved_landings(
@@ -36,13 +43,20 @@ async def _run_pipeline(repo_root: Path, only: str) -> int:
     config = load_monitor_config(config_path)
 
     run_landing = only in ("all", "landing")
+    run_naver = only in ("all", "naver_ads")
     run_gads = only in ("all", "google_ads")
 
-    landings: list[LandingSnapshot] = []
-    if run_landing:
-        landings = await collect_all_landings(config.landing_targets)
-    else:
-        landings = _load_preserved_landings(repo_root, config.landing_targets)
+    landings: list[LandingSnapshot] = (
+        await collect_all_landings(config.landing_targets)
+        if run_landing
+        else _load_preserved_landings(repo_root, config.landing_targets)
+    )
+
+    naver_ads: list[NaverKeywordSnapshot] = (
+        await collect_naver_search_ads(config.naver_search_ads)
+        if run_naver
+        else load_naver_snapshots(repo_root / "snapshots" / "naver_ads" / "powerlink.json")
+    )
 
     creatives: list[GoogleCreative] = []
     gads_error = ""
@@ -56,23 +70,19 @@ async def _run_pipeline(repo_root: Path, only: str) -> int:
         )
 
     ok_landings = sum(1 for snap in landings if snap.status_ok)
-    if run_landing and not run_gads and ok_landings == 0:
+    ok_naver = sum(1 for snap in naver_ads if snap.status_ok)
+
+    if run_landing and not run_gads and not run_naver and ok_landings == 0:
         print("[ERROR] All landing targets failed.", file=sys.stderr)
-        for snap in landings:
-            print(f"  - {snap.target_id}: {snap.error}", file=sys.stderr)
         return 1
-    if run_gads and not run_landing and not creatives and gads_error:
+    if run_naver and not run_landing and not run_gads and ok_naver == 0:
+        print("[ERROR] All Naver search ad keywords failed.", file=sys.stderr)
+        return 1
+    if run_gads and not run_landing and not run_naver and not creatives and gads_error:
         print(f"[ERROR] Google Ads Transparency failed: {gads_error}", file=sys.stderr)
         return 1
-    if run_landing and run_gads and ok_landings == 0 and not creatives:
-        print(
-            "[ERROR] All landing targets and Google Ads Transparency failed.",
-            file=sys.stderr,
-        )
-        for snap in landings:
-            print(f"  - {snap.target_id}: {snap.error}", file=sys.stderr)
-        if gads_error:
-            print(f"  - google_ads: {gads_error}", file=sys.stderr)
+    if run_landing and run_gads and run_naver and ok_landings == 0 and ok_naver == 0 and not creatives:
+        print("[ERROR] All collectors failed.", file=sys.stderr)
         return 1
 
     events = save_and_diff_all(
@@ -83,10 +93,13 @@ async def _run_pipeline(repo_root: Path, only: str) -> int:
         gads_error=gads_error,
         skip_landing_diff=not run_landing,
         skip_gads_diff=not run_gads,
+        naver_ads=naver_ads,
+        skip_naver_diff=not run_naver,
     )
 
     print(
         f"[DONE] Mode={only} | Landings OK: {ok_landings}/{len(landings)} | "
+        f"Naver Ads OK: {ok_naver}/{len(naver_ads)} | "
         f"Google Ads Creatives: {len(creatives)} | Diff Events: {len(events)}"
     )
     for ev in events[:15]:
@@ -100,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--only",
-        choices=("all", "landing", "google_ads"),
+        choices=("all", "landing", "naver_ads", "google_ads"),
         default="all",
         help="Select which collector(s) to run.",
     )

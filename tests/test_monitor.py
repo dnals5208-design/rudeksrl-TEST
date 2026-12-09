@@ -23,8 +23,13 @@ from scripts.collect_landing import (
     normalize_url,
     summarize_abt_sessions,
 )
+from scripts.collect_naver_ads import (
+    parse_naver_powerlink_html,
+    summarize_naver_keyword,
+)
 from scripts.diff_and_report import (
     diff_landing_snapshot,
+    diff_naver_snapshots,
     load_longevity_state,
     save_and_diff_all,
     update_longevity_state,
@@ -36,7 +41,7 @@ from scripts.insights import (
     is_gyung_event,
     is_noise_banner,
 )
-from scripts.sync_gsheet import build_summary_rows
+from scripts.sync_gsheet import _hyperlink, build_summary_rows
 from scripts.models import (
     AbtSummary,
     BannerItem,
@@ -413,7 +418,70 @@ class MonitorUnitTests(unittest.TestCase):
         flattened = "\n".join("\t".join(r) for r in rows)
         self.assertNotIn("GA4:", flattened)
         self.assertNotIn("BuzzvilPixel", flattened)
-        self.assertIn("이 시트로 무엇을 보고 어떻게 판단하나요", flattened)
+        self.assertIn("매체별 확인 포인트", flattened)
+
+    def test_naver_parser_diff_banner_links_and_hyperlink(self) -> None:
+        html = """
+        <ol class="lst_type">
+          <li data-index="1">
+            <a class="lnk_tit">해커스경찰 패스 0원</a>
+            <div class="ad_dsc">경찰공무원 전 강좌 무제한 수강</div>
+            <span class="url">epolice.hackers.com</span>
+          </li>
+          <li data-index="2">
+            <a class="lnk_tit">경단기 2027 프리패스</a>
+            <div class="ad_dsc">최대 50만원 즉시할인</div>
+            <span class="url">gyung.conects.com</span>
+          </li>
+        </ol>
+        """
+        entries = parse_naver_powerlink_html(html)
+        self.assertEqual(len(entries), 2)
+        snap1 = summarize_naver_keyword(
+            "경찰공무원",
+            "PC",
+            entries,
+            ("epolice.hackers",),
+            ("gyung.conects", "경단기"),
+            "https://ad.search.naver.com/search.naver?where=ad&query=경찰공무원",
+        )
+        self.assertEqual(snap1.hackers_rank, 1)
+        self.assertEqual(snap1.gyung_rank, 2)
+
+        swapped_entries = [
+            parse_naver_powerlink_html(
+                '<ol class="lst_type"><li data-index="1"><a class="lnk_tit">경단기 2027 프리패스</a><div class="ad_dsc">최대 50만원 즉시할인</div><span class="url">gyung.conects.com</span></li><li data-index="2"><a class="lnk_tit">해커스경찰 패스 0원</a><div class="ad_dsc">경찰공무원 전 강좌 무제한 수강</div><span class="url">epolice.hackers.com</span></li></ol>'
+            )
+        ][0]
+        snap2 = summarize_naver_keyword(
+            "경찰공무원",
+            "PC",
+            swapped_entries,
+            ("epolice.hackers",),
+            ("gyung.conects", "경단기"),
+            "https://ad.search.naver.com/search.naver?where=ad&query=경찰공무원",
+        )
+        events = diff_naver_snapshots([snap1], [snap2], "2026-12-09 16:30 KST", had_baseline=True)
+        self.assertTrue(any(e.change_type == "naver_rank_changed" for e in events))
+
+        banners = _normalize_banners(
+            [
+                {
+                    "alt": "김건호 이벤트",
+                    "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-03/kgh.png",
+                    "href": "javascript:site_banner_link('LINK','_blank','https://event.conects.com/gyung/promotion/2026/12/kgh_launch')",
+                }
+            ],
+            page_url="https://gyung.conects.com/",
+        )
+        self.assertEqual(banners[0].link_url, "https://event.conects.com/gyung/promotion/2026/12/kgh_launch")
+
+        self.assertEqual(
+            _hyperlink("https://example.com/a (1).png", "열기 ↗"),
+            '=HYPERLINK("https://example.com/a%20%281%29.png", "열기 ↗")',
+        )
+        self.assertEqual(_hyperlink("#gid=123", "이동 ↗"), '=HYPERLINK("#gid=123", "이동 ↗")')
+        self.assertEqual(_hyperlink("javascript:void(0)"), "-")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 # 경단기 경쟁사 모니터링 리포트 (해커스 경찰 의사결정용)
 
-- **기준일 (KST):** 2026-12-09 (최근 변동 감지: 2026-12-09 15:45 KST)
-- **감시 현황:** 경단기 6/6개 페이지 정상 · 구글 광고 40건
+- **기준일 (KST):** 2026-12-09 (최근 변동 감지: 2026-12-09 16:27 KST)
+- **감시 현황:** 🟢 네이버 검색광고 24건(경단기 노출 6건) · 🔵 구글 광고 40건 · 🔥 경단기 랜딩 6/6개
 
 ## 0. 해커스 경찰 마케터 핵심 체크포인트
 
-- **최근 14일 신규 배너 (9건):** 경단기가 현재 광고·메인 노출을 집중하는 신규 강사/프로모션입니다.
-- **마감 임박 이벤트 (5건):** D-14 이내 종료 예정 이벤트로, 마감 직후 대체 프로모션 여부를 체크하세요.
-- **가격·ABT 변동:** 아래 가격표 및 ABT 분기 감지 여부를 보고 해커스 경찰 동급 프리패스 가격/혜택 갭을 점검하세요.
+- **🟢 네이버 검색광고:** 경단기 입찰/노출 6건 — 해커스경찰 vs 경단기 PC·MO 파워링크 순위 및 문구 차이 확인
+- **🔥 경단기 신규 배너 (9건) / 마감 임박 (5건):** 자사 사이트 주력 프로모션과 교체 시점 체크
+- **🔵 구글 광고 투명성 센터:** 30일+ 장기 생존 위너 카피 벤치마킹
 
 | 구분 | 시점/마감 | 페이지 | 내용 |
 | --- | --- | --- | --- |
@@ -16,20 +16,54 @@
 | ⏰ 마감임박 | D-11 (12/20) | 경단기 메인 | [★강해준 필기노트 올인원 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/10/khj_note_allinone) |
 | ⏰ 마감임박 | D-4 (12/13) | 경단기 메인 | [★이은영 3개년 최신판례 OX 이벤트(~12/13)★](https://gyung.conects.com/promotion/2026/10/ley_ox) |
 | ⏰ 마감임박 | D-11 (12/20) | 경단기 메인 | [★이은영 올인원 이론 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/11/ley_allinone) |
-| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [강해준 온오프 특강 12/9 부터 게시](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/GR%EC%82%AC%EC%A0%84%EC%98%88%EC%95%BD_cci_2534.png) |
-| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [T-PASS](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/aRKmo_cci_2539.png) |
-| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [T-PASS](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/6rwBQuickItemsImg1_cci_2531.png) |
-| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [1204 경단기 프리패스](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/dwPPC%20%EB%94%A4%EB%B0%B0%EB%84%88_cci_503.png) |
-| 🔥 신규배너 | 2026-12-03 | 경단기 이벤트 목록 | [김건호T_PC이벤트.png](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-03/%EA%B9%80%EA%B1%B4%ED%98%B8T_PC%EC%9D%B4%EB%B2%A4%ED%8A%B8.png) |
-| 🔥 신규배너 | 2026-12-03 | 경단기 메인 | [김건호T 티징배너](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-03/ZjmxPC_%EB%9D%A0%EB%B0%B0%EB%84%88_cci_2524.png) |
-| 🔥 신규배너 | 2026-12-02 | 경단기 메인 | [김중근 단권화 교재 이벤트](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-02/mAWA%EC%A2%8C%EC%B8%A1%EB%B0%B0%EB%84%88_cci_2532.png) |
-| 🔥 신규배너 | 2026-11-30 | 경단기 경찰채용 프리패스 | [1130 상단](https://static.conects.com/dangiadm_dangicokr/admin/2026-11-30/5QHGroup%202131330552_cci_2709.png) |
-| 🔥 신규배너 | 2026-11-25 | 경단기 메인 | [김중근T 2027 대비 커리큘럼](https://static.conects.com/dangiadm_dangicokr/admin/2026-11-25/inw%EC%83%81%EB%8B%A8%EB%B9%85%EB%B0%B0%EB%84%88%20(1)_cci_2529.png) |
+| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [강해준 온오프 특강 12/9 부터 게시](https://gyung.conects.com/promotion/2026/08/khj_pr) |
+| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [T-PASS](https://gyung.conects.com/teacher_freepass/tpass27) |
+| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [T-PASS](https://gyung.conects.com/teacher_freepass/tpass27) |
+| 🔥 신규배너 | 2026-12-04 | 경단기 메인 | [1204 경단기 프리패스](https://gyung.conects.com/) |
+| 🔥 신규배너 | 2026-12-03 | 경단기 이벤트 목록 | [김건호T_PC이벤트.png](https://event.conects.com/gyung/promotion/2026/12/kgh_launch) |
+| 🔥 신규배너 | 2026-12-03 | 경단기 메인 | [김건호T 티징배너](https://event.conects.com/gyung/promotion/2026/12/kgh_launch) |
+| 🔥 신규배너 | 2026-12-02 | 경단기 메인 | [김중근 단권화 교재 이벤트](https://gyung.conects.com/promotion/2026/10/kjg_summary_pr) |
+| 🔥 신규배너 | 2026-11-30 | 경단기 경찰채용 프리패스 | [1130 상단](https://gyung.conects.com/freepass/police_employment) |
+| 🔥 신규배너 | 2026-11-25 | 경단기 메인 | [김중근T 2027 대비 커리큘럼](https://gyung.conects.com/promotion/2026/08/kjg_pr) |
 
-## 1. 최근 변경 이력 (Git Diff 요약)
+## 1. 🟢 네이버 검색광고 (파워링크 PC / MO)
+
+| 키워드 | 디바이스 | 해커스 순위 | 경단기 순위 | 경단기 광고 제목 | 해커스 광고 제목 |
+| --- | --- | --- | --- | --- | --- |
+| [강해준](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B0%95%ED%95%B4%EC%A4%80) | MO | - | - | - | - |
+| [강해준](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B0%95%ED%95%B4%EC%A4%80) | PC | - | - | - | - |
+| [경단기](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EB%8B%A8%EA%B8%B0) | MO | - | 1위 | 경단기 gyung.conects.com/ 12월 합격예측 모의고사 1년 내 합격률 70% | - |
+| [경단기](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EB%8B%A8%EA%B8%B0) | PC | - | 1위 | 12월 합격예측 모의고사 1년 내 합격률 70% 경찰 교육 1위 경단기 | - |
+| [경찰간부](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EC%B0%B0%EA%B0%84%EB%B6%80) | MO | 6위 | - | - | 해커스경찰간부 ganbu.hackers.com 경찰 1위 해커스 경찰간부 전용강의 평생수강 수강료 전액환급 |
+| [경찰간부](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EC%B0%B0%EA%B0%84%EB%B6%80) | PC | 3위 | - | - | 경찰 1위 해커스 경찰간부 전용강의 평생수강 수강료 전액환급 |
+| [경찰공무원](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EC%B0%B0%EA%B3%B5%EB%AC%B4%EC%9B%90) | MO | 1위 | - | - | 해커스경찰 epolice.hackers.com 네이버로그인 100% 현금환급 경찰 1위 해커스 합격생 572% 증가 |
+| [경찰공무원](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EC%B0%B0%EA%B3%B5%EB%AC%B4%EC%9B%90) | PC | 1위 | 17위 | 울산 경찰 학원삼산점 울산 공무원 학원삼산점 대학편입수능재수독학 | 100% 현금환급 경찰 1위 해커스 합격생 572% 증가 |
+| [경찰공무원시험](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EC%B0%B0%EA%B3%B5%EB%AC%B4%EC%9B%90%EC%8B%9C%ED%97%98) | MO | 1위 | - | - | 해커스경찰 epolice.hackers.com 네이버로그인 100% 현금환급 경찰 1위 해커스 합격생 572% 증가 |
+| [경찰공무원시험](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EC%B0%B0%EA%B3%B5%EB%AC%B4%EC%9B%90%EC%8B%9C%ED%97%98) | PC | 1위 | 21위 | 공단기 커넥츠 독학관리학원 철저한 합격집중관리 프로그램 | 100% 현금환급 경찰 1위 해커스 합격생 572% 증가 |
+| [경찰승진](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EC%B0%B0%EC%8A%B9%EC%A7%84) | MO | 1위 | - | - | 해커스경찰 epolice.hackers.com 네이버로그인 경찰 1위 해커스 수강료 최대 20만원 할인 |
+| [경찰승진](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EC%B0%B0%EC%8A%B9%EC%A7%84) | PC | 1위 | - | - | 경찰 1위 해커스 수강료 최대 20만원 할인 |
+| [경찰인강](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EC%B0%B0%EC%9D%B8%EA%B0%95) | MO | 2위 | - | - | 해커스경찰 epolice.hackers.com 네이버로그인 100% 현금환급 경찰 1위 해커스 합격까지 평생수강 |
+| [경찰인강](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EC%B0%B0%EC%9D%B8%EA%B0%95) | PC | 1위 | - | - | 100% 현금환급 경찰 1위 해커스 합격생 572% 증가 |
+| [경찰프리패스](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EC%B0%B0%ED%94%84%EB%A6%AC%ED%8C%A8%EC%8A%A4) | MO | 10위 | 6위 | 경단기 gyung.conects.com/ 경찰 합격까지 평생 보장 경찰 교육 1위 경단기 | 해커스경찰 epolice.hackers.com 네이버로그인 100% 현금환급 경찰 1위 해커스 합격까지 평생수강 |
+| [경찰프리패스](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EC%B0%B0%ED%94%84%EB%A6%AC%ED%8C%A8%EC%8A%A4) | PC | 10위 | 5위 | 경찰 합격까지 평생 보장 경찰 교육 1위 경단기 | 100% 현금환급 경찰 1위 해커스 합격생 572% 증가 |
+| [경찰학원](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B2%BD%EC%B0%B0%ED%95%99%EC%9B%90) | MO | 8위 | - | - | 해커스경찰 mpolice.hackers.com 네이버로그인 경찰학원 1위 해커스 노량진 단기합격 실강 학원 |
+| [경찰학원](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B2%BD%EC%B0%B0%ED%95%99%EC%9B%90) | PC | 3위 | - | - | 경찰학원 1위 해커스 노량진 단기합격 실강 학원 |
+| [김중근](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EA%B9%80%EC%A4%91%EA%B7%BC) | MO | - | - | - | - |
+| [김중근](https://ad.search.naver.com/search.naver?where=ad&query=%EA%B9%80%EC%A4%91%EA%B7%BC) | PC | - | - | - | - |
+| [순경시험](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%EC%88%9C%EA%B2%BD%EC%8B%9C%ED%97%98) | MO | 1위 | - | - | 해커스경찰 epolice.hackers.com 네이버로그인 100% 현금환급 경찰1위 해커스 합격까지 평생수강 |
+| [순경시험](https://ad.search.naver.com/search.naver?where=ad&query=%EC%88%9C%EA%B2%BD%EC%8B%9C%ED%97%98) | PC | 1위 | - | - | 100% 현금환급 경찰1위 해커스 합격까지 평생수강 |
+| [해커스경찰](https://m.ad.search.naver.com/search.naver?where=m_expd&query=%ED%95%B4%EC%BB%A4%EC%8A%A4%EA%B2%BD%EC%B0%B0) | MO | 1위 | - | - | 해커스경찰 epolice.hackers.com 네이버로그인 원샷원킬 해커스경찰 경찰 1위 해커스 합격생 572% 증가 |
+| [해커스경찰](https://ad.search.naver.com/search.naver?where=ad&query=%ED%95%B4%EC%BB%A4%EC%8A%A4%EA%B2%BD%EC%B0%B0) | PC | 1위 | - | - | 100% 현금환급 경찰 1위 해커스 합격까지 평생수강 |
+
+## 2. 🔵 구글 광고 투명성 센터 (에스티유니타스)
 
 | 시각(KST) | 대상 | 유형 | 요약 |
 | --- | --- | --- | --- |
+| 2026-12-09 16:27 KST | naver_powerlink | `baseline_initialized` | [네이버 검색광고] 초기 스냅샷 구축 (24건, 경단기 노출 6건) |
+| 2026-12-09 16:27 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR13045650668369477633 (IMAGE) |
+| 2026-12-09 16:27 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR07082884761730940929 (IMAGE) |
+| 2026-12-09 16:27 KST | st_unitas | `gads_creative_added` | [구글 광고] 신규 소재 CR18348424824830820353 (TEXT): 차수별 선착순 100명 무료 - 자동 채점과 해설까지 제공 | 모의고사 1회 무료! 리부트 앱에서 자동 채점과 토익 예측 점수, 해설까지. |
+| 2026-12-09 16:27 KST | st_unitas | `gads_creative_added` | [구글 광고] 신규 소재 CR01514573908597014529 (TEXT):  |
 | 2026-12-09 15:45 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR17419131478368845825 (IMAGE) |
 | 2026-12-09 15:45 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR04459826153913319425 (TEXT) |
 | 2026-12-09 15:45 KST | st_unitas | `gads_creative_added` | [구글 광고] 신규 소재 CR16651418237556228097 (VIDEO):  |
@@ -40,7 +74,6 @@
 | 2026-12-09 15:32 KST | gyung_freepass_management | `baseline_initialized` | [경단기 경찰간부 프리패스] 초기 스냅샷 구축 (가격 7건, 배너 8건, 이벤트 2건) |
 | 2026-12-09 15:32 KST | gyung_freepass_advancement | `baseline_initialized` | [경단기 경찰승진 프리패스] 초기 스냅샷 구축 (가격 7건, 배너 14건, 이벤트 2건) |
 | 2026-12-09 15:32 KST | gyung_freepass_employment | `baseline_initialized` | [경단기 경찰채용 프리패스] 초기 스냅샷 구축 (가격 12건, 배너 32건, 이벤트 3건) |
-| 2026-12-09 15:32 KST | gyung_main | `baseline_initialized` | [경단기 메인] 초기 스냅샷 구축 (가격 0건, 배너 52건, 이벤트 17건) |
 
 ## 2. 경단기 상품별 가격대 & A/B 테스트 현황
 
@@ -212,10 +245,9 @@
 | 에스티 타브랜드 | ✅ 2주+ 검증 | IMAGE | 2026-11-21 | 2026-12-09 | 19일 | [합격 목표별 커리큘럼 선택가능 / 지금 시작하면 2027 합격 충분합니다, 프리패스로 대비하세요 / 노무사단기 / 자세히 알아...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04677542547273285633?region=KR) |
 | 에스티 타브랜드 | ✅ 2주+ 검증 | VIDEO | 2026-11-23 | 2026-12-09 | 17일 | [노무사단기 프리미엄 첨삭서비스 언더라인 / 노무사첨삭의 세대교체! 이젠 정확한 기준과 근거로 구체적으로 첨삭 피드백 받으세요!...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR03371626198684663809?region=KR) |
 | 에스티 타브랜드 | ✅ 2주+ 검증 | TEXT | 2026-11-23 | 2026-12-09 | 17일 | [리부트 토익 실전 모의고사 - 실전처럼 120분 200문항 - conects.com / 모의고사 1회 무료! 리부트 앱에서 자...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR05485118444711968769?region=KR) |
+| 에스티 타브랜드 | ✅ 2주+ 검증 | TEXT | 2026-11-24 | 2026-12-09 | 16일 | [차수별 선착순 100명 무료 - 자동 채점과 해설까지 제공 / 모의고사 1회 무료! 리부트 앱에서 자동 채점과 토익 예측 점수...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18348424824830820353?region=KR) |
 | 공단기 / 공무원 | ✅ 2주+ 검증 | VIDEO | 2026-11-26 | 2026-12-09 | 14일 | [27대비 W시즌 설명회 / 1타 강사진의 모의고사와 합격 전략을 한 자리에서 만나는 공단기 W시즌 설명회 / 자세히 알아보기 ...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR10959305364431962113?region=KR) |
 | 에스티 타브랜드 | 🧪 테스트중 | TEXT | 2026-11-27 | 2026-12-09 | 13일 | [1차 전과목 조문을 한 권에 - 조문집 50권 추가배포 / 법무사단기가 직접 만든 1차 전과목 조문집! 방대한 법조문을 한 권...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04024317191653425153?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-11-27 | 2026-12-09 | 13일 | [합격 노하우 확인하기 / 공시 전문 스터디 플래너 패키지 받고 합격 노하우를 확인하세요 / 기술단기 / 자세히 알아보기](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07082884761730940929?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-11-27 | 2026-12-09 | 13일 | [공무원 공부 계획 플래너 / 공무원 공부 처음이라면 계획부터, 기술단기 스터디 플래너 받아가세요 / 기술단기 / 자세히 알아보...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR13045650668369477633?region=KR) |
 | 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-11-27 | 2026-12-09 | 13일 | [공부 행운 플래너 받기 / 행운 한 권 받아갈래 / 기술단기 스터디 플래너 신청하기 / 기술단기 / 자세히 알아보기](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18428578122984062977?region=KR) |
 | 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-12-01 | 2026-12-09 | 9일 | [공단기 / 9급 환급 br 프리패스 br 얼리버드 / 9급 환급 프리패스 얼리버드 / 국어 영어 행정법 등 전 br 과목 강사...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11458403379093438465?region=KR) |
 | 공단기 / 공무원 | 🧪 테스트중 | VIDEO | 2026-12-04 | 2026-12-09 | 6일 | [2027 PSAT도 공단기로 / 7급 공무원 시험이 처음이라면, 공단기 입문 가이드로 준비 방향부터 잡아보세요 / 자세히 알아...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR05632049482066558977?region=KR) |
@@ -224,4 +256,5 @@
 | 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-05-15 | 2026-12-09 | 209일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15578922057151283201?region=KR) |
 | 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-07-22 | 2026-12-09 | 141일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR14385298968546377729?region=KR) |
 | 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2026-08-05 | 2026-12-09 | 127일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16050796851103793153?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-09-01 | 2026-12-09 | 100일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR01514573908597014529?region=KR) |
 | 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-09-02 | 2026-12-09 | 99일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR13826238090831724545?region=KR) |

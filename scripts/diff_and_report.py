@@ -19,6 +19,7 @@ from scripts.models import (
     LandingSnapshot,
     LongevityRecord,
     MonitorConfig,
+    NaverKeywordSnapshot,
     write_canonical_json,
 )
 
@@ -57,6 +58,18 @@ def load_google_creatives(path: Path) -> list[GoogleCreative]:
     if not isinstance(items, list):
         return []
     return [GoogleCreative.from_dict(x) for x in items if isinstance(x, Mapping)]
+
+
+def load_naver_snapshots(path: Path) -> list[NaverKeywordSnapshot]:
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, Mapping):
+        return []
+    items = raw.get("keywords", [])
+    if not isinstance(items, list):
+        return []
+    return [NaverKeywordSnapshot.from_dict(x) for x in items if isinstance(x, Mapping)]
 
 
 def diff_landing_snapshot(
@@ -302,6 +315,73 @@ def diff_google_creatives(
     return events
 
 
+def diff_naver_snapshots(
+    old: Sequence[NaverKeywordSnapshot],
+    new: Sequence[NaverKeywordSnapshot],
+    timestamp_kst: str,
+    had_baseline: bool,
+) -> list[DiffEvent]:
+    ok_new = [s for s in new if s.status_ok]
+    if not ok_new:
+        return [
+            DiffEvent(
+                timestamp_kst=timestamp_kst,
+                source="naver_ads",
+                target_id="naver_powerlink",
+                change_type="collection_error",
+                summary="[네이버 검색광고] 전 키워드 수집 실패",
+            )
+        ]
+
+    if not had_baseline:
+        gyung_hits = sum(1 for s in ok_new if s.gyung_rank is not None)
+        return [
+            DiffEvent(
+                timestamp_kst=timestamp_kst,
+                source="naver_ads",
+                target_id="naver_powerlink",
+                change_type="baseline_initialized",
+                summary=f"[네이버 검색광고] 초기 스냅샷 구축 ({len(ok_new)}건, 경단기 노출 {gyung_hits}건)",
+            )
+        ]
+
+    old_map = {(s.keyword, s.device): s for s in old}
+    events: list[DiffEvent] = []
+    for snap in ok_new:
+        prev = old_map.get((snap.keyword, snap.device))
+        if prev is None or not prev.status_ok:
+            continue
+        if prev.gyung_rank != snap.gyung_rank or prev.hackers_rank != snap.hackers_rank:
+            events.append(
+                DiffEvent(
+                    timestamp_kst=timestamp_kst,
+                    source="naver_ads",
+                    target_id=f"{snap.keyword}({snap.device})",
+                    change_type="naver_rank_changed",
+                    summary=(
+                        f"[네이버 {snap.device}] '{snap.keyword}' 순위 변동 — "
+                        f"해커스 {prev.hackers_rank or '-'}→{snap.hackers_rank or '-'}위 / "
+                        f"경단기 {prev.gyung_rank or '-'}→{snap.gyung_rank or '-'}위"
+                    ),
+                    before=f"해커스:{prev.hackers_rank or '-'} / 경단기:{prev.gyung_rank or '-'}",
+                    after=f"해커스:{snap.hackers_rank or '-'} / 경단기:{snap.gyung_rank or '-'}",
+                )
+            )
+        if snap.gyung_title and prev.gyung_title != snap.gyung_title:
+            events.append(
+                DiffEvent(
+                    timestamp_kst=timestamp_kst,
+                    source="naver_ads",
+                    target_id=f"{snap.keyword}({snap.device})",
+                    change_type="naver_copy_changed",
+                    summary=f"[네이버 {snap.device}] '{snap.keyword}' 경단기 광고 문구 변경: {snap.gyung_title}",
+                    before=prev.gyung_title,
+                    after=snap.gyung_title,
+                )
+            )
+    return events
+
+
 def load_longevity_state(path: Path) -> dict[str, LongevityRecord]:
     if not path.exists():
         return {}
@@ -322,11 +402,15 @@ def update_longevity_state(
     today_kst: str,
     skip_landing: bool = False,
     skip_gads: bool = False,
+    naver_ads: Sequence[NaverKeywordSnapshot] = (),
+    skip_naver: bool = True,
 ) -> dict[str, LongevityRecord]:
     updated: dict[str, LongevityRecord] = {}
     for k, v in existing.items():
-        if (skip_landing and v.category != "google_ad") or (
-            skip_gads and v.category == "google_ad"
+        if (
+            (skip_landing and v.category in ("banner", "event", "price"))
+            or (skip_gads and v.category == "google_ad")
+            or (skip_naver and v.category == "naver_ad")
         ):
             updated[k] = v
         else:
@@ -396,6 +480,19 @@ def update_longevity_state(
                 override_days=c.longevity_days or 1,
             )
 
+    if not skip_naver:
+        for ns in naver_ads:
+            if not ns.status_ok or not ns.gyung_title:
+                continue
+            key = f"naver_ad::{ns.keyword}::{ns.device}::{ns.gyung_title}"
+            mark_active(
+                key,
+                "naver_ad",
+                f"{ns.keyword}({ns.device})",
+                ns.gyung_title,
+                ns.search_url,
+            )
+
     return {k: updated[k] for k in sorted(updated)}
 
 
@@ -428,6 +525,7 @@ def build_latest_report(
     longevity: Mapping[str, LongevityRecord],
     recent_events: Sequence[DiffEvent],
     today_kst: str,
+    naver_ads: Sequence[NaverKeywordSnapshot] = (),
 ) -> str:
     last_change_ts = recent_events[0].timestamp_kst if recent_events else today_kst
     cutoff_14d = (
@@ -444,9 +542,10 @@ def build_latest_report(
             if is_noise_banner(b.alt, b.src):
                 continue
             title = decode_banner_title(b.alt, b.src)
+            dest = b.link_url or snap.url
             if b.upload_date >= cutoff_14d and b.src not in seen_banners:
                 seen_banners.add(b.src)
-                recent_banners.append((b.upload_date, snap.target_name, title, b.src))
+                recent_banners.append((b.upload_date, snap.target_name, title, dest))
         for ev in snap.events:
             if not is_gyung_event(ev.url) or ev.url in seen_events:
                 continue
@@ -455,17 +554,18 @@ def build_latest_report(
             if days_left is not None and days_left <= 14:
                 urgent_events.append((dday_label, snap.target_name, ev.title, ev.url))
 
+    gyung_naver_hits = sum(1 for n in naver_ads if n.gyung_rank is not None)
     lines: list[str] = [
         f"# {config.competitor} 경쟁사 모니터링 리포트 ({config.brand} 의사결정용)",
         "",
         f"- **기준일 (KST):** {today_kst} (최근 변동 감지: {last_change_ts})",
-        f"- **감시 현황:** 경단기 {sum(1 for s in landings if s.status_ok)}/{len(landings)}개 페이지 정상 · 구글 광고 {len(creatives)}건",
+        f"- **감시 현황:** 🟢 네이버 검색광고 {len(naver_ads)}건(경단기 노출 {gyung_naver_hits}건) · 🔵 구글 광고 {len(creatives)}건 · 🔥 경단기 랜딩 {sum(1 for s in landings if s.status_ok)}/{len(landings)}개",
         "",
         "## 0. 해커스 경찰 마케터 핵심 체크포인트",
         "",
-        f"- **최근 14일 신규 배너 ({len(recent_banners)}건):** 경단기가 현재 광고·메인 노출을 집중하는 신규 강사/프로모션입니다.",
-        f"- **마감 임박 이벤트 ({len(urgent_events)}건):** D-14 이내 종료 예정 이벤트로, 마감 직후 대체 프로모션 여부를 체크하세요.",
-        "- **가격·ABT 변동:** 아래 가격표 및 ABT 분기 감지 여부를 보고 해커스 경찰 동급 프리패스 가격/혜택 갭을 점검하세요.",
+        f"- **🟢 네이버 검색광고:** 경단기 입찰/노출 {gyung_naver_hits}건 — 해커스경찰 vs 경단기 PC·MO 파워링크 순위 및 문구 차이 확인",
+        f"- **🔥 경단기 신규 배너 ({len(recent_banners)}건) / 마감 임박 ({len(urgent_events)}건):** 자사 사이트 주력 프로모션과 교체 시점 체크",
+        "- **🔵 구글 광고 투명성 센터:** 30일+ 장기 생존 위너 카피 벤치마킹",
         "",
     ]
 
@@ -474,11 +574,25 @@ def build_latest_report(
         lines.append("| --- | --- | --- | --- |")
         for dday_label, tname, title, url in urgent_events[:10]:
             lines.append(f"| ⏰ 마감임박 | {dday_label} | {tname} | [{title}]({url}) |")
-        for up_date, tname, title, src in sorted(recent_banners, reverse=True)[:10]:
-            lines.append(f"| 🔥 신규배너 | {up_date} | {tname} | [{title}]({src}) |")
+        for up_date, tname, title, dest in sorted(recent_banners, reverse=True)[:10]:
+            lines.append(f"| 🔥 신규배너 | {up_date} | {tname} | [{title}]({dest}) |")
         lines.append("")
 
-    lines.extend(["## 1. 최근 변경 이력 (Git Diff 요약)", ""])
+    lines.extend(["## 1. 🟢 네이버 검색광고 (파워링크 PC / MO)", ""])
+    if naver_ads:
+        lines.append("| 키워드 | 디바이스 | 해커스 순위 | 경단기 순위 | 경단기 광고 제목 | 해커스 광고 제목 |")
+        lines.append("| --- | --- | --- | --- | --- | --- |")
+        for ns in naver_ads:
+            hr = f"{ns.hackers_rank}위" if ns.hackers_rank else "-"
+            gr = f"{ns.gyung_rank}위" if ns.gyung_rank else "-"
+            lines.append(
+                f"| [{ns.keyword}]({ns.search_url}) | {ns.device} | {hr} | {gr} | "
+                f"{(ns.gyung_title or '-').replace('|', '/')} | {(ns.hackers_title or '-').replace('|', '/')} |"
+            )
+    else:
+        lines.append("- 수집된 네이버 검색광고 데이터가 없습니다.")
+
+    lines.extend(["", "## 2. 🔵 구글 광고 투명성 센터 (에스티유니타스)", ""])
     if recent_events:
         lines.append("| 시각(KST) | 대상 | 유형 | 요약 |")
         lines.append("| --- | --- | --- | --- |")
@@ -565,6 +679,8 @@ def save_and_diff_all(
     run_dt: datetime | None = None,
     skip_landing_diff: bool = False,
     skip_gads_diff: bool = False,
+    naver_ads: Sequence[NaverKeywordSnapshot] = (),
+    skip_naver_diff: bool = True,
 ) -> list[DiffEvent]:
     current_dt = run_dt or now_kst()
     today_kst = current_dt.strftime("%Y-%m-%d")
@@ -573,6 +689,7 @@ def save_and_diff_all(
     snapshots_dir = repo_root / "snapshots"
     landing_dir = snapshots_dir / "landing"
     gads_path = snapshots_dir / "google_ads" / "st_unitas_creatives.json"
+    naver_path = snapshots_dir / "naver_ads" / "powerlink.json"
     reports_dir = repo_root / "reports"
     longevity_path = reports_dir / "longevity_state.json"
     change_log_path = reports_dir / "change_log.jsonl"
@@ -620,6 +737,33 @@ def save_and_diff_all(
         elif old_creatives:
             effective_creatives = old_creatives
 
+    had_naver_baseline = naver_path.exists()
+    old_naver = load_naver_snapshots(naver_path)
+    if skip_naver_diff:
+        effective_naver = list(naver_ads) if naver_ads else old_naver
+    else:
+        naver_events = diff_naver_snapshots(
+            old_naver, naver_ads, timestamp_kst, had_naver_baseline
+        )
+        all_events.extend(naver_events)
+
+        old_naver_map = {(n.keyword, n.device): n for n in old_naver}
+        merged_naver: list[NaverKeywordSnapshot] = []
+        for n in naver_ads:
+            if n.status_ok:
+                merged_naver.append(n)
+            elif (n.keyword, n.device) in old_naver_map:
+                merged_naver.append(old_naver_map[(n.keyword, n.device)])
+            else:
+                merged_naver.append(n)
+        merged_naver.sort(key=lambda s: (s.keyword, s.device))
+        effective_naver = merged_naver
+        if any(n.status_ok for n in merged_naver) or not had_naver_baseline:
+            write_canonical_json(
+                naver_path,
+                {"keywords": [n.to_dict() for n in merged_naver]},
+            )
+
     existing_longevity = load_longevity_state(longevity_path)
     new_longevity = update_longevity_state(
         existing_longevity,
@@ -628,6 +772,8 @@ def save_and_diff_all(
         today_kst,
         skip_landing=skip_landing_diff,
         skip_gads=skip_gads_diff,
+        naver_ads=effective_naver,
+        skip_naver=skip_naver_diff,
     )
     write_canonical_json(
         longevity_path,
@@ -644,6 +790,7 @@ def save_and_diff_all(
         longevity=new_longevity,
         recent_events=recent_events,
         today_kst=today_kst,
+        naver_ads=effective_naver,
     )
     reports_dir.mkdir(parents=True, exist_ok=True)
     if not report_md_path.exists() or report_md_path.read_text(encoding="utf-8") != report_md:
