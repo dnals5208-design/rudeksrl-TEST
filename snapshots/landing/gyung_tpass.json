@@ -9,28 +9,405 @@
     "variants": [
       {
         "count": 1,
-        "ctas_sample": [],
-        "dom_hash": "ebe28eafc582b42b",
-        "prices_sample": [],
-        "title": "403 Forbidden"
+        "ctas_sample": [
+          "27 합격공략 PDF 받기",
+          "27년 1차 대비 김중근 T-PASS 수강기간 2027.03.31까지 70% 390,000원 117,000원",
+          "27년 2차 대비 김중근 T-PASS 수강기간 2027.08.31까지 50% 580,000원 290,000원",
+          "구매하기",
+          "무료강좌",
+          "수강신청",
+          "오답회독 훈련 자료 받기",
+          "이벤트",
+          "프리패스"
+        ],
+        "dom_hash": "66e195836f92d987",
+        "prices_sample": [
+          "117,000원",
+          "290,000원",
+          "390,000원",
+          "580,000원"
+        ],
+        "title": "경단기 :: 경단기 합격률은 매년 상승중!"
       }
     ]
   },
-  "banners": [],
-  "ctas": [],
+  "banners": [
+    {
+      "alt": "*27년 1차 상품 판매액 기준, 12~3월 기간 월 평균 금액 1)경단기 온라인 내부 매출 기준 2) 공단기 헌법 온라인 내부 매출 기준",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/intro_txt.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "+",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/intro_img2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "+",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_img6.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "27년 1차 T-PASS 70% 할인 99,000원 27년 2차 T-PASS 50% 할인 245,000원",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/intro_img4.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "강해준",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_943.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "검색량 1위",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/top_card1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "결국엔 합격도 경단기로 끝! 수많은 수험생이 증명하는 경단기 선생님으로 시작하세요.",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기 선생님의 강좌를 듣고싶은 수험생 원하는 선생님의 강의 선택 수강",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_img3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기 프리패스 바로가기",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_btn.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기와 제대로 시작하고 싶은 수험생 경단기 프리패스로 수업듣고, 환급까지!",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_img5.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기의 경쟁력, 이제 경단기 T-PASS로 만나보세요.",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/top_txt.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경찰 교육 1위",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/top_card3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경찰학 60일 작전",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_slide4.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경찰학 강해준",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경찰학 이시훈",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img6.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "공단기 헌법 1위 김건호",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/intro_img3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "김건호",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_2199.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "김승봉",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_2090.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "김중근",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_2265.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "김중근 교수님 최신판례 특강",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_slide2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "나에게 맞는 선생님을 PICK",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "나의 T-PASS 선택하기",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/intro_btn.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "단과 수강 시 약 183만원* 경단기 T-PASS 수강 시 99,000원 245,000원",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/point_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "딕션의 제왕이자 노량진 독거미 헌법의 신 은영쌤♡♡",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_slide6.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "론칭 이후 1위* 등극! 이제는 경단기가 정답입니다.",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/top_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "박병호",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_2268.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "실시간 LIVE 시청자수 1위",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/top_card4.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "역시 명불허전",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_slide1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "원하는 부분만 듣고 싶은 재도전 수험생 학습 단계에 맞는 강의 수강",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_img2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "원하는 선생님의 전 강좌를 이론 단과보다 저렴하게! 경단기 T-PASS",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/intro_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "원하는 수강기간, 원하는 과목, 더욱 강력해진 강사 라인업 배수 걱정 없는 무제한 수강 경단기 T-PASS",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_img4.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "윤우혁",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_447.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "은영쌤 헌법 올인원 이론 후기",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_slide5.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이 가격이라면 더 이상 고민할 필요가 없으니까. 기본부터 파이널까지, 경단기 T-PASS",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/product_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이론 단과 20만원대 VS 경단기 T-PASS 99,000원",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/point_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이시훈",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_2226.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "이은영",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/C_2222.png?v=1",
+      "upload_date": ""
+    },
+    {
+      "alt": "이제 대세는 경단기! 27년 합격도 경단기입니다.",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_txt.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "중근사마 카페",
+      "src": "https://un-static.conects.com/gyung/main/2026/260820/top_cafe_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "최대 173만원 이상 비용 SAVE 더 이상 수강료는 걱정하지 마세요. 경단기에서는 언제나 파격 할인!",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/point_txt.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "특정 과목의 점수가 나오지 않는 수험생 나에게 필요한 과목만 집중 학습",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_img1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "풀서비스 1위",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/top_card2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "합격할 수 있을까…? 고민이 많다면 정답은 경단기!",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/reason_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "해준T 최고!!",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/review_slide3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "헌법 김건호",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img8.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "헌법 윤우혁",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img7.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "헌법 이은영",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "형사법 1위 김중근 헌법 1위 이은영 경찰학 1위 강해준",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/intro_img1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "형사법 김승봉",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img5.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "형사법 김중근",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "형사법 박병호",
+      "src": "https://un-static.conects.com/gyung/landing/2026/12/task_632/pc/fp_img4.png",
+      "upload_date": ""
+    }
+  ],
+  "ctas": [
+    {
+      "href": "https://cafe.naver.com/jungguenkim/132315",
+      "text": "27 합격공략 PDF 받기"
+    },
+    {
+      "href": "",
+      "text": "27년 1차 대비 김중근 T-PASS 수강기간 2027.03.31까지 70% 390,000원 117,000원"
+    },
+    {
+      "href": "",
+      "text": "27년 2차 대비 김중근 T-PASS 수강기간 2027.08.31까지 50% 580,000원 290,000원"
+    },
+    {
+      "href": "javascript:action",
+      "text": "구매하기"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/free_lecture",
+      "text": "무료강좌"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/main",
+      "text": "수강신청"
+    },
+    {
+      "href": "https://naver.me/5sup3eB1",
+      "text": "오답회독 훈련 자료 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/event/main",
+      "text": "이벤트"
+    },
+    {
+      "href": "https://gyung.conects.com/freepass/police_employment",
+      "text": "프리패스"
+    }
+  ],
   "error": "",
-  "events": [],
+  "events": [
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/academy/promotion/2023/self_taught"
+    },
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/promotion/offline/self_study"
+    },
+    {
+      "deadline": "",
+      "title": "경찰학 강해준",
+      "url": "https://gyung.conects.com/promotion/2026/08/khj_pr"
+    },
+    {
+      "deadline": "",
+      "title": "형사법 김중근",
+      "url": "https://gyung.conects.com/promotion/2026/08/kjg_pr"
+    },
+    {
+      "deadline": "",
+      "title": "헌법 이은영",
+      "url": "https://gyung.conects.com/promotion/2026/08/ley_pr"
+    }
+  ],
   "final_url": "https://gyung.conects.com/teacher_freepass/tpass27",
   "headlines": [
-    "403 Forbidden"
+    "강해준 경찰학은 강해준의 단권화 필기노트로 끝!",
+    "김건호 수험기간을 절반으로 단축하는 KING건호",
+    "김승봉 Simple is the Best. 컴팩트 형사법",
+    "김중근 출제 경향에 가장 잘 맞는, 이해로 끝내는 형사법",
+    "박병호 이론에 경험을 더해주는 현직 변호사의 실전 형사법",
+    "사용 가능한 쿠폰",
+    "윤우혁 경찰헌법, 누구보다 쉽게 체계를 잡다.",
+    "이시훈 쉬운 경찰학 이시훈의 경찰학&실무종합",
+    "이은영 핵심 판례로 완성하는 경찰 헌법",
+    "🎁경단기 T-PASS 오픈 기념, 27년 1차 대비 60% 즉시 할인!"
   ],
   "kind": "freepass",
-  "prices": [],
+  "prices": [
+    "117,000원",
+    "290,000원",
+    "390,000원",
+    "580,000원"
+  ],
   "status_ok": true,
   "target_id": "gyung_tpass",
   "target_name": "경단기 T-PASS",
-  "title": "403 Forbidden",
-  "trackers": [],
+  "title": "경단기 :: 경단기 합격률은 매년 상승중!",
+  "trackers": [
+    "BuzzvilPixel",
+    "GA4:G-4NYE000N25",
+    "GA4:G-D2QHJ5RMQZ",
+    "GA4:G-H6LWESM5CP",
+    "GA4:G-J7SMLQ5ZWX",
+    "GTM:GTM-KR7B3HZ",
+    "GTM:GTM-TF2FLDP",
+    "GoogleAds:AW-16781110627",
+    "GoogleAds:AW-17085460391",
+    "GoogleAds:AW-497092892",
+    "GoogleAds:AW-584465339",
+    "GoogleAds:AW-635834490",
+    "GoogleAds:AW-846418203",
+    "GoogleAds:AW-968825710",
+    "GoogleAds:AW-978913792",
+    "KakaoPixel",
+    "MetaPixel:181048952281805",
+    "MetaPixel:cookie",
+    "NaverWCS",
+    "Retargeting:Criteo",
+    "Retargeting:Mobon",
+    "Retargeting:Momento",
+    "Retargeting:Widerplanet",
+    "UA:UA-109269335-1",
+    "UX:Beusable",
+    "dataLayer:gtm.dom",
+    "dataLayer:gtm.js",
+    "dataLayer:gtm.load"
+  ],
   "url": "https://gyung.conects.com/teacher_freepass/tpass27",
   "utm_links": []
 }

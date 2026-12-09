@@ -313,21 +313,27 @@ def update_longevity_state(
     landings: Sequence[LandingSnapshot],
     creatives: Sequence[GoogleCreative],
     today_kst: str,
+    skip_landing: bool = False,
+    skip_gads: bool = False,
 ) -> dict[str, LongevityRecord]:
-    updated: dict[str, LongevityRecord] = {
-        k: LongevityRecord(
-            key=v.key,
-            category=v.category,
-            target_id=v.target_id,
-            label=v.label,
-            detail_url=v.detail_url,
-            first_seen_date=v.first_seen_date,
-            last_seen_date=v.last_seen_date,
-            survival_days=v.survival_days,
-            status="inactive",
-        )
-        for k, v in existing.items()
-    }
+    updated: dict[str, LongevityRecord] = {}
+    for k, v in existing.items():
+        if (skip_landing and v.category != "google_ad") or (
+            skip_gads and v.category == "google_ad"
+        ):
+            updated[k] = v
+        else:
+            updated[k] = LongevityRecord(
+                key=v.key,
+                category=v.category,
+                target_id=v.target_id,
+                label=v.label,
+                detail_url=v.detail_url,
+                first_seen_date=v.first_seen_date,
+                last_seen_date=v.last_seen_date,
+                survival_days=v.survival_days,
+                status="inactive",
+            )
 
     def mark_active(
         key: str, category: str, target_id: str, label: str, detail_url: str,
@@ -349,37 +355,39 @@ def update_longevity_state(
             status="active",
         )
 
-    for snap in landings:
-        if not snap.status_ok:
-            # Keep previous active status for targets that temporarily errored
-            for k, v in existing.items():
-                if v.target_id == snap.target_id and v.status == "active":
-                    updated[k] = v
-            continue
-        for b in snap.banners:
-            label = b.alt or b.src.rsplit("/", 1)[-1]
-            key = f"banner::{snap.target_id}::{b.alt or b.src}"
-            mark_active(key, "banner", snap.target_id, label, b.src)
-        for ev in snap.events:
-            key = f"event::{ev.url}"
-            mark_active(key, "event", snap.target_id, ev.title, ev.url)
-        for price in snap.prices:
-            key = f"price::{snap.target_id}::{price}"
-            mark_active(key, "price", snap.target_id, price, snap.url)
+    if not skip_landing:
+        for snap in landings:
+            if not snap.status_ok:
+                # Keep previous active status for targets that temporarily errored
+                for k, v in existing.items():
+                    if v.target_id == snap.target_id and v.status == "active":
+                        updated[k] = v
+                continue
+            for b in snap.banners:
+                label = b.alt or b.src.rsplit("/", 1)[-1]
+                key = f"banner::{snap.target_id}::{b.alt or b.src}"
+                mark_active(key, "banner", snap.target_id, label, b.src)
+            for ev in snap.events:
+                key = f"event::{ev.url}"
+                mark_active(key, "event", snap.target_id, ev.title, ev.url)
+            for price in snap.prices:
+                key = f"price::{snap.target_id}::{price}"
+                mark_active(key, "price", snap.target_id, price, snap.url)
 
-    for c in creatives:
-        key = f"gads::{c.creative_id}"
-        label = c.preview_text[:100] if c.preview_text else f"{c.ad_format} ({c.domain})"
-        mark_active(
-            key,
-            "google_ad",
-            "st_unitas",
-            label,
-            c.detail_url,
-            override_first=c.first_shown_date or today_kst,
-            override_last=c.last_shown_date or today_kst,
-            override_days=c.longevity_days or 1,
-        )
+    if not skip_gads:
+        for c in creatives:
+            key = f"gads::{c.creative_id}"
+            label = c.preview_text[:100] if c.preview_text else f"{c.ad_format} ({c.domain})"
+            mark_active(
+                key,
+                "google_ad",
+                "st_unitas",
+                label,
+                c.detail_url,
+                override_first=c.first_shown_date or today_kst,
+                override_last=c.last_shown_date or today_kst,
+                override_days=c.longevity_days or 1,
+            )
 
     return {k: updated[k] for k in sorted(updated)}
 
@@ -522,6 +530,8 @@ def save_and_diff_all(
     creatives: Sequence[GoogleCreative],
     gads_error: str,
     run_dt: datetime | None = None,
+    skip_landing_diff: bool = False,
+    skip_gads_diff: bool = False,
 ) -> list[DiffEvent]:
     current_dt = run_dt or now_kst()
     today_kst = current_dt.strftime("%Y-%m-%d")
@@ -538,42 +548,53 @@ def save_and_diff_all(
     all_events: list[DiffEvent] = []
     effective_landings: list[LandingSnapshot] = []
 
-    for snap in landings:
-        snap_path = landing_dir / f"{snap.target_id}.json"
-        old_snap = load_landing_snapshot(snap_path)
-        events = diff_landing_snapshot(old_snap, snap, timestamp_kst)
-        all_events.extend(events)
+    if skip_landing_diff:
+        effective_landings = list(landings)
+    else:
+        for snap in landings:
+            snap_path = landing_dir / f"{snap.target_id}.json"
+            old_snap = load_landing_snapshot(snap_path)
+            events = diff_landing_snapshot(old_snap, snap, timestamp_kst)
+            all_events.extend(events)
 
-        if snap.status_ok:
-            write_canonical_json(snap_path, snap.to_dict())
-            effective_landings.append(snap)
-        elif old_snap is not None:
-            effective_landings.append(old_snap)
-        else:
-            effective_landings.append(snap)
+            if snap.status_ok:
+                write_canonical_json(snap_path, snap.to_dict())
+                effective_landings.append(snap)
+            elif old_snap is not None:
+                effective_landings.append(old_snap)
+            else:
+                effective_landings.append(snap)
 
     had_gads_baseline = gads_path.exists()
     old_creatives = load_google_creatives(gads_path)
-    gads_events = diff_google_creatives(
-        old_creatives, creatives, gads_error, timestamp_kst, had_gads_baseline
-    )
-    all_events.extend(gads_events)
+    if skip_gads_diff:
+        effective_creatives = list(creatives) if creatives else old_creatives
+    else:
+        gads_events = diff_google_creatives(
+            old_creatives, creatives, gads_error, timestamp_kst, had_gads_baseline
+        )
+        all_events.extend(gads_events)
 
-    effective_creatives = list(creatives)
-    if creatives or (not gads_error and not had_gads_baseline):
-        gads_payload = {
-            "advertiser_id": config.google_ads_transparency.advertiser_id,
-            "advertiser_name": config.google_ads_transparency.advertiser_name,
-            "region": config.google_ads_transparency.region,
-            "creatives": [c.to_dict() for c in creatives],
-        }
-        write_canonical_json(gads_path, gads_payload)
-    elif old_creatives:
-        effective_creatives = old_creatives
+        effective_creatives = list(creatives)
+        if creatives or (not gads_error and not had_gads_baseline):
+            gads_payload = {
+                "advertiser_id": config.google_ads_transparency.advertiser_id,
+                "advertiser_name": config.google_ads_transparency.advertiser_name,
+                "region": config.google_ads_transparency.region,
+                "creatives": [c.to_dict() for c in creatives],
+            }
+            write_canonical_json(gads_path, gads_payload)
+        elif old_creatives:
+            effective_creatives = old_creatives
 
     existing_longevity = load_longevity_state(longevity_path)
     new_longevity = update_longevity_state(
-        existing_longevity, effective_landings, effective_creatives, today_kst
+        existing_longevity,
+        effective_landings,
+        effective_creatives,
+        today_kst,
+        skip_landing=skip_landing_diff,
+        skip_gads=skip_gads_diff,
     )
     write_canonical_json(
         longevity_path,

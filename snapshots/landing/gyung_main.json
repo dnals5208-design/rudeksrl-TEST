@@ -9,28 +9,505 @@
     "variants": [
       {
         "count": 6,
-        "ctas_sample": [],
-        "dom_hash": "ebe28eafc582b42b",
+        "ctas_sample": [
+          "27 합격공략 PDF 받기",
+          "★강해준 필기노트 올인원 이벤트(~12/20)★",
+          "★경찰학 강해준T 기출+요약 이벤트(~12/13)★",
+          "★이은영 3개년 최신판례 OX 이벤트(~12/13)★",
+          "★이은영 올인원 이론 이벤트(~12/20)★",
+          "공무원 한국사 1위* 노하우로 합격에 필요한 핵심만 압축, 한능검단기 한 방에 합격 응원, 50% 할인 *2021.01.01~2026.02.28",
+          "공무원 한국사 1위* 노하우로 합격에 필요한 핵심만 압축, 한능검단기 한.정.판 교재 구매 시 기출 500제 교재 무료 제공! *2021.01.",
+          "공지 [공지] 2026년 12월 갱신 신청 안내드립니다. (수강종료일 2026년 12월 31일까지 프리패스 이용 대상자)",
+          "김중근 [당첨 공지] 2027 단권화 핵심정리 구매 리뷰 이벤트 당첨 공지 26.12.01",
+          "노량진 27년 2차 100% 합격목표! 경단기 퍼스트 클래스 사전예약 접수 중 (장학생 선발 대상 포함)"
+        ],
+        "dom_hash": "69e11639c4489a0d",
         "prices_sample": [],
-        "title": "403 Forbidden"
+        "title": "경단기 :: 경단기 합격률은 매년 상승중!"
       }
     ]
   },
-  "banners": [],
-  "ctas": [],
+  "banners": [
+    {
+      "alt": "",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2024-09-04/xOMO%EB%A9%94%EC%9D%B8_%EA%B8%B0%ED%9A%8D%EC%A0%84%20%EC%9D%B4%EB%AF%B8%EC%A7%80.png",
+      "upload_date": "2024-09-04"
+    },
+    {
+      "alt": "",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2025-04-08/yW3%ED%95%A9%EA%B2%A9%20%EA%B0%80%EC%9D%B4%EB%93%9C.png",
+      "upload_date": "2025-04-08"
+    },
+    {
+      "alt": "",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-10-08/Cqhz%EA%B8%B0%ED%9A%8D%EC%A0%84_cci_2546.png",
+      "upload_date": "2026-10-08"
+    },
+    {
+      "alt": "#",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/D_412.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "1204 경단기 프리패스",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/dwPPC%20%EB%94%A4%EB%B0%B0%EB%84%88_cci_503.png",
+      "upload_date": "2026-12-04"
+    },
+    {
+      "alt": "12월 합격예측 모의고사",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-11-20/yFKi%EC%A4%91%EA%B0%84%EB%B0%B0%EB%84%881%20(7)_cci_2866.png",
+      "upload_date": "2026-11-20"
+    },
+    {
+      "alt": "T-PASS",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/6rwBQuickItemsImg1_cci_2531.png",
+      "upload_date": "2026-12-04"
+    },
+    {
+      "alt": "T-PASS",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/aRKmo_cci_2539.png",
+      "upload_date": "2026-12-04"
+    },
+    {
+      "alt": "copy: copy: 경파르타",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-10-23/ZRxpc%20(4)_cci_2526.png",
+      "upload_date": "2026-10-23"
+    },
+    {
+      "alt": "copy: 계리직 기획전",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-19/pF_linebnr_cci_2559.png",
+      "upload_date": "2026-08-19"
+    },
+    {
+      "alt": "copy: 지식재산권",
+      "src": "https://qa-static.conects.com/dangiadm_dangicokr/admin/2024-06-04/DfFrame%2048113893.png",
+      "upload_date": "2024-06-04"
+    },
+    {
+      "alt": "copy: 폴카칩 퀵배너",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-09-18/F0nQuickItemsText_cci_2528.png",
+      "upload_date": "2026-09-18"
+    },
+    {
+      "alt": "강해준",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-11-06/tshQuickItemsImg_cci_2532.png",
+      "upload_date": "2026-11-06"
+    },
+    {
+      "alt": "강해준 온오프 특강 12/9 부터 게시",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-04/GR%EC%82%AC%EC%A0%84%EC%98%88%EC%95%BD_cci_2534.png",
+      "upload_date": "2026-12-04"
+    },
+    {
+      "alt": "강해준T 2027 커리큘럼 PR (온오프2 차)",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-11-19/4y4big_bnr_cci_2529.png",
+      "upload_date": "2026-11-19"
+    },
+    {
+      "alt": "경단기 GRAND OPEN",
+      "src": "https://un-static.conects.com/gyung/main/2026/260930/top_event_banner.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경쟁률/합격선",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/GyFrame%2048106851_cci_291.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "경찰 간부",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-20/qDwexmini_bnr_%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%82%E1%85%A7%E1%86%AB_cci_2539.png",
+      "upload_date": "2026-08-20"
+    },
+    {
+      "alt": "경찰 승진",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-20/To5K4NmLPPC%EB%A9%94%EC%9D%B8_%ED%80%B5%EB%A9%94%EB%89%B4%20(1)_cci_2539.png",
+      "upload_date": "2026-08-20"
+    },
+    {
+      "alt": "경찰학 강해준",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/A_943.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경찰학 이시훈",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/A_2226.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "공숲 커뮤니티",
+      "src": "https://un-static.conects.com/gong/main/260522/gongsoop_material.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "공숲 커뮤니티",
+      "src": "https://un-static.conects.com/gong/main/260522/gongsoop_tips.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "기출은 기본, 신경향 문제까지!",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2024-09-05/DoPC%EB%A9%94%EC%9D%B8_%EB%8B%A8%EA%B8%B0HOT%20(4).png",
+      "upload_date": "2024-09-05"
+    },
+    {
+      "alt": "김건호T 티징배너",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-03/ZjmxPC_%EB%9D%A0%EB%B0%B0%EB%84%88_cci_2524.png",
+      "upload_date": "2026-12-03"
+    },
+    {
+      "alt": "김중근 단권화 교재 이벤트",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-02/mAWA%EC%A2%8C%EC%B8%A1%EB%B0%B0%EB%84%88_cci_2532.png",
+      "upload_date": "2026-12-02"
+    },
+    {
+      "alt": "김중근T 2027 대비 커리큘럼",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-11-25/inw%EC%83%81%EB%8B%A8%EB%B9%85%EB%B0%B0%EB%84%88%20(1)_cci_2529.png",
+      "upload_date": "2026-11-25"
+    },
+    {
+      "alt": "단기 합격의 기적 Make it REAL",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2024-08-28/HyD3PC%EB%A9%94%EC%9D%B8_%EB%8B%A8%EA%B8%B0HOT.png",
+      "upload_date": "2024-08-28"
+    },
+    {
+      "alt": "단기합격전략",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/a9Frame%2048106863_cci_291.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "닫기",
+      "src": "https://un-static.conects.com/un_static/img/common/dim/closed.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "수험뉴스",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/c0OFrame%2048106858_cci_291.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "시험공고",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/2SZFrame%2048106857_cci_291.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "시험일정",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/kivGroup%2048102629_cci_2562.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "시험통계",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/0dFrame%2048106856_cci_2562.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "오늘하루 보지 않기",
+      "src": "https://un-static.conects.com/un_static/img/common/dim/closed_1day.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이은영 3개년 최신판례 OX 구매인증 이벤트",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-11-06/uv0%EC%A2%8C%EC%B8%A1%EB%B0%B0%EB%84%88_2_cci_2533.png",
+      "upload_date": "2026-11-06"
+    },
+    {
+      "alt": "이은영T 2027 커리큘럼 PR",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-23/cX4Rbig_bnr03(%EC%88%98%EC%A0%95)_cci_2529.png",
+      "upload_date": "2026-08-23"
+    },
+    {
+      "alt": "인터뷰1",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-19/92n_linebnr%20(3)_cci_2557.png",
+      "upload_date": "2026-08-19"
+    },
+    {
+      "alt": "인터뷰2",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-19/U6_linebnr%20(4)_cci_2557.png",
+      "upload_date": "2026-08-19"
+    },
+    {
+      "alt": "인터뷰3",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-19/sKX_linebnr%20(5)_cci_2557.png",
+      "upload_date": "2026-08-19"
+    },
+    {
+      "alt": "인터뷰4",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-19/kw_linebnr%20(7)_cci_2557.png",
+      "upload_date": "2026-08-19"
+    },
+    {
+      "alt": "재도전",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-20/N7u3SkPpromotion_banner%20(2)_cci_888_cci_2539.png",
+      "upload_date": "2026-08-20"
+    },
+    {
+      "alt": "중근사마 카페",
+      "src": "https://un-static.conects.com/gyung/main/2026/260820/top_cafe_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "책 없이 자투리 시간 활용!",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-07-01/ogPC%EB%A9%94%EC%9D%B8_%EB%8B%A8%EA%B8%B0HOT_cci_207.png",
+      "upload_date": "2026-07-01"
+    },
+    {
+      "alt": "초시생 가이드",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/4k0Frame%2048106855_cci_2562.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "타사 환승",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-01-28/NfbGOhURPC%EB%A9%94%EC%9D%B8_%ED%80%B5%EB%A9%94%EB%89%B4%20(2).png",
+      "upload_date": "2026-01-28"
+    },
+    {
+      "alt": "폴카칩 리부트 - 김중근 선생",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/D_2265.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "폴카칩 리부트 _ 강해준 선생님",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/D_943.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "합격수기",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/xreFrame%2048106897_cci_2562.png",
+      "upload_date": "2026-08-06"
+    },
+    {
+      "alt": "헌법 윤우혁",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/A_447.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "헌법 이은영",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/A_2222.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "형사법 김중근",
+      "src": "https://un-static.conects.com/un_static/img/teacher/teacher_img/A_2265.png",
+      "upload_date": ""
+    }
+  ],
+  "ctas": [
+    {
+      "href": "https://cafe.naver.com/jungguenkim/132315",
+      "text": "27 합격공략 PDF 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/promotion/2026/10/khj_note_allinone",
+      "text": "★강해준 필기노트 올인원 이벤트(~12/20)★"
+    },
+    {
+      "href": "https://gyung.conects.com/promotion/2026/10/khj_exam_summary",
+      "text": "★경찰학 강해준T 기출+요약 이벤트(~12/13)★"
+    },
+    {
+      "href": "https://gyung.conects.com/promotion/2026/10/ley_ox",
+      "text": "★이은영 3개년 최신판례 OX 이벤트(~12/13)★"
+    },
+    {
+      "href": "https://gyung.conects.com/promotion/2026/11/ley_allinone",
+      "text": "★이은영 올인원 이론 이벤트(~12/20)★"
+    },
+    {
+      "href": "https://history.conects.com/freepass/main",
+      "text": "공무원 한국사 1위* 노하우로 합격에 필요한 핵심만 압축, 한능검단기 한 방에 합격 응원, 50% 할인 *2021.01.01~2026.02.28"
+    },
+    {
+      "href": "https://gong.conects.com/promotion/2026/07/mdg_kht_basic",
+      "text": "공무원 한국사 1위* 노하우로 합격에 필요한 핵심만 압축, 한능검단기 한.정.판 교재 구매 시 기출 500제 교재 무료 제공! *2021.01."
+    },
+    {
+      "href": "https://gyung.conects.com/customer/notice/view?document_idx=3432524",
+      "text": "공지 [공지] 2026년 12월 갱신 신청 안내드립니다. (수강종료일 2026년 12월 31일까지 프리패스 이용 대상자)"
+    },
+    {
+      "href": "https://gyung.conects.com/teacher/notice_main?document_idx=3435062&teacher_id=kjg01&type=view",
+      "text": "김중근 [당첨 공지] 2027 단권화 핵심정리 구매 리뷰 이벤트 당첨 공지 26.12.01"
+    },
+    {
+      "href": "https://policeaca.criminallaw100.com/event/first-class.asp",
+      "text": "노량진 27년 2차 100% 합격목표! 경단기 퍼스트 클래스 사전예약 접수 중 (장학생 선발 대상 포함)"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/free_lecture",
+      "text": "무료강좌"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/main",
+      "text": "수강신청"
+    },
+    {
+      "href": "https://gyung.conects.com/freepass/police_employment",
+      "text": "앙코르 연장 판매! 최대 50만원 즉시 할인 경단기 평생 프리패스_환급형 타사/재도전 인증 시 50만원 할인"
+    },
+    {
+      "href": "https://naver.me/5sup3eB1",
+      "text": "오답회독 훈련 자료 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/event/main",
+      "text": "이벤트"
+    },
+    {
+      "href": "javascript:action",
+      "text": "진행중인 이벤트"
+    },
+    {
+      "href": "https://gyung.conects.com/freepass/police_employment",
+      "text": "프리패스"
+    },
+    {
+      "href": "https://gongsoop.conects.com/board/material_board",
+      "text": "합격생의 공부자료를 무료로 합격생 자료집"
+    }
+  ],
   "error": "",
-  "events": [],
+  "events": [
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/academy/promotion/2023/self_taught"
+    },
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/promotion/offline/self_study"
+    },
+    {
+      "deadline": "",
+      "title": "단기 합격의 기적 Make it REAL 1년 내 합격은 신경향 훈련이 결정!",
+      "url": "https://event.conects.com/gyung/promotion/2026/08/branding"
+    },
+    {
+      "deadline": "",
+      "title": "★경단기 헌법 김건호 입성 기념 EVENT★",
+      "url": "https://event.conects.com/gyung/promotion/2026/12/kgh_launch"
+    },
+    {
+      "deadline": "",
+      "title": "공무원 한국사 1위* 노하우로 합격에 필요한 핵심만 압축, 한능검단기 한.정.판 교재 구매 시 기출 500제 교재 무료 제공! *2021.01.01~2026.02.28기준 공단기 한국사 강사진 중 수강생 수/ 매출 ",
+      "url": "https://gong.conects.com/promotion/2026/07/mdg_kht_basic"
+    },
+    {
+      "deadline": "~12/20",
+      "title": "★12/18(금) 강해준 온오프 EVENT★(~12/20)",
+      "url": "https://gyung.conects.com/promotion/2026/08/khj_pr"
+    },
+    {
+      "deadline": "",
+      "title": "김중근T 2027 대비 커리큘럼",
+      "url": "https://gyung.conects.com/promotion/2026/08/kjg_pr"
+    },
+    {
+      "deadline": "",
+      "title": "이은영T 2027 커리큘럼 PR",
+      "url": "https://gyung.conects.com/promotion/2026/08/ley_pr"
+    },
+    {
+      "deadline": "~12/13",
+      "title": "★경찰학 강해준T 기출+요약 이벤트(~12/13)★",
+      "url": "https://gyung.conects.com/promotion/2026/10/khj_exam_summary"
+    },
+    {
+      "deadline": "~12/20",
+      "title": "★강해준 필기노트 올인원 이벤트(~12/20)★",
+      "url": "https://gyung.conects.com/promotion/2026/10/khj_note_allinone"
+    },
+    {
+      "deadline": "",
+      "title": "개정 전면 반영! 2027 수사증거 기본이론",
+      "url": "https://gyung.conects.com/promotion/2026/10/kjg_evidence_pr"
+    },
+    {
+      "deadline": "",
+      "title": "김중근 단권화 교재 이벤트",
+      "url": "https://gyung.conects.com/promotion/2026/10/kjg_summary_pr"
+    },
+    {
+      "deadline": "~12/13",
+      "title": "★이은영 3개년 최신판례 OX 이벤트(~12/13)★",
+      "url": "https://gyung.conects.com/promotion/2026/10/ley_ox"
+    },
+    {
+      "deadline": "~12/20",
+      "title": "★이은영 올인원 이론 이벤트(~12/20)★",
+      "url": "https://gyung.conects.com/promotion/2026/11/ley_allinone"
+    },
+    {
+      "deadline": "",
+      "title": "★12/20(일) 12월 합격예측 전국 모의고사★",
+      "url": "https://gyung.conects.com/promotion/2026/12/mock_predict"
+    },
+    {
+      "deadline": "",
+      "title": "2027 경단기 커리큘럼 가이드 이해는 기본, 기출은 당연, 신경향까지!",
+      "url": "https://gyung.conects.com/promotion/2026/curri_guide"
+    },
+    {
+      "deadline": "",
+      "title": "매일 폴카칩과 함께! 시청 소감 댓글 EVENT",
+      "url": "https://gyung.conects.com/promotion/polcachip"
+    }
+  ],
   "final_url": "https://gyung.conects.com/",
   "headlines": [
-    "403 Forbidden"
+    "T-PASS 타사 환승 재도전 경찰 승진 경찰 간부",
+    "경단기 BEST 강좌 교재",
+    "경단기 HOT",
+    "경단기 Youtube BEST",
+    "경단기 최고의 선생님",
+    "경단기 학원",
+    "공숲 커뮤니티",
+    "공지사항",
+    "선생님 공지사항",
+    "선생님 칼럼",
+    "수험정보",
+    "시험공고",
+    "앙코르 연장 판매! 최대 50만원 즉시 할인 경단기 평생 프리패스_환급형 타사/재도전 인증 시 50만원 할인",
+    "합격생 자료집",
+    "합격생 칼럼",
+    "합격수기",
+    "합격자 인터뷰",
+    "합격할 수 밖에 없는 경단기 강사진 진행중인 이벤트"
   ],
   "kind": "main",
   "prices": [],
   "status_ok": true,
   "target_id": "gyung_main",
   "target_name": "경단기 메인",
-  "title": "403 Forbidden",
-  "trackers": [],
+  "title": "경단기 :: 경단기 합격률은 매년 상승중!",
+  "trackers": [
+    "BuzzvilPixel",
+    "GA4:G-4NYE000N25",
+    "GA4:G-D2QHJ5RMQZ",
+    "GA4:G-H6LWESM5CP",
+    "GA4:G-J7SMLQ5ZWX",
+    "GTM:GTM-KR7B3HZ",
+    "GTM:GTM-TF2FLDP",
+    "GoogleAds:AW-16781110627",
+    "GoogleAds:AW-17085460391",
+    "GoogleAds:AW-497092892",
+    "GoogleAds:AW-584465339",
+    "GoogleAds:AW-635834490",
+    "GoogleAds:AW-846418203",
+    "GoogleAds:AW-968825710",
+    "GoogleAds:AW-978913792",
+    "KakaoPixel",
+    "MetaPixel:181048952281805",
+    "MetaPixel:cookie",
+    "NaverWCS",
+    "Retargeting:Criteo",
+    "Retargeting:Mobon",
+    "Retargeting:Momento",
+    "Retargeting:Widerplanet",
+    "UA:UA-109269335-1",
+    "UX:Beusable",
+    "dataLayer:gtm.dom",
+    "dataLayer:gtm.js",
+    "dataLayer:gtm.load"
+  ],
   "url": "https://gyung.conects.com/",
   "utm_links": []
 }

@@ -4,11 +4,12 @@ import asyncio
 from dataclasses import dataclass
 import hashlib
 import json
+import os
 import re
 from typing import Mapping, Sequence
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
-from playwright.async_api import Browser, Page, Request, async_playwright
+from playwright.async_api import Browser, Page, ProxySettings, Request, async_playwright
 
 from scripts.models import (
     AbtSummary,
@@ -375,6 +376,20 @@ def _normalize_events(
     return tuple(dedup[k] for k in sorted(dedup))
 
 
+def is_blocked_page(status: int, title: str, body_text: str) -> bool:
+    if status >= 400 or status <= 0:
+        return True
+    trimmed_body = body_text.strip()
+    if len(trimmed_body) < 500:
+        combined = f"{title} {trimmed_body}".lower()
+        if any(
+            marker in combined
+            for marker in ("403 forbidden", "access denied", "cloudfront", "request blocked")
+        ):
+            return True
+    return False
+
+
 async def _collect_single_session(
     browser: Browser, target: LandingTarget
 ) -> SessionObservation:
@@ -396,7 +411,10 @@ async def _collect_single_session(
 
     page.on("request", on_request)
     try:
-        await page.goto(target.url, wait_until="domcontentloaded", timeout=30000)
+        resp = await page.goto(target.url, wait_until="domcontentloaded", timeout=30000)
+        http_status = resp.status if resp is not None else 0
+        if http_status >= 400 or http_status == 0:
+            raise RuntimeError(f"HTTP {http_status} blocked/failed for {target.url}")
         await page.wait_for_timeout(3000)
 
         dom_data = await page.evaluate(
@@ -440,6 +458,8 @@ async def _collect_single_session(
     title = normalize_space(str(dom_data.get("title", "")))
     final_url = normalize_url(str(dom_data.get("finalUrl", target.url)))
     body_text = str(dom_data.get("bodyText", ""))
+    if is_blocked_page(http_status, title, body_text):
+        raise RuntimeError(f"Blocked/error page detected (status={http_status}, title={title})")
 
     prices = extract_prices(body_text)
     headlines = _normalize_headlines(
@@ -545,8 +565,10 @@ async def collect_all_landings(
     targets: Sequence[LandingTarget],
 ) -> list[LandingSnapshot]:
     snapshots: list[LandingSnapshot] = []
+    proxy_url = os.environ.get("LANDING_PROXY_URL", "").strip()
+    proxy_cfg: ProxySettings | None = {"server": proxy_url} if proxy_url else None
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
+        browser = await p.chromium.launch(headless=True, proxy=proxy_cfg)
         try:
             for target in targets:
                 snap = await collect_target(browser, target)

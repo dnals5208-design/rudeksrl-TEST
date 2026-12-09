@@ -18,6 +18,7 @@ from scripts.collect_landing import (
     detect_experiment_cookies,
     extract_prices,
     extract_upload_date,
+    is_blocked_page,
     normalize_trackers,
     normalize_url,
     summarize_abt_sessions,
@@ -267,6 +268,70 @@ class MonitorUnitTests(unittest.TestCase):
             compute_longevity_days(creatives[0].first_shown_date, creatives[0].last_shown_date),
             creatives[0].longevity_days,
         )
+
+    def test_blocked_page_detection_and_skip_landing_preservation(self) -> None:
+        self.assertTrue(is_blocked_page(403, "403 Forbidden", "403 Forbidden"))
+        self.assertTrue(is_blocked_page(200, "Access Denied", "CloudFront blocked"))
+        self.assertFalse(is_blocked_page(200, "경단기", "정상 페이지 내용입니다. " * 40))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = MonitorConfig(
+                brand="해커스 경찰",
+                competitor="경단기",
+                google_sheet_url="",
+                landing_targets=(
+                    LandingTarget(
+                        id="gyung_main",
+                        name="경단기 메인",
+                        url="https://gyung.conects.com/",
+                        kind="main",
+                        abt_sessions=1,
+                    ),
+                ),
+                google_ads_transparency=GoogleAdsConfig(
+                    advertiser_id="AR10240318330023968769",
+                    advertiser_name="(주)에스티유니타스",
+                    region="KR",
+                    gyung_keywords=("경단기",),
+                ),
+            )
+            snap = _make_snapshot()
+            dt1 = datetime(2026, 12, 9, 15, 0, tzinfo=KST)
+            save_and_diff_all(root, cfg, [snap], [], "", run_dt=dt1)
+            snap_file = root / "snapshots" / "landing" / "gyung_main.json"
+            original_content = snap_file.read_text(encoding="utf-8")
+
+            # Simulate --only google_ads on day 2: landing snapshot & landing longevity stay untouched
+            dt2 = datetime(2026, 12, 10, 15, 0, tzinfo=KST)
+            creative = GoogleCreative(
+                creative_id="CR1",
+                advertiser_id="AR10240318330023968769",
+                advertiser_name="(주)에스티유니타스",
+                domain="conects.com",
+                ad_format="TEXT",
+                first_shown_date="2026-12-01",
+                last_shown_date="2026-12-10",
+                longevity_days=10,
+                preview_text="경단기",
+                is_gyung_related=True,
+                matched_keywords=("경단기",),
+                detail_url="https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR1?region=KR",
+            )
+            save_and_diff_all(
+                root,
+                cfg,
+                [snap],
+                [creative],
+                "",
+                run_dt=dt2,
+                skip_landing_diff=True,
+            )
+            self.assertEqual(snap_file.read_text(encoding="utf-8"), original_content)
+            state = load_longevity_state(root / "reports" / "longevity_state.json")
+            self.assertEqual(state["banner::gyung_main::김건호T 티징배너"].last_seen_date, "2026-12-09")
+            self.assertEqual(state["banner::gyung_main::김건호T 티징배너"].survival_days, 1)
+            self.assertEqual(state["gads::CR1"].survival_days, 10)
 
 
 if __name__ == "__main__":

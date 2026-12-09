@@ -30,9 +30,17 @@ jobs:
           pip install -r requirements.txt
           playwright install chromium
 
-      - name: Run Gyeongdangi & Google Ads Transparency monitor
+      - name: Run monitor (landing requires Korean proxy; otherwise Google Ads only)
+        env:
+          LANDING_PROXY_URL: ${{ secrets.LANDING_PROXY_URL }}
         run: |
-          python scripts/run_monitor.py
+          if [ -n "$LANDING_PROXY_URL" ]; then
+            echo "LANDING_PROXY_URL is configured -> running full monitor (landing + google_ads)"
+            python scripts/run_monitor.py --only all
+          else
+            echo "LANDING_PROXY_URL is not set -> skipping landing (overseas IP blocked 403) and running google_ads only"
+            python scripts/run_monitor.py --only google_ads
+          fi
 
       - name: Sync results to Google Sheets
         env:
@@ -56,5 +64,6 @@ jobs:
             echo "No snapshot or report changes to commit."
           else
             git commit -m "chore(monitor): update Gyeongdangi snapshots & diff ($(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST'))"
+            git pull --rebase origin main
             git push
           fi

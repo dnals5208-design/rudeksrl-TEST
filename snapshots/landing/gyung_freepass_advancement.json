@@ -9,28 +9,206 @@
     "variants": [
       {
         "count": 1,
-        "ctas_sample": [],
-        "dom_hash": "ebe28eafc582b42b",
-        "prices_sample": [],
-        "title": "403 Forbidden"
+        "ctas_sample": [
+          "27 합격공략 PDF 받기",
+          "무료강좌",
+          "상품 구매 전 필수 사항 확인하기",
+          "수강신청",
+          "오답회독 훈련 자료 받기",
+          "이벤트",
+          "프리패스",
+          "프리패스 구매하기"
+        ],
+        "dom_hash": "e37152e15a5b9cf8",
+        "prices_sample": [
+          "100,000원",
+          "200,000원",
+          "340,000원",
+          "400,000원",
+          "740,000원",
+          "800,000원",
+          "1,140,000원"
+        ],
+        "title": "경단기 :: 경찰승진 프리패스"
       }
     ]
   },
-  "banners": [],
-  "ctas": [],
+  "banners": [
+    {
+      "alt": "1년에 단 한번 뿐인 승진 시험, 최고의 선택은 바로 경단기 승진 프리패스 입니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/choice_txt.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "1년에 단 한번뿐인 승진시험, 최고의 선택은 바로 경단기 입니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/best_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "“왜 지금 대비해야 하는가?”",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "경단기승진 프리패스",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/top_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "난이도, 결코 쉽게 볼 수 없습니다!",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_img2.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "높아지는 경쟁 속 여러분의 경쟁자들은 전략적으로 경단기를 선택했습니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/choice_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "선생님 이미지",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/260824/top_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "승진 고득점을 위한 커리큘럼을 제공합니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_img3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "승진 기회는 줄었지만, 경쟁은 치열해졌습니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_img1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "업계 최고의 경단기 교수진과 함께라면 승진은 현실이 됩니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_img1.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "왜 경단기여야 하는가?",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_tit.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "이미 많은 경쟁자들이 준비를 시작하고 있습니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/ready_img3.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "중근사마 카페",
+      "src": "https://un-static.conects.com/gyung/main/2026/260820/top_cafe_img.png",
+      "upload_date": ""
+    },
+    {
+      "alt": "합격생들이 인정한 강의, 결과로 입증됩니다.",
+      "src": "https://un-static.conects.com/gyung/freepass/police_advancement/v1/pc/point_img2.png",
+      "upload_date": ""
+    }
+  ],
+  "ctas": [
+    {
+      "href": "https://cafe.naver.com/jungguenkim/132315",
+      "text": "27 합격공략 PDF 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/free_lecture",
+      "text": "무료강좌"
+    },
+    {
+      "href": "javascript:action",
+      "text": "상품 구매 전 필수 사항 확인하기"
+    },
+    {
+      "href": "https://gyung.conects.com/lecture/main",
+      "text": "수강신청"
+    },
+    {
+      "href": "https://naver.me/5sup3eB1",
+      "text": "오답회독 훈련 자료 받기"
+    },
+    {
+      "href": "https://gyung.conects.com/event/main",
+      "text": "이벤트"
+    },
+    {
+      "href": "https://gyung.conects.com/freepass/police_employment",
+      "text": "프리패스"
+    },
+    {
+      "href": "javascript:action",
+      "text": "프리패스 구매하기"
+    }
+  ],
   "error": "",
-  "events": [],
+  "events": [
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/academy/promotion/2023/self_taught"
+    },
+    {
+      "deadline": "",
+      "title": "공무원 독학관",
+      "url": "https://acagong.conects.com/gong/promotion/offline/self_study"
+    }
+  ],
   "final_url": "https://gyung.conects.com/freepass/police_advancement",
   "headlines": [
-    "403 Forbidden"
+    "교재 구매 가능한 단기캐시 10만원",
+    "교재 구매 가능한 단기캐시 20만원",
+    "교재 구매 가능한 단기캐시 __만원",
+    "상품명 28대비 경찰 승진 프리패스_경사/경위",
+    "지금, 교재 지원금 2만원을 추가로 받을 수 있어요!",
+    "지금, 교재 지원금 2만원을 추가로 받을 수 있어요! 교재 및 모의고사 응시권 등에 사용 가능한 [캐시 결합 상품]이 있어요. 선택하신 프리패스에 단기 캐시 결합을 추가 구매하시고, 20,000 캐시 혜택도 받으시겠습니까? 아니요 예",
+    "지금, 교재 지원금 최대 2만원을 추가로 받을 수 있어요!",
+    "지금, 교재 지원금 최대 2만원을 추가로 받을 수 있어요! 교재 및 모의고사 응시권 등에 사용 가능한 [캐시 결합 상품]이 있어요. 선택하신 프리패스에 단기 캐시 결합을 추가 구매하시고, 최대 20,000 캐시 혜택도 받으시겠습니까? 아니요 예",
+    "혜택 n/a"
   ],
   "kind": "freepass",
-  "prices": [],
+  "prices": [
+    "100,000원",
+    "200,000원",
+    "340,000원",
+    "400,000원",
+    "740,000원",
+    "800,000원",
+    "1,140,000원"
+  ],
   "status_ok": true,
   "target_id": "gyung_freepass_advancement",
   "target_name": "경단기 경찰승진 프리패스",
-  "title": "403 Forbidden",
-  "trackers": [],
+  "title": "경단기 :: 경찰승진 프리패스",
+  "trackers": [
+    "BuzzvilPixel",
+    "GA4:G-4NYE000N25",
+    "GA4:G-D2QHJ5RMQZ",
+    "GA4:G-H6LWESM5CP",
+    "GA4:G-J7SMLQ5ZWX",
+    "GTM:GTM-KR7B3HZ",
+    "GTM:GTM-TF2FLDP",
+    "GoogleAds:AW-16781110627",
+    "GoogleAds:AW-17085460391",
+    "GoogleAds:AW-497092892",
+    "GoogleAds:AW-584465339",
+    "GoogleAds:AW-635834490",
+    "GoogleAds:AW-846418203",
+    "GoogleAds:AW-968825710",
+    "GoogleAds:AW-978913792",
+    "KakaoPixel",
+    "MetaPixel:181048952281805",
+    "MetaPixel:cookie",
+    "NaverWCS",
+    "Retargeting:Criteo",
+    "Retargeting:Mobon",
+    "Retargeting:Momento",
+    "Retargeting:Widerplanet",
+    "UA:UA-109269335-1",
+    "UX:Beusable",
+    "dataLayer:gtm.dom",
+    "dataLayer:gtm.js",
+    "dataLayer:gtm.load",
+    "dataLayer:view_item_list"
+  ],
   "url": "https://gyung.conects.com/freepass/police_advancement",
   "utm_links": []
 }
