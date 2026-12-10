@@ -21,7 +21,7 @@
           "무료강좌",
           "수강신청"
         ],
-        "dom_hash": "b3aa6df01d854205",
+        "dom_hash": "9b58ad1db620ae8c",
         "prices_sample": [],
         "title": "경단기 :: 이벤트"
       }
@@ -75,6 +75,12 @@
       "link_url": "https://event.conects.com/gyung/promotion/2026/12/kgh_launch",
       "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-03/%EA%B9%80%EA%B1%B4%ED%98%B8T_PC%EC%9D%B4%EB%B2%A4%ED%8A%B8.png",
       "upload_date": "2026-12-03"
+    },
+    {
+      "alt": "",
+      "link_url": "https://gyung.conects.com/promotion/2026/12/gprt_app",
+      "src": "https://static.conects.com/dangiadm_dangicokr/admin/2026-12-10/PC%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.png",
+      "upload_date": "2026-12-10"
     },
     {
       "alt": "중근사마 카페",
@@ -189,6 +195,11 @@
     },
     {
       "deadline": "",
+      "title": "★경파르타 APP 출시 기념 EVENT★ 리뷰 남기고, 네이버페이 받자",
+      "url": "https://gyung.conects.com/promotion/2026/12/gprt_app"
+    },
+    {
+      "deadline": "",
       "title": "★12/20(일) 12월 합격예측 전국 모의고사★ 경단기 회원이라면 누구나 온라인 0원!",
       "url": "https://gyung.conects.com/promotion/2026/12/mock_predict"
     },
@@ -205,6 +216,7 @@
     "★강해준 필기노트 올인원 이벤트(~12/20)★ 필기노트 구매 인증하면 네이버 페이 추첨!",
     "★경단기 헌법 김건호 입성 기념 EVENT★ 하루 150부, 미니 비헌기 무료배포!",
     "★경찰학 강해준T 기출+요약 이벤트(~12/13)★ 구매 인증시, 선착순 100명에게 네페 5천원 지급!",
+    "★경파르타 APP 출시 기념 EVENT★ 리뷰 남기고, 네이버페이 받자",
     "★이은영 3개년 최신판례 OX 이벤트(~12/13)★ 최신판례 OX 구매 인증하면 개념 조문 OX 증정",
     "★이은영 올인원 이론 이벤트(~12/20)★ 이은영의 올인원 이론 후기 작성하면 교재 증정!",
     "시험까지 가볍게! 폴카칩 시청 소감 댓글 EVENT 폴카칩 시청 소감 남기고 매월 간식드세요!",
@@ -244,8 +256,7 @@
     "UX:Beusable",
     "dataLayer:gtm.dom",
     "dataLayer:gtm.js",
-    "dataLayer:gtm.load",
-    "dataLayer:gtm.scrollDepth"
+    "dataLayer:gtm.load"
   ],
   "url": "https://gyung.conects.com/event/main",
   "utm_links": []
