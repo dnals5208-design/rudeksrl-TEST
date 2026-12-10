@@ -41,7 +41,7 @@ from scripts.insights import (
     is_gyung_event,
     is_noise_banner,
 )
-from scripts.sync_gsheet import _hyperlink, build_summary_rows
+from scripts.sync_gsheet import _hyperlink, build_summary_rows, resolve_google_sheet_url
 from scripts.models import (
     AbtSummary,
     BannerItem,
@@ -482,6 +482,27 @@ class MonitorUnitTests(unittest.TestCase):
         )
         self.assertEqual(_hyperlink("#gid=123", "이동 ↗"), '=HYPERLINK("#gid=123", "이동 ↗")')
         self.assertEqual(_hyperlink("javascript:void(0)"), "-")
+
+    def test_resolve_google_sheet_url_prefers_env(self) -> None:
+        import os
+
+        old_val = os.environ.get("GOOGLE_SHEET_URL")
+        try:
+            os.environ["GOOGLE_SHEET_URL"] = "https://docs.google.com/spreadsheets/d/env_id/edit"
+            self.assertEqual(
+                resolve_google_sheet_url("https://docs.google.com/spreadsheets/d/cfg_id/edit"),
+                "https://docs.google.com/spreadsheets/d/env_id/edit",
+            )
+            os.environ.pop("GOOGLE_SHEET_URL", None)
+            self.assertEqual(
+                resolve_google_sheet_url("https://docs.google.com/spreadsheets/d/cfg_id/edit"),
+                "https://docs.google.com/spreadsheets/d/cfg_id/edit",
+            )
+        finally:
+            if old_val is not None:
+                os.environ["GOOGLE_SHEET_URL"] = old_val
+            else:
+                os.environ.pop("GOOGLE_SHEET_URL", None)
 
 
 if __name__ == "__main__":

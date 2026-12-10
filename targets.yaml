@@ -1,6 +1,6 @@
 brand: "해커스 경찰"
 competitor: "경단기"
-google_sheet_url: "https://docs.google.com/spreadsheets/d/1Fx3drhp3yCmSiA3xaMZjZ5TsZkAQqBekN6GNswNzyB8/edit?usp=sharing"
+google_sheet_url: ""
 
 landing_targets:
   - id: "gyung_main"

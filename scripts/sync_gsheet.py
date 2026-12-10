@@ -984,6 +984,11 @@ def _write_sheet_with_ws(
     return len(padded), reqs
 
 
+def resolve_google_sheet_url(config_url: str) -> str:
+    env_url = os.environ.get("GOOGLE_SHEET_URL", "").strip()
+    return env_url or config_url.strip()
+
+
 def sync_to_google_sheet(repo_root: Path) -> int:
     creds = _load_credentials()
     if creds is None:
@@ -994,8 +999,9 @@ def sync_to_google_sheet(repo_root: Path) -> int:
         return 0
 
     config = load_monitor_config(repo_root / "targets.yaml")
-    if not config.google_sheet_url:
-        print("[WARN] google_sheet_url is empty in targets.yaml. Skipping sync.")
+    sheet_url = resolve_google_sheet_url(config.google_sheet_url)
+    if not sheet_url:
+        print("[WARN] GOOGLE_SHEET_URL / google_sheet_url is empty. Skipping sync.")
         return 0
 
     landings: list[LandingSnapshot] = []
@@ -1016,7 +1022,7 @@ def sync_to_google_sheet(repo_root: Path) -> int:
     updated_kst = now_dt.strftime("%Y-%m-%d %H:%M KST")
 
     client = gspread.authorize(creds)
-    spreadsheet = client.open_by_url(config.google_sheet_url)
+    spreadsheet = client.open_by_url(sheet_url)
 
     # Ensure all 5 tabs exist first so dashboard can link directly to each tab's gid
     ws_dash = _ensure_worksheet(spreadsheet, TAB_DASHBOARD, 60, 7, rename_from=("시트1", "📊 종합_판단가이드"))
