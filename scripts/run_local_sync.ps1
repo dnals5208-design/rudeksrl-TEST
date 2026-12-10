@@ -36,34 +36,51 @@ function Write-Log([string]$msg) {
     Add-Content -LiteralPath $logFile -Value $line -Encoding UTF8
 }
 
+function Invoke-LoggedCommand([scriptblock]$Cmd, [string]$FailMessage) {
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & $Cmd 2>&1 | ForEach-Object { Write-Log "$_" }
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+    if ($code -ne 0) {
+        Write-Log "[ERROR] $FailMessage (exit=$code)"
+        exit $code
+    }
+}
+
 Set-Location $repoRoot
 
 Write-Log "[1/4] Syncing latest main..."
-git pull --rebase origin main 2>&1 | ForEach-Object { Write-Log $_ }
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Invoke-LoggedCommand { git pull --rebase origin main } "git pull --rebase failed"
 
 Write-Log "[2/4] Running Gyeongdangi landing + Naver + Google Ads monitor (Korean IP)..."
-& $pythonExe scripts/run_monitor.py --only all 2>&1 | ForEach-Object { Write-Log $_ }
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Invoke-LoggedCommand { & $pythonExe scripts/run_monitor.py --only all } "run_monitor.py failed"
 
 if (Test-Path $saPath) {
     Write-Log "[3/4] Syncing Google Sheet (model-almanac)..."
     $env:GOOGLE_SERVICE_ACCOUNT_FILE = $saPath
-    & $pythonExe scripts/sync_gsheet.py 2>&1 | ForEach-Object { Write-Log $_ }
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    Invoke-LoggedCommand { & $pythonExe scripts/sync_gsheet.py } "sync_gsheet.py failed"
 } else {
     Write-Log "[3/4] Service account file not found at $saPath, skipping Google Sheet sync."
 }
 
 Write-Log "[4/4] Checking Git diffs..."
-git add snapshots/ reports/
+$prev = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+git add snapshots/ reports/ 2>$null
 git diff --cached --quiet
-if ($LASTEXITCODE -eq 0) {
+$hasChanges = ($LASTEXITCODE -ne 0)
+$ErrorActionPreference = $prev
+
+if (-not $hasChanges) {
     Write-Log "No snapshot or report changes to commit."
     exit 0
 }
 
-git commit -m ("chore(monitor): local Korean-IP update (" + (Get-Date -Format "yyyy-MM-dd HH:mm KST") + ")") 2>&1 | ForEach-Object { Write-Log $_ }
+Invoke-LoggedCommand { git commit -m ("chore(monitor): local Korean-IP update (" + (Get-Date -Format "yyyy-MM-dd HH:mm KST") + ")") } "git commit failed"
 if (-not (Test-Path $patPath)) {
     Write-Log "[WARN] PAT file not found at $patPath; committed locally only."
     exit 0
@@ -72,8 +89,7 @@ if (-not (Test-Path $patPath)) {
 $pat = (Get-Content -LiteralPath $patPath -Raw).Trim()
 $b64 = [System.Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes("x-access-token:$pat"))
 try {
-    git -c credential.helper= -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main 2>&1 | ForEach-Object { Write-Log $_ }
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    Invoke-LoggedCommand { git -c credential.helper= -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main } "git push failed"
 } finally {
     Remove-Variable pat, b64 -ErrorAction SilentlyContinue
 }
