@@ -1,6 +1,6 @@
 # 경단기 경쟁사 모니터링 리포트 (해커스 경찰 의사결정용)
 
-- **기준일 (KST):** 2026-12-21 (최근 변동 감지: 2026-12-21 01:39 KST)
+- **기준일 (KST):** 2026-12-21 (최근 변동 감지: 2026-12-21 12:34 KST)
 - **감시 현황:** 🟢 네이버 검색광고 24건(경단기 노출 14건) · 🔵 구글 광고 40건 · 🔥 경단기 랜딩 6/6개
 
 ## 0. 해커스 경찰 마케터 핵심 체크포인트
@@ -54,21 +54,21 @@
 
 | 시각(KST) | 대상 | 유형 | 요약 |
 | --- | --- | --- | --- |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR17804881801395568641 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16228012149539078145 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15457466257535664129 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR14385298968546377729 (TEXT) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR14349714889621110785 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR14252104645353668609 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR13172452396598558721 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR11942969698326413313 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR10494780943150088193 (TEXT) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR08252269803696291841 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR07889474946995322881 (IMAGE) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR04715670861745487873 (IMAGE) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR02787065893975228417 (VIDEO) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR01813825205190000641 (IMAGE) |
-| 2026-12-21 01:39 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR01748423229912907777 (VIDEO) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR18234806241018773505 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR17530400818149195777 (VIDEO) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR17472893061481627649 (VIDEO) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16706990853758910465 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16162104776870330369 (VIDEO) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16050796851103793153 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15965521993428631553 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15578922057151283201 (TEXT) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15529972452317724673 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15510299990273556481 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15344849878572335105 (TEXT) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15192056245218443265 (TEXT) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR14881561858115895297 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR12582718339924623361 (IMAGE) |
+| 2026-12-21 12:34 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR12034412781873659905 (VIDEO) |
 
 ## 2. 경단기 상품별 가격대 & A/B 테스트 현황
 
@@ -237,23 +237,23 @@
 
 | 브랜드 분류 | 효율 판정 | 포맷 | 최초노출 | 최근노출 | 생존일수 | 문구(프리뷰 추출) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 에스티 타브랜드 | ✅ 2주+ 검증 | TEXT | 2026-11-23 | 2026-12-20 | 28일 | [런칭기념 최대 35% 할인 - 런칭기념 할인 언더라인 첨삭 / 런칭기념 특별할인! 언더라인으로 첨삭의 질을 높이다! 누락한 개...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15344849878572335105?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-12-09 | 2026-12-20 | 12일 | [단 3시간 압축 정리 LIVE / 시험에 반복 출제된 단원만 골라 핵심을 짚어주는 기술단기 LIVE 특강 / 기술단기 / 자세...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07779214821450317825?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | TEXT | 2026-12-09 | 2026-12-20 | 12일 | [설명회 선착순 대기석 접수 중 - 노량진 3개 건물 전석 마감 / 역대급 공단기 최초 설명회 조기 마감! 대기 접수 진행 중!...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15192056245218443265?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | VIDEO | 2026-12-09 | 2026-12-20 | 12일 | [직렬별 빈출 개념 LIVE 특강 / 최근 5개년 기술직 빈출 개념을 단 3시간 LIVE 특강으로 압축 정리합니다 / 지금 신청...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16162104776870330369?region=KR) |
-| 에스티 타브랜드 | 🧪 테스트중 | VIDEO | 2026-12-11 | 2026-12-20 | 10일 | [목표별 토익 인강 패키지 / RC·LC 실전 1000제와 2023-2025 적중예상문제까지 포함된 정재현 티패스. / 영단기 ...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR17530400818149195777?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-12-15 | 2026-12-20 | 6일 | [나만을 위한 공무원 전략 / 공무원 초시생존 오픈 기념, 스타터팩 선착순 배포 / 자세히 알아보기](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15965521993428631553?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | VIDEO | 2026-12-16 | 2026-12-20 | 5일 | [내 합격권 확인하기 / 기술직 합격예측 모의고사, 응시하고 내 합격 가능성을 확인하세요 / 공무원 시험 합격권이 궁금하다면, ...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00918837308709404673?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-12-16 | 2026-12-20 | 5일 | [합격예측 모의고사 신청 / 쌓아온 모의고사 데이터와 노하우로 내 합격권을 확인하세요 / 기술단기 / 자세히 알아보기](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR08743399657591275521?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | IMAGE | 2026-12-16 | 2026-12-20 | 5일 | [소방단기로 환승할 기회 / 이전 학원 결제 내역과 업체명, 상품명, 구매일자, 결제금액만 입력하면 확인 후 쿠폰 지급. / 소...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR12582718339924623361?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-05-15 | 2026-12-20 | 220일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15578922057151283201?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2026-06-08 | 2026-12-20 | 196일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR06319368666039189505?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2026-08-05 | 2026-12-21 | 139일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16050796851103793153?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | VIDEO | 2026-10-27 | 2026-12-20 | 55일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11211111256817664001?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-07 | 2026-12-20 | 44일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04737040969742942209?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-07 | 2026-12-20 | 44일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07140646093267664897?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2026-11-17 | 2026-12-20 | 34일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR02733310907932213249?region=KR) |
-| 문구 미추출 | ✅ 2주+ 검증 | TEXT | 2026-11-28 | 2026-12-20 | 23일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11413619720738308097?region=KR) |
-| 문구 미추출 | 🧪 테스트중 | IMAGE | 2026-12-08 | 2026-12-20 | 13일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR03820789343014879233?region=KR) |
-| 문구 미추출 | 🧪 테스트중 | TEXT | 2026-12-08 | 2026-12-20 | 13일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11807129434761199617?region=KR) |
-| 문구 미추출 | 🧪 테스트중 | IMAGE | 2026-12-09 | 2026-12-20 | 12일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR06421381732821368833?region=KR) |
+| 공단기 / 공무원 | 🏆 30일+ 위너 | TEXT | 2026-05-15 | 2026-12-21 | 221일 | [공단기 직렬별 1 / 1 컨설팅 / 공무원 고민중이라면 바로 신청! 컨설팅만 받아도 기출문제, 합격수기집 등 학습혜택 100%...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR08578357911380557825?region=KR) |
+| 에스티 타브랜드 | 🏆 30일+ 위너 | VIDEO | 2026-05-21 | 2026-12-21 | 215일 | [법무사 1년 3개월만에 단기합격한 시스템 / 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR02145256114751537153?region=KR) |
+| 에스티 타브랜드 | 🏆 30일+ 위너 | IMAGE | 2026-09-21 | 2026-12-21 | 92일 | [합격 강의 7일간 무료 수강! / 법무사단기 프리패스 구매 전, 무료로 들어보고 결정하세요 / 법무사단기 / 자세히 알아보기](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR13920316428872843265?region=KR) |
+| 에스티 타브랜드 | 🏆 30일+ 위너 | VIDEO | 2026-10-12 | 2026-12-21 | 71일 | [법무사단기 합격전략 설명회 / 법무사단기가 준비한 2027 합격전략 설명회! 생생한 현장을 영상으로 확인하세요. / 자세히 알...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11116081841218519041?region=KR) |
+| 공단기 / 공무원 | ✅ 2주+ 검증 | TEXT | 2026-11-23 | 2026-12-21 | 29일 | [소방단기 써니 행정법 - 소방단기 행정법 1위 박준철 / 소방공무원 교재 베스트셀러 1위, 이해 중심의 소방행정으로 개념부터 ...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04651334038357803009?region=KR) |
+| 에스티 일반 | ✅ 2주+ 검증 | TEXT | 2026-11-30 | 2026-12-21 | 22일 | [소방설비기사 모의고사 0원 - 소방설비기사 CBT까지 무료 / 26년 제3회 필기시험까지 반영 완료, 최신 기출과 해설 0원!...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR02370097549617922049?region=KR) |
+| 에스티 타브랜드 | ✅ 2주+ 검증 | TEXT | 2026-12-01 | 2026-12-21 | 21일 | [법무사단기 1차 상법 신규 론칭 - 최재용 상법 입문특강 무료 / 상법과 상업등기법을 연결해 이해하는 강의! 최재용의 2027...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR12541154601371435009?region=KR) |
+| 에스티 타브랜드 | ✅ 2주+ 검증 | TEXT | 2026-12-01 | 2026-12-21 | 21일 | [법무사단기 1차 상법 신규 론칭 - 후기 쓰면 40만원 할인쿠폰 / 상법과 상업등기법을 연결해 이해하는 강의! 최재용의 202...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15052637071304818689?region=KR) |
+| 에스티 타브랜드 | ✅ 2주+ 검증 | VIDEO | 2026-12-02 | 2026-12-21 | 20일 | [[법무사단기] 1차 시험 전과목 조문집 배포 / 10일 한정! 총 50권 추가 배포 / 이 광고에 어떤 문제가 있었습니까 / ...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR03860086988103221249?region=KR) |
+| 에스티 타브랜드 | ✅ 2주+ 검증 | VIDEO | 2026-12-02 | 2026-12-21 | 20일 | [프리패스 기간한정 100% 환급 / 교재 분철 / x26배송비 / x26모의고사 무료 쿠폰까지! 1+2차 모든 강의를 무제한으...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR09440961720089575425?region=KR) |
+| 에스티 일반 | ✅ 2주+ 검증 | TEXT | 2026-12-04 | 2026-12-21 | 18일 | [써니 행정법 교재 선착순 페이백 - 써니 행정법 선착순 페이백 / 행정법 고난도 유형까지 써니 단원별 모의고사 하나로 완성! ...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11838562273176059905?region=KR) |
+| 공단기 / 공무원 | ✅ 2주+ 검증 | TEXT | 2026-12-08 | 2026-12-21 | 14일 | [공무원 쌩기초부터 0원시작 - 공무원 입문서 / 입문강의 무료 / 9급은 기본, 7급 기초까지 한 번에! 공단기 0교시 입문서...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR17533838991009251329?region=KR) |
+| 에스티 일반 | 🧪 테스트중 | IMAGE | 2026-12-10 | 2026-12-21 | 12일 | [시험 전 신경향 점검 / 출제 트렌드를 분석한 4,000개 이상 문항. 성적분석과 오답노트로 약점까지 관리하세요. / 자세히 ...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00185640074354884609?region=KR) |
+| 공단기 / 공무원 | 🧪 테스트중 | TEXT | 2026-12-10 | 2026-12-21 | 12일 | [공무원 초시생ZONE 오픈! / 공무원 초시생 맞춤 전략 초시생존에서 확인! 선착순 초시 스타터팩 1천명 무료배포 / 노량진로...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15689368652996411393?region=KR) |
+| 공단기 / 공무원 | 🧪 테스트중 | TEXT | 2026-12-10 | 2026-12-21 | 12일 | [공단기 공무원 초시생존 오픈 - 초시생존 한정 스타터팩 무료 / 공무원 초시생 맞춤 전략 초시생존에서 확인! 선착순 초시 스타...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR17700916379919581185?region=KR) |
+| 공단기 / 공무원 | 🧪 테스트중 | TEXT | 2026-12-11 | 2026-12-21 | 11일 | [공무원 쌩기초부터 0원시작 - 공무원 입문서 / 입문강의 무료 / 9급은 기본, 7급 기초까지 한 번에! 공단기 0교시 입문서...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00935588093480665089?region=KR) |
+| 에스티 일반 | 🧪 테스트중 | VIDEO | 2026-12-17 | 2026-12-21 | 5일 | [이론부터 문제풀이까지 한번에 / 자단기 신용분석사 프리패스 전격 오픈! 1·2부 이론부터 문제풀이 전강좌 무제한 수강. / 신...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR05634521733961613313?region=KR) |
+| 에스티 일반 | 🧪 테스트중 | VIDEO | 2026-12-17 | 2026-12-21 | 5일 | [이론부터 문제풀이까지 한번에 / 은행권 및 금융 직무 핵심 우대 자격증 단기 완성! 자단기만의 완벽한 합격 커리큘럼 제공. /...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR09093954750851842049?region=KR) |
+| 에스티 타브랜드 | 🧪 테스트중 | VIDEO | 2026-12-17 | 2026-12-21 | 5일 | [신용분석사 특강 0원 / 현직 세무사와 회계사가 가르치는 신용분석사 특강을 0원으로 만나보세요. / 시험까지 2개월, 0원 대...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR14494232498952732673?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2025-08-01 | 2026-12-21 | 508일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR03143313992156446721?region=KR) |
