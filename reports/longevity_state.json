@@ -1847,6 +1847,17 @@
     "survival_days": 8,
     "target_id": "st_unitas"
   },
+  "gads::CR00048502112190988289": {
+    "category": "google_ad",
+    "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00048502112190988289?region=KR",
+    "first_seen_date": "2026-12-21",
+    "key": "gads::CR00048502112190988289",
+    "label": "IMAGE ()",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 4,
+    "target_id": "st_unitas"
+  },
   "gads::CR00159252345044074497": {
     "category": "google_ad",
     "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00159252345044074497?region=KR",
@@ -1986,7 +1997,7 @@
     "key": "gads::CR00935588093480665089",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 14,
     "target_id": "st_unitas"
   },
@@ -2029,9 +2040,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR01314045768197210113",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-20",
-    "status": "inactive",
-    "survival_days": 6,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR01514573908597014529": {
@@ -2051,9 +2062,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR01748423229912907777",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR01813825205190000641": {
@@ -2062,9 +2073,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR01813825205190000641",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR01850002161400807425": {
@@ -2117,9 +2128,9 @@
     "first_seen_date": "2026-11-19",
     "key": "gads::CR02228551920216178689",
     "label": "법무사 합격을 위한 도전 | 법무사단기 평생 프리패스로 50% 특강 쿠폰 3매 + 실전 모의고사 1회 제공! | 평생 프리패스로 최고의 강사진과 함께! | 이 광고에 어떤 문제가 ",
-    "last_seen_date": "2026-12-17",
-    "status": "inactive",
-    "survival_days": 29,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 36,
     "target_id": "st_unitas"
   },
   "gads::CR02239598713540444161": {
@@ -2161,9 +2172,9 @@
     "first_seen_date": "2026-11-17",
     "key": "gads::CR02733310907932213249",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 37,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 38,
     "target_id": "st_unitas"
   },
   "gads::CR02787065893975228417": {
@@ -2172,9 +2183,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR02787065893975228417",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR02915611997401776129": {
@@ -2205,9 +2216,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR03136590469962661889",
     "label": "TEXT ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR03143313992156446721": {
@@ -2227,9 +2238,9 @@
     "first_seen_date": "2026-12-08",
     "key": "gads::CR03218108536923881473",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-17",
-    "status": "inactive",
-    "survival_days": 10,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 17,
     "target_id": "st_unitas"
   },
   "gads::CR03371626198684663809": {
@@ -2250,7 +2261,7 @@
     "key": "gads::CR03441605165990281217",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 24,
     "target_id": "st_unitas"
   },
@@ -2271,9 +2282,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR03723190093863714817",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR03820789343014879233": {
@@ -2381,9 +2392,9 @@
     "first_seen_date": "2026-12-21",
     "key": "gads::CR04655622958339850241",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 3,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 4,
     "target_id": "st_unitas"
   },
   "gads::CR04662197213240229889": {
@@ -2392,9 +2403,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR04662197213240229889",
     "label": "TEXT ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR04677542547273285633": {
@@ -2425,9 +2436,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR04715670861745487873",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR04730289418592583681": {
@@ -2481,7 +2492,7 @@
     "key": "gads::CR04858739864507514881",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 49,
     "target_id": "st_unitas"
   },
@@ -2503,7 +2514,7 @@
     "key": "gads::CR05115322585160089601",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 49,
     "target_id": "st_unitas"
   },
@@ -2536,7 +2547,7 @@
     "key": "gads::CR05219733171406372865",
     "label": "문제 풀이부터 시간관리까지 | 문제 풀이부터 시간관리까지, 출발선 봉투 모의고사로 실전 감각 점검 | 실전처럼 푸는 파이널 모의고사 | 이 광고에 어떤 문제가 있었습니까 | 의견을",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 8,
     "target_id": "st_unitas"
   },
@@ -2568,9 +2579,9 @@
     "first_seen_date": "2026-11-23",
     "key": "gads::CR05485118444711968769",
     "label": "TEXT ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 31,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 32,
     "target_id": "st_unitas"
   },
   "gads::CR05544182560088653825": {
@@ -2579,9 +2590,9 @@
     "first_seen_date": "2026-12-05",
     "key": "gads::CR05544182560088653825",
     "label": "TEXT ()",
-    "last_seen_date": "2026-12-17",
-    "status": "inactive",
-    "survival_days": 13,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 20,
     "target_id": "st_unitas"
   },
   "gads::CR05632049482066558977": {
@@ -2602,7 +2613,7 @@
     "key": "gads::CR05634521733961613313",
     "label": "이론부터 문제풀이까지 한번에 | 자단기 신용분석사 프리패스 전격 오픈! 1·2부 이론부터 문제풀이 전강좌 무제한 수강. | 신용분석사 1+2부 전강좌 무제한 | 이 광고에 어떤 문",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 8,
     "target_id": "st_unitas"
   },
@@ -2624,7 +2635,7 @@
     "key": "gads::CR05806155499057446913",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 24,
     "target_id": "st_unitas"
   },
@@ -2635,7 +2646,7 @@
     "key": "gads::CR05927023712787234817",
     "label": "입문서 받고 무료 강의까지 | 과목별 입문서를 무료로 받고 무료 강의까지. 처음 만나는 공무원 공부, 가볍게 시작하세요. | 자세히 알아보기 | 추후 판매 예정 없는 공단기 0교시",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 17,
     "target_id": "st_unitas"
   },
@@ -2767,7 +2778,7 @@
     "key": "gads::CR07113416687805792257",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 51,
     "target_id": "st_unitas"
   },
@@ -2821,9 +2832,9 @@
     "first_seen_date": "2026-12-21",
     "key": "gads::CR07575081416782774273",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 3,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 4,
     "target_id": "st_unitas"
   },
   "gads::CR07579672565023506433": {
@@ -2892,6 +2903,28 @@
     "survival_days": 3,
     "target_id": "st_unitas"
   },
+  "gads::CR07973609576752742401": {
+    "category": "google_ad",
+    "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07973609576752742401?region=KR",
+    "first_seen_date": "2026-12-16",
+    "key": "gads::CR07973609576752742401",
+    "label": "28대비 환급프리패스 최저가 | 이번 겨울만, 기술단기 프리미엄 환급프리패스 역대최저가 | 기술단기 프리패스 역대최저가 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 9,
+    "target_id": "st_unitas"
+  },
+  "gads::CR08206022145608777729": {
+    "category": "google_ad",
+    "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR08206022145608777729?region=KR",
+    "first_seen_date": "2026-12-15",
+    "key": "gads::CR08206022145608777729",
+    "label": "IMAGE ()",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
+    "target_id": "st_unitas"
+  },
   "gads::CR08252269803696291841": {
     "category": "google_ad",
     "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR08252269803696291841?region=KR",
@@ -2909,9 +2942,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR08308618400230277121",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR08341470983034503169": {
@@ -2921,7 +2954,7 @@
     "key": "gads::CR08341470983034503169",
     "label": "IMAGE ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 8,
     "target_id": "st_unitas"
   },
@@ -2964,9 +2997,9 @@
     "first_seen_date": "2026-11-06",
     "key": "gads::CR08849576334389673985",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 48,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 49,
     "target_id": "st_unitas"
   },
   "gads::CR09093954750851842049": {
@@ -2976,7 +3009,7 @@
     "key": "gads::CR09093954750851842049",
     "label": "이론부터 문제풀이까지 한번에 | 은행권 및 금융 직무 핵심 우대 자격증 단기 완성! 자단기만의 완벽한 합격 커리큘럼 제공. | 신용분석사 1+2부 전강좌 무제한 | 이 광고에 어떤",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 8,
     "target_id": "st_unitas"
   },
@@ -3031,7 +3064,7 @@
     "key": "gads::CR09440961720089575425",
     "label": "법무사 합격 시 200% 환급 | 교재 분철 | x26배송비 | x26모의고사 무료 쿠폰까지! 1+2차 모든 강의를 무제한으로 수강하세요 | 15개월 단기합격자도 법무사단기 | 이",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 23,
     "target_id": "st_unitas"
   },
@@ -3064,7 +3097,7 @@
     "key": "gads::CR09750830107118796801",
     "label": "IMAGE ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 200,
     "target_id": "st_unitas"
   },
@@ -3097,7 +3130,7 @@
     "key": "gads::CR10318442367799001089",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 21,
     "target_id": "st_unitas"
   },
@@ -3108,7 +3141,7 @@
     "key": "gads::CR10352965933399539713",
     "label": "VIDEO ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 6,
     "target_id": "st_unitas"
   },
@@ -3139,10 +3172,10 @@
     "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR10494780943150088193?region=KR",
     "first_seen_date": "2026-12-15",
     "key": "gads::CR10494780943150088193",
-    "label": "conects.com - 이번 겨울에만 특별 할인혜택 | 1년 내 합격률 60.5% 공단기에서 시작! 공단기로 환승시 50만원 할인+기출App+환급까지 이번 겨울에만 28대비 프리",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "label": "TEXT ()",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR10555113345189412865": {
@@ -3162,9 +3195,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR10558027051003019265",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR10618925426652741633": {
@@ -3185,7 +3218,7 @@
     "key": "gads::CR10767042149858934785",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 64,
     "target_id": "st_unitas"
   },
@@ -3218,7 +3251,7 @@
     "key": "gads::CR10915453439102156801",
     "label": "만 26세 법무사의 단기 합격 비결 | 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세요 | 자세히 알아보기 | 법무사 최연소 합격자가 말해주는 ",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 218,
     "target_id": "st_unitas"
   },
@@ -3228,9 +3261,9 @@
     "first_seen_date": "2026-12-21",
     "key": "gads::CR10916954650431193089",
     "label": "공단기 영어 파이널 기획전 | 2027년 25문제로 늘어나는 국가직 시험, 이제는 학습시간, 문제풀이 시간 줄여보세요! | 공단기 영어 릴레이 라이브 | 이 광고에 어떤 문제가 있",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 3,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 4,
     "target_id": "st_unitas"
   },
   "gads::CR10959305364431962113": {
@@ -3273,7 +3306,7 @@
     "key": "gads::CR11093360295991574529",
     "label": "매주 월요일 19시 월요훈련 | 2027 선재국어 월요훈련 라이브 오픈, 독해력 시간관리능력 두 마리 토끼 한번에 잡는 비결 공개 | 공시 국어의 최강 훈련프로그램 | 이 광고에 ",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 8,
     "target_id": "st_unitas"
   },
@@ -3339,7 +3372,7 @@
     "key": "gads::CR11460775712869318657",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 48,
     "target_id": "st_unitas"
   },
@@ -3415,9 +3448,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR11807298759551877121",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR11838562273176059905": {
@@ -3427,7 +3460,7 @@
     "key": "gads::CR11838562273176059905",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 21,
     "target_id": "st_unitas"
   },
@@ -3464,6 +3497,17 @@
     "survival_days": 8,
     "target_id": "st_unitas"
   },
+  "gads::CR11968403601300127745": {
+    "category": "google_ad",
+    "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11968403601300127745?region=KR",
+    "first_seen_date": "2026-12-18",
+    "key": "gads::CR11968403601300127745",
+    "label": "VIDEO ()",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 7,
+    "target_id": "st_unitas"
+  },
   "gads::CR11985802273298055169": {
     "category": "google_ad",
     "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11985802273298055169?region=KR",
@@ -3471,7 +3515,7 @@
     "key": "gads::CR11985802273298055169",
     "label": "VIDEO ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 6,
     "target_id": "st_unitas"
   },
@@ -3503,9 +3547,9 @@
     "first_seen_date": "2026-11-19",
     "key": "gads::CR12144915349732589569",
     "label": "합격 강의 7일간 무료 수강! | 법무사단기 인기강의, 무료로 직접 들어보세요 | 법무사 7일 무료 프리패스 체험 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다",
-    "last_seen_date": "2026-12-17",
-    "status": "inactive",
-    "survival_days": 29,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 36,
     "target_id": "st_unitas"
   },
   "gads::CR12283944197018353665": {
@@ -3526,7 +3570,7 @@
     "key": "gads::CR12416750495685672961",
     "label": "IMAGE ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 50,
     "target_id": "st_unitas"
   },
@@ -3537,7 +3581,7 @@
     "key": "gads::CR12541154601371435009",
     "label": "법무사단기 1차 상법 신규 론칭 - 최재용 상법 입문특강 무료 | 상법과 상업등기법을 연결해 이해하는 강의! 최재용의 2027 상법 입문특강을 무료로 만나보세요. | 의 이미지",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 24,
     "target_id": "st_unitas"
   },
@@ -3548,7 +3592,7 @@
     "key": "gads::CR12547805409768898561",
     "label": "IMAGE ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 78,
     "target_id": "st_unitas"
   },
@@ -3712,9 +3756,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR14252104645353668609",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR14268684181188902913": {
@@ -3734,9 +3778,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR14349714889621110785",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR14385298968546377729": {
@@ -3757,7 +3801,7 @@
     "key": "gads::CR14494232498952732673",
     "label": "신용분석사 특강 0원 | 현직 세무사와 회계사가 가르치는 신용분석사 특강을 0원으로 만나보세요. | 시험까지 2개월, 0원 대비 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 8,
     "target_id": "st_unitas"
   },
@@ -3801,7 +3845,7 @@
     "key": "gads::CR14964137139866959873",
     "label": "VIDEO ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 115,
     "target_id": "st_unitas"
   },
@@ -3812,7 +3856,7 @@
     "key": "gads::CR15052637071304818689",
     "label": "최재용 상법 입문특강 무료 - 법무사단기 1차 상법 신규 론칭 | 상법과 상업등기법을 연결해 이해하는 강의! 최재용의 2027 상법 입문특강을 무료로 만나보세요.",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 24,
     "target_id": "st_unitas"
   },
@@ -3834,8 +3878,19 @@
     "key": "gads::CR15082824163045408769",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 57,
+    "target_id": "st_unitas"
+  },
+  "gads::CR15098176643904045057": {
+    "category": "google_ad",
+    "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15098176643904045057?region=KR",
+    "first_seen_date": "2026-12-18",
+    "key": "gads::CR15098176643904045057",
+    "label": "선재국어 파이널, 구매 시 네이버페이 | 합격생 자문단 피드백 반영한 2027 선재국어 파이널 모의고사, 지금 확인하세요 | 자세히 알아보기 | 총 50회차 1,250문항 + NE",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 7,
     "target_id": "st_unitas"
   },
   "gads::CR15192056245218443265": {
@@ -3856,7 +3911,7 @@
     "key": "gads::CR15197416501842804737",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 50,
     "target_id": "st_unitas"
   },
@@ -3878,7 +3933,7 @@
     "key": "gads::CR15344849878572335105",
     "label": "런칭기념 최대 35% 할인 - 런칭기념 할인 언더라인 첨삭 | 런칭기념 특별할인! 언더라인으로 첨삭의 질을 높이다! 누락한 개념, 개선점까지 피드백 받자 무엇을 고쳐야할지, 이해하",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 32,
     "target_id": "st_unitas"
   },
@@ -3887,10 +3942,10 @@
     "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15457466257535664129?region=KR",
     "first_seen_date": "2026-12-16",
     "key": "gads::CR15457466257535664129",
-    "label": "기술단기로 환승하세요 | 기술단기 환승 할인 50만원 | 기술단기 프리패스 환승 할인 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | 이 광고를 검토하여 향",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 8,
+    "label": "환승 시 프리패스 50만원 할인 | 기술단기 환승 할인 50만원 | 기술단기 프리패스 환승 할인 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | 이 광고를 ",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 9,
     "target_id": "st_unitas"
   },
   "gads::CR15510299990273556481": {
@@ -3933,7 +3988,7 @@
     "key": "gads::CR15689368652996411393",
     "label": "공단기 공무원 초시생존 오픈 - 초시생존 한정 스타터팩 무료 | 초시생도 1년 내 공무원 합격하는 법, 초시생ZONE에서 확인! 선착순 스타터팩 증정 | 노량진로 | 광고 !--T",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 15,
     "target_id": "st_unitas"
   },
@@ -3944,7 +3999,7 @@
     "key": "gads::CR15813428233585557505",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 156,
     "target_id": "st_unitas"
   },
@@ -3976,9 +4031,9 @@
     "first_seen_date": "2026-12-05",
     "key": "gads::CR16120041860038131713",
     "label": "TEXT ()",
-    "last_seen_date": "2026-12-14",
-    "status": "inactive",
-    "survival_days": 10,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 20,
     "target_id": "st_unitas"
   },
   "gads::CR16141652898521022465": {
@@ -3987,9 +4042,9 @@
     "first_seen_date": "2026-11-17",
     "key": "gads::CR16141652898521022465",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-17",
-    "status": "inactive",
-    "survival_days": 31,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 38,
     "target_id": "st_unitas"
   },
   "gads::CR16162104776870330369": {
@@ -4009,9 +4064,9 @@
     "first_seen_date": "2026-05-21",
     "key": "gads::CR16228012149539078145",
     "label": "법무사 1년 3개월만에 단기합격한 시스템 | 합격 목표에 맞춘 프리패스로 자유롭게 수강하고 합격의 길로 한발짝 나아가세요! | 자세히 알아보기 | 전직 경찰부터 최연소 합격자까지,",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 217,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 218,
     "target_id": "st_unitas"
   },
   "gads::CR16254401631196545025": {
@@ -4031,9 +4086,9 @@
     "first_seen_date": "2026-12-05",
     "key": "gads::CR16375902613868118017",
     "label": "법무사단기 ALL 프리패스 - 2027년, 2028년 합격 시 환급 | 2027년과 2028년 합격 시 환급! 2028년 불합격 시 2029년까지 수강 연장. 배송비 0원 쿠폰까지",
-    "last_seen_date": "2026-12-17",
-    "status": "inactive",
-    "survival_days": 13,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 20,
     "target_id": "st_unitas"
   },
   "gads::CR16438665486360641537": {
@@ -4053,9 +4108,9 @@
     "first_seen_date": "2026-12-05",
     "key": "gads::CR16492157276807757825",
     "label": "TEXT ()",
-    "last_seen_date": "2026-12-17",
-    "status": "inactive",
-    "survival_days": 13,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 20,
     "target_id": "st_unitas"
   },
   "gads::CR16495177360371351553": {
@@ -4076,7 +4131,7 @@
     "key": "gads::CR16533985722785333249",
     "label": "4과목 문제 해설 무료 | 내년 크리스마스는 중앙소방학교에서. 소방 공경채 모의고사와 해설을 무료로 받으세요. | 소방단기 | 자세히 알아보기",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 2,
     "target_id": "st_unitas"
   },
@@ -4087,7 +4142,7 @@
     "key": "gads::CR16619360601658884097",
     "label": "VIDEO ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 14,
     "target_id": "st_unitas"
   },
@@ -4141,9 +4196,9 @@
     "first_seen_date": "2026-12-16",
     "key": "gads::CR16859594271601197057",
     "label": "겨울 한정 평생프리패스 | 이번 겨울에만 특별 판매, 기술단기 평생프리패스 | 기술단기 프리패스 역대최저가 | 이 광고에 어떤 문제가 있었습니까 | 의견을 주셔서 감사합니다! | ",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 8,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 9,
     "target_id": "st_unitas"
   },
   "gads::CR16907478002990841857": {
@@ -4155,6 +4210,17 @@
     "last_seen_date": "2026-12-17",
     "status": "inactive",
     "survival_days": 3,
+    "target_id": "st_unitas"
+  },
+  "gads::CR16921340645593841665": {
+    "category": "google_ad",
+    "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16921340645593841665?region=KR",
+    "first_seen_date": "2026-12-15",
+    "key": "gads::CR16921340645593841665",
+    "label": "TEXT ()",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR16984385267940982785": {
@@ -4241,7 +4307,7 @@
     "key": "gads::CR17533838991009251329",
     "label": "공무원 쌩기초부터 0원시작 - 공무원 입문서 | 입문강의 무료 | 9급은 기본, 7급 기초까지 한 번에! 공단기 0교시 입문서 1만부 무료! 신청만 해도 네이버페이 당첨 인증하고 ",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 17,
     "target_id": "st_unitas"
   },
@@ -4263,7 +4329,7 @@
     "key": "gads::CR17636619138950496257",
     "label": "매 회차 합격생 Tip 수록 | 다시 고르는 국어, 이번 파이널은 선재국어로 실전 감각을 점검하세요 | 파이널 모의고사로 내 위치 확인 | 이 광고에 어떤 문제가 있었습니까 | 의",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 8,
     "target_id": "st_unitas"
   },
@@ -4274,7 +4340,7 @@
     "key": "gads::CR17700916379919581185",
     "label": "공단기 공무원 초시생존 오픈 - 초시생존 한정 스타터팩 무료 | 공무원 초시생 맞춤 전략 초시생존에서 확인! 선착순 초시 스타터팩 1천명 무료배포 초시생도 1년 내 공무원 합격..",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 15,
     "target_id": "st_unitas"
   },
@@ -4295,9 +4361,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR17804881801395568641",
     "label": "VIDEO ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR18095773133125451777": {
@@ -4328,9 +4394,9 @@
     "first_seen_date": "2026-12-15",
     "key": "gads::CR18234806241018773505",
     "label": "IMAGE ()",
-    "last_seen_date": "2026-12-23",
-    "status": "inactive",
-    "survival_days": 9,
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 10,
     "target_id": "st_unitas"
   },
   "gads::CR18278910504267153409": {
@@ -4340,7 +4406,7 @@
     "key": "gads::CR18278910504267153409",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 327,
     "target_id": "st_unitas"
   },
@@ -4351,7 +4417,7 @@
     "key": "gads::CR18348424824830820353",
     "label": "TEXT ()",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 31,
     "target_id": "st_unitas"
   },
@@ -4362,8 +4428,19 @@
     "key": "gads::CR18348936372615643137",
     "label": "4과목 문제 해설 무료 | 크리스마스에도 멈추지 않는 합격 열정. 소방 공경채 모의고사 문제와 해설을 무료로 받으세요. | 소방단기 | 자세히 알아보기",
     "last_seen_date": "2026-12-24",
-    "status": "active",
+    "status": "inactive",
     "survival_days": 2,
+    "target_id": "st_unitas"
+  },
+  "gads::CR18409114843027079169": {
+    "category": "google_ad",
+    "detail_url": "https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18409114843027079169?region=KR",
+    "first_seen_date": "2026-12-21",
+    "key": "gads::CR18409114843027079169",
+    "label": "IMAGE ()",
+    "last_seen_date": "2026-12-24",
+    "status": "active",
+    "survival_days": 4,
     "target_id": "st_unitas"
   },
   "gads::CR18428578122984062977": {
