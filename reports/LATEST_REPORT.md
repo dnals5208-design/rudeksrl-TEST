@@ -1,22 +1,13 @@
 # 경단기 경쟁사 모니터링 리포트 (해커스 경찰 의사결정용)
 
-- **기준일 (KST):** 2026-12-31 (최근 변동 감지: 2026-12-31 22:46 KST)
+- **기준일 (KST):** 2027-01-01 (최근 변동 감지: 2027-01-01 13:56 KST)
 - **감시 현황:** 🟢 네이버 검색광고 24건(경단기 노출 14건) · 🔵 구글 광고 40건 · 🔥 경단기 랜딩 6/6개
 
 ## 0. 해커스 경찰 마케터 핵심 체크포인트
 
 - **🟢 네이버 검색광고:** 경단기 입찰/노출 14건 — 해커스경찰 vs 경단기 PC·MO 파워링크 순위 및 문구 차이 확인
-- **🔥 경단기 신규 배너 (0건) / 마감 임박 (6건):** 자사 사이트 주력 프로모션과 교체 시점 체크
+- **🔥 경단기 신규 배너 (0건) / 마감 임박 (0건):** 자사 사이트 주력 프로모션과 교체 시점 체크
 - **🔵 구글 광고 투명성 센터:** 30일+ 장기 생존 위너 카피 벤치마킹
-
-| 구분 | 시점/마감 | 페이지 | 내용 |
-| --- | --- | --- | --- |
-| ⏰ 마감임박 | 마감경과 (12/20) | 경단기 메인 | [★12/18(금) 강해준 온오프 EVENT★(~12/20)](https://gyung.conects.com/promotion/2026/08/khj_pr) |
-| ⏰ 마감임박 | 마감경과 (12/13) | 경단기 메인 | [★경찰학 강해준T 기출+요약 이벤트(~12/13)★](https://gyung.conects.com/promotion/2026/10/khj_exam_summary) |
-| ⏰ 마감임박 | 마감경과 (12/20) | 경단기 메인 | [★강해준 필기노트 올인원 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/10/khj_note_allinone) |
-| ⏰ 마감임박 | 마감경과 (12/13) | 경단기 메인 | [★이은영 3개년 최신판례 OX 이벤트(~12/13)★](https://gyung.conects.com/promotion/2026/10/ley_ox) |
-| ⏰ 마감임박 | 마감경과 (12/20) | 경단기 메인 | [★이은영 올인원 이론 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/11/ley_allinone) |
-| ⏰ 마감임박 | 마감경과 (12/28) | 경단기 메인 | [★경파르타 APP 출시 기념 EVENT (~12/28) ★](https://gyung.conects.com/promotion/2026/12/gprt_app) |
 
 ## 1. 🟢 네이버 검색광고 (파워링크 PC / MO)
 
@@ -51,21 +42,21 @@
 
 | 시각(KST) | 대상 | 유형 | 요약 |
 | --- | --- | --- | --- |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR18348424824830820353 (TEXT) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR18147898093180289025 (TEXT) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR17804881801395568641 (VIDEO) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR17472893061481627649 (VIDEO) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16952985414874955777 (TEXT) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16757786091938906113 (VIDEO) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16462539457212448769 (IMAGE) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16228012149539078145 (VIDEO) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16050796851103793153 (IMAGE) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15916044794812432385 (IMAGE) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15689368652996411393 (TEXT) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15578922057151283201 (TEXT) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15529972452317724673 (IMAGE) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15197416501842804737 (TEXT) |
-| 2026-12-31 22:46 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15192056245218443265 (TEXT) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR18278910504267153409 (TEXT) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR18095773133125451777 (VIDEO) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR17533838991009251329 (TEXT) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR16619360601658884097 (VIDEO) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15813428233585557505 (TEXT) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR15344849878572335105 (TEXT) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR13814535026504630273 (IMAGE) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR12743843797515894785 (IMAGE) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR12550329751027318785 (IMAGE) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR12416750495685672961 (IMAGE) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR12164990507910430721 (IMAGE) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR11838562273176059905 (TEXT) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR11460775712869318657 (TEXT) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR11445118254972928001 (IMAGE) |
+| 2027-01-01 13:56 KST | st_unitas | `gads_creative_removed` | [구글 광고] 노출 목록에서 제외 CR10767042149858934785 (TEXT) |
 
 ## 2. 경단기 상품별 가격대 & A/B 테스트 현황
 
@@ -124,16 +115,16 @@
 | 배너 | 경단기 메인 | [합격수기](https://static.conects.com/dangiadm_dangicokr/admin/2026-08-06/xreFrame%2048106897_cci_2562.png) | 2026-08-06 | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [단기 합격의 기적 Make it REAL 1년 내 합격은 신경향 훈련이 결정!](https://event.conects.com/gyung/promotion/2026/08/branding) | - | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [★경단기 헌법 김건호 입성 기념 EVENT★](https://event.conects.com/gyung/promotion/2026/12/kgh_launch) | - | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 메인 | [★12/18(금) 강해준 온오프 EVENT★(~12/20)](https://gyung.conects.com/promotion/2026/08/khj_pr) | 마감경과 (12/20) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 메인 | [★12/18(금) 강해준 온오프 EVENT★(~12/20)](https://gyung.conects.com/promotion/2026/08/khj_pr) | D-353 (12/20) | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [김중근T 2027 대비 커리큘럼](https://gyung.conects.com/promotion/2026/08/kjg_pr) | - | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [이은영T 2027 커리큘럼 PR](https://gyung.conects.com/promotion/2026/08/ley_pr) | - | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 메인 | [★경찰학 강해준T 기출+요약 이벤트(~12/13)★](https://gyung.conects.com/promotion/2026/10/khj_exam_summary) | 마감경과 (12/13) | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 메인 | [★강해준 필기노트 올인원 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/10/khj_note_allinone) | 마감경과 (12/20) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 메인 | [★경찰학 강해준T 기출+요약 이벤트(~12/13)★](https://gyung.conects.com/promotion/2026/10/khj_exam_summary) | D-346 (12/13) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 메인 | [★강해준 필기노트 올인원 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/10/khj_note_allinone) | D-353 (12/20) | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [개정 전면 반영! 2027 수사증거 기본이론](https://gyung.conects.com/promotion/2026/10/kjg_evidence_pr) | - | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [김중근 단권화 교재 이벤트](https://gyung.conects.com/promotion/2026/10/kjg_summary_pr) | - | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 메인 | [★이은영 3개년 최신판례 OX 이벤트(~12/13)★](https://gyung.conects.com/promotion/2026/10/ley_ox) | 마감경과 (12/13) | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 메인 | [★이은영 올인원 이론 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/11/ley_allinone) | 마감경과 (12/20) | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 메인 | [★경파르타 APP 출시 기념 EVENT (~12/28) ★](https://gyung.conects.com/promotion/2026/12/gprt_app) | 마감경과 (12/28) | 2026-12-10 | 1일 |
+| 이벤트 | 경단기 메인 | [★이은영 3개년 최신판례 OX 이벤트(~12/13)★](https://gyung.conects.com/promotion/2026/10/ley_ox) | D-346 (12/13) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 메인 | [★이은영 올인원 이론 이벤트(~12/20)★](https://gyung.conects.com/promotion/2026/11/ley_allinone) | D-353 (12/20) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 메인 | [★경파르타 APP 출시 기념 EVENT (~12/28) ★](https://gyung.conects.com/promotion/2026/12/gprt_app) | D-361 (12/28) | 2026-12-10 | 1일 |
 | 이벤트 | 경단기 메인 | [★12/20(일) 12월 합격예측 전국 모의고사★](https://gyung.conects.com/promotion/2026/12/mock_predict) | - | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [2027 경단기 커리큘럼 가이드 이해는 기본, 기출은 당연, 신경향까지!](https://gyung.conects.com/promotion/2026/curri_guide) | - | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 메인 | [매일 폴카칩과 함께! 시청 소감 댓글 EVENT](https://gyung.conects.com/promotion/polcachip) | - | 2026-12-09 | 2일 |
@@ -221,11 +212,11 @@
 | 배너 | 경단기 이벤트 목록 | [김건호T_PC이벤트.png](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-03/%EA%B9%80%EA%B1%B4%ED%98%B8T_PC%EC%9D%B4%EB%B2%A4%ED%8A%B8.png) | 2026-12-03 | 2026-12-09 | 2일 |
 | 배너 | 경단기 이벤트 목록 | [PC 이벤트.png](https://static.conects.com/dangiadm_dangicokr/admin/2026-12-10/PC%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.png) | 2026-12-10 | 2026-12-10 | 1일 |
 | 이벤트 | 경단기 이벤트 목록 | [★경단기 헌법 김건호 입성 기념 EVENT★ 하루 150부, 미니 비헌기 무료배포!](https://event.conects.com/gyung/promotion/2026/12/kgh_launch) | - | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 이벤트 목록 | [★12/18(금) 강해준 온오프 EVENT★(~12/20) 사전예약&인증 남고 선물 받아가세요!](https://gyung.conects.com/promotion/2026/08/khj_pr) | 마감경과 (12/20) | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 이벤트 목록 | [★경찰학 강해준T 기출+요약 이벤트(~12/13)★ 구매 인증시, 선착순 100명에게 네페 5천원 지급!](https://gyung.conects.com/promotion/2026/10/khj_exam_summary) | 마감경과 (12/13) | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 이벤트 목록 | [★강해준 필기노트 올인원 이벤트(~12/20)★ 필기노트 구매 인증하면 네이버 페이 추첨!](https://gyung.conects.com/promotion/2026/10/khj_note_allinone) | 마감경과 (12/20) | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 이벤트 목록 | [★이은영 3개년 최신판례 OX 이벤트(~12/13)★ 최신판례 OX 구매 인증하면 개념 조문 OX 증정](https://gyung.conects.com/promotion/2026/10/ley_ox) | 마감경과 (12/13) | 2026-12-09 | 2일 |
-| 이벤트 | 경단기 이벤트 목록 | [★이은영 올인원 이론 이벤트(~12/20)★ 이은영의 올인원 이론 후기 작성하면 교재 증정!](https://gyung.conects.com/promotion/2026/11/ley_allinone) | 마감경과 (12/20) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 이벤트 목록 | [★12/18(금) 강해준 온오프 EVENT★(~12/20) 사전예약&인증 남고 선물 받아가세요!](https://gyung.conects.com/promotion/2026/08/khj_pr) | D-353 (12/20) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 이벤트 목록 | [★경찰학 강해준T 기출+요약 이벤트(~12/13)★ 구매 인증시, 선착순 100명에게 네페 5천원 지급!](https://gyung.conects.com/promotion/2026/10/khj_exam_summary) | D-346 (12/13) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 이벤트 목록 | [★강해준 필기노트 올인원 이벤트(~12/20)★ 필기노트 구매 인증하면 네이버 페이 추첨!](https://gyung.conects.com/promotion/2026/10/khj_note_allinone) | D-353 (12/20) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 이벤트 목록 | [★이은영 3개년 최신판례 OX 이벤트(~12/13)★ 최신판례 OX 구매 인증하면 개념 조문 OX 증정](https://gyung.conects.com/promotion/2026/10/ley_ox) | D-346 (12/13) | 2026-12-09 | 2일 |
+| 이벤트 | 경단기 이벤트 목록 | [★이은영 올인원 이론 이벤트(~12/20)★ 이은영의 올인원 이론 후기 작성하면 교재 증정!](https://gyung.conects.com/promotion/2026/11/ley_allinone) | D-353 (12/20) | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 이벤트 목록 | [★경파르타 APP 출시 기념 EVENT★ 리뷰 남기고, 네이버페이 받자](https://gyung.conects.com/promotion/2026/12/gprt_app) | - | 2026-12-10 | 1일 |
 | 이벤트 | 경단기 이벤트 목록 | [★12/20(일) 12월 합격예측 전국 모의고사★ 경단기 회원이라면 누구나 온라인 0원!](https://gyung.conects.com/promotion/2026/12/mock_predict) | - | 2026-12-09 | 2일 |
 | 이벤트 | 경단기 이벤트 목록 | [시험까지 가볍게! 폴카칩 시청 소감 댓글 EVENT 폴카칩 시청 소감 남기고 매월 간식드세요!](https://gyung.conects.com/promotion/polcachip) | - | 2026-12-09 | 2일 |
@@ -234,23 +225,23 @@
 
 | 브랜드 분류 | 효율 판정 | 포맷 | 최초노출 | 최근노출 | 생존일수 | 문구(프리뷰 추출) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 경단기 / 경찰 | ✅ 2주+ 검증 | IMAGE | 2026-12-10 | 2026-12-31 | 22일 | [선착순 무료 이용권 받기 / 경찰시험 첫 공부 어디서부터 할지 막막하다면, 기초부터 신경향까지 경파르타 하나로. / 자세히 알...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00185640074354884609?region=KR) |
-| 공단기 / 공무원 | 🏆 30일+ 위너 | TEXT | 2026-05-15 | 2026-12-31 | 231일 | [공단기 직렬별 1 / 1 컨설팅 / 공무원 고민중이라면 바로 신청! 컨설팅만 받아도 기출문제, 합격수기집 등 학습혜택 100%...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR08578357911380557825?region=KR) |
-| 에스티 타브랜드 | 🏆 30일+ 위너 | VIDEO | 2026-05-21 | 2026-12-31 | 225일 | [법무사 1년 3개월만에 단기합격한 시스템 / 결국 법무사 단기합격에 필요한 모든 것은 법무사단기에 다 있습니다! 지금 확인하세...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR02145256114751537153?region=KR) |
-| 에스티 타브랜드 | 🏆 30일+ 위너 | TEXT | 2026-11-23 | 2026-12-31 | 39일 | [런칭기념 최대 35% 할인 - 런칭기념 할인 언더라인 첨삭 / 런칭기념 특별할인! 언더라인으로 첨삭의 질을 높이다! 누락한 개...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15344849878572335105?region=KR) |
-| 공단기 / 공무원 | ✅ 2주+ 검증 | TEXT | 2026-12-10 | 2026-12-31 | 22일 | [공단기 공무원 초시생존 오픈 - 공무원 초시생ZONE 오픈! / 공무원 초시생 맞춤 전략 초시생존에서 확인! 선착순 초시 스타...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04538480989516595201?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | TEXT | 2026-12-24 | 2026-12-31 | 8일 | [공무원 1위 공단기 역대 최저가 - 공단기 프리패스 역대 최저가 / 이번 겨울에만 28대비 프리패스 95만원+50만원 환승할인...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR06008959044411195393?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | VIDEO | 2026-12-24 | 2026-12-31 | 8일 | [노베이스 공시 시작법 / 노베이스도 괜찮아요. 첫 공시 준비에 필요한 정보를 초시생 ZONE에서 한 번에 확인하세요. / 자세...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07957328833202356225?region=KR) |
-| 공단기 / 공무원 | 🧪 테스트중 | TEXT | 2026-12-28 | 2026-12-31 | 4일 | [공단기 프리패스 역대최저가 / 30만원 즉시 할인 쿠폰까지, 공단기 28대비 프리패스 역대 최저가 확인하세요 / (주)에스티유...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR01536706493548593153?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-02-01 | 2026-12-31 | 334일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00722819090128830465?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-02-01 | 2026-12-31 | 334일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04459826153913319425?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-02-01 | 2026-12-31 | 334일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18278910504267153409?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-07-22 | 2026-12-31 | 163일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15813428233585557505?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-10-22 | 2026-12-31 | 71일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR10767042149858934785?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-04 | 2026-12-31 | 58일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR06815033421283196929?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-04 | 2026-12-31 | 58일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07113416687805792257?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | VIDEO | 2026-11-04 | 2026-12-31 | 58일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18095773133125451777?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2026-11-05 | 2026-12-31 | 57일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR12416750495685672961?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-06 | 2026-12-31 | 56일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04858739864507514881?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-06 | 2026-12-31 | 56일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR05115322585160089601?region=KR) |
-| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-07 | 2026-12-31 | 55일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11460775712869318657?region=KR) |
+| 에스티 타브랜드 | ✅ 2주+ 검증 | TEXT | 2026-12-05 | 2027-01-01 | 28일 | [법무사단기 ALL 프리패스 - 2027년, 2028년 합격 시 환급 / 2027년과 2028년 합격 시 환급! 2028년 불합...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16375902613868118017?region=KR) |
+| 공단기 / 공무원 | ✅ 2주+ 검증 | TEXT | 2026-12-09 | 2027-01-01 | 24일 | [역대급 신청 폭주 - 설명회 선착순 대기석 접수 중 / 역대급 공단기 최초 설명회 조기 마감! 대기 접수 진행 중! 오직 당일...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15192056245218443265?region=KR) |
+| 공단기 / 공무원 | ✅ 2주+ 검증 | TEXT | 2026-12-15 | 2027-01-01 | 18일 | [프리패스 역대 최저가 선언 / 겨울 한정 프리패스 역대 최저가 판매+평생 프리패스+환승시 50만원 최대 할인 / 노량진로 16...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR11182370160306552833?region=KR) |
+| 공단기 / 공무원 | ✅ 2주+ 검증 | VIDEO | 2026-12-16 | 2027-01-01 | 17일 | [모의고사 데이터로 합격예측 / 기술직 합격예측 모의고사, 응시하고 내 합격 가능성을 확인하세요 / 공무원 시험 합격권이 궁금하...](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR00918837308709404673?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-05-15 | 2027-01-01 | 232일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15578922057151283201?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2026-06-08 | 2027-01-01 | 208일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR06319368666039189505?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-07-22 | 2027-01-01 | 164일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR14385298968546377729?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | IMAGE | 2026-08-05 | 2027-01-01 | 150일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16050796851103793153?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-09-09 | 2027-01-01 | 115일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07579672565023506433?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-05 | 2027-01-01 | 58일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR15197416501842804737?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | VIDEO | 2026-11-06 | 2027-01-01 | 57일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR08849576334389673985?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-07 | 2027-01-01 | 56일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR04737040969742942209?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-07 | 2027-01-01 | 56일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07140646093267664897?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-23 | 2027-01-01 | 40일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR05485118444711968769?region=KR) |
+| 문구 미추출 | 🏆 30일+ 위너 | TEXT | 2026-11-24 | 2027-01-01 | 39일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR18348424824830820353?region=KR) |
+| 문구 미추출 | ✅ 2주+ 검증 | TEXT | 2026-12-05 | 2027-01-01 | 28일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR16120041860038131713?region=KR) |
+| 문구 미추출 | ✅ 2주+ 검증 | IMAGE | 2026-12-08 | 2027-01-01 | 25일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR03820789343014879233?region=KR) |
+| 문구 미추출 | ✅ 2주+ 검증 | IMAGE | 2026-12-08 | 2027-01-01 | 25일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR07148625111711481857?region=KR) |
+| 문구 미추출 | ✅ 2주+ 검증 | IMAGE | 2026-12-08 | 2027-01-01 | 25일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR14018145063637352449?region=KR) |
+| 문구 미추출 | ✅ 2주+ 검증 | VIDEO | 2026-12-15 | 2027-01-01 | 18일 | [-](https://adstransparency.google.com/advertiser/AR10240318330023968769/creative/CR01748423229912907777?region=KR) |
